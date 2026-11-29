@@ -16,6 +16,8 @@ function main()
 	file.teamReady[TEAM_IMC] <- false
 	file.teamReady[TEAM_MILITIA] <- false
 
+	file.multiTeamPickSignature <- "" // Lobby_StoreMultiTeamPicks
+
 	file.nextMapModeCombo <- {}
 	file.nextMapModeCombo.index <- null
 	file.nextMapModeCombo.mapName <- null
@@ -76,7 +78,6 @@ function main()
 	AddClientCommandCallback( "PrivateMatchSetMode", ClientCommand_PrivateMatchSetMode )
 	AddClientCommandCallback( "PrivateMatchLaunch", ClientCommand_PrivateMatchLaunch )
 	AddClientCommandCallback( "PrivateMatchSwitchTeams", ClientCommand_PrivateMatchSwitchTeams )
-	AddClientCommandCallback( "PrivateMatchScrambleTeams", ClientCommand_PrivateMatchScrambleTeams )
 	AddClientCommandCallback( "CancelMatchSearch", ClientCommand_CancelMatchSearch ) //
 	AddClientCommandCallback( "GenUp", ClientCommand_GenUp ) //
 	AddClientCommandCallback( "RegenMenuViewed", ClientCommand_RegenMenuViewed ) //
@@ -437,6 +438,192 @@ function ControlMatchmakingServerLobbyLogic()
 
 		wait 0
 	}
+}
+
+// The mode a private match lobby has selected when it is Fireteam or Wingman FFA, "" otherwise
+function Lobby_GetMultiTeamMode()
+{
+	if ( !IsPrivateMatch() )
+		return ""
+
+	local modeName = GetModeNameForEnum( level.ui.privatematch_mode )
+	if ( modeName == null || GetMultiTeamCount( modeName ) == 0 )
+		return ""
+
+	return modeName
+}
+
+// Fireteam and Wingman FFA: the players pick their team in the private match lobby. While one of the two is selected they
+// sit on the mode's own teams (GetMultiTeams) here already and the lobby menu lists them by team (ui/menu_lobby.nut).
+// The engine puts a player back on the IMC or the Militia at every level change, so the picks are written into playlist
+// var overrides (Lobby_StoreMultiTeamPicks), from which the match (MultiTeam_OnClientConnected) and the next lobby put
+// each player back on his team.
+// Called every frame: a player who is not on one of the selected mode's teams, or is one too many on his team, goes to the
+// team he picked before if it has room, else to the first team with room (the smallest when all are full). When the lobby
+// has no such mode selected, a player still on one of those teams goes to the smaller of the IMC and the Militia.
+function Lobby_UpdateMultiTeams()
+{
+	local modeName = Lobby_GetMultiTeamMode()
+	local teams = GetMultiTeams( modeName )
+	local teamSize = GetMultiTeamSize( modeName )
+
+	local counts = {}
+	foreach ( team in teams )
+		counts[ team ] <- 0
+
+	local unplaced = []
+	foreach ( player in GetPlayerArray() )
+	{
+		if ( !player.hasConnected )
+			continue
+
+		local team = player.GetTeam()
+		if ( team in counts )
+		{
+			if ( counts[ team ] < teamSize )
+			{
+				counts[ team ]++
+				continue
+			}
+		}
+		else if ( team == TEAM_IMC || team == TEAM_MILITIA )
+		{
+			if ( teams.len() == 0 )
+				continue
+		}
+		else if ( team < TEAM_SURVIVAL0 )
+		{
+			continue // not on a side yet
+		}
+
+		unplaced.append( player )
+	}
+
+	foreach ( player in unplaced )
+	{
+		if ( teams.len() == 0 )
+		{
+			player.SetTeam( GetTeamPlayerCount( TEAM_IMC ) <= GetTeamPlayerCount( TEAM_MILITIA ) ? TEAM_IMC : TEAM_MILITIA )
+			continue
+		}
+
+		local newTeam = GetMultiTeamLobbyPick( player )
+		if ( newTeam == null || !( newTeam in counts ) || counts[ newTeam ] >= teamSize )
+		{
+			newTeam = teams[ 0 ]
+			foreach ( team in teams )
+			{
+				if ( counts[ team ] < teamSize )
+				{
+					newTeam = team
+					break
+				}
+
+				if ( counts[ team ] < counts[ newTeam ] )
+					newTeam = team
+			}
+		}
+
+		counts[ newTeam ]++
+		player.SetTeam( newTeam )
+	}
+
+	if ( teams.len() > 0 )
+		Lobby_StoreMultiTeamPicks( counts )
+}
+
+// Writes the team of every player on one of the mode's teams into the playlist var overrides GetMultiTeamLobbyPick reads.
+// The pick of a player who is not here stays: after a match the players come back one by one. Runs every frame, and does
+// nothing while the players and their teams are what it stored last.
+function Lobby_StoreMultiTeamPicks( teams )
+{
+	local picks = {} // UID -> "UID team"
+	local signature = ""
+	foreach ( player in GetPlayerArray() )
+	{
+		if ( !player.hasConnected || player.IsBot() || !( player.GetTeam() in teams ) )
+			continue
+
+		local uid = player.GetUID() + ""
+		picks[ uid ] <- uid + " " + player.GetTeam()
+		signature += picks[ uid ] + ","
+	}
+
+	if ( signature == file.multiTeamPickSignature )
+		return
+	file.multiTeamPickSignature = signature
+
+	// what each override holds now: a player's own keeps its place, the others give theirs up when none is empty
+	local free = []
+	local taken = []
+	for ( local i = 0; i < MULTI_TEAM_PICK_COUNT; i++ )
+	{
+		local value = GetCurrentPlaylistVarOrUseValue( MULTI_TEAM_PICK_VAR + i, "" )
+		local uid = ( value == null || value == "" ) ? null : split( value, " " )[ 0 ]
+		if ( uid == null )
+		{
+			free.append( i )
+		}
+		else if ( uid in picks )
+		{
+			if ( picks[ uid ] != value )
+				SetPlaylistVarOverride( MULTI_TEAM_PICK_VAR + i, picks[ uid ] )
+			delete picks[ uid ]
+		}
+		else
+		{
+			taken.append( i )
+		}
+	}
+
+	free.extend( taken )
+	foreach ( uid, value in picks )
+	{
+		if ( free.len() == 0 )
+			break
+
+		SetPlaylistVarOverride( MULTI_TEAM_PICK_VAR + free.remove( 0 ), value )
+	}
+}
+
+// The team switch of a lobby with Fireteam or Wingman FFA selected. With a number (1 for the first team) the player joins
+// that team if it has room; without, the next team after his that has room.
+function Lobby_SwitchMultiTeam( player, modeName, wantedNumber )
+{
+	local teams = GetMultiTeams( modeName )
+	local teamSize = GetMultiTeamSize( modeName )
+	local current = player.GetTeam() - TEAM_SURVIVAL0
+	if ( current < 0 || current >= teams.len() )
+		current = -1 // not placed yet (Lobby_UpdateMultiTeams does that): any team will do
+
+	local candidates = []
+	if ( wantedNumber != null )
+	{
+		// tointeger() throws on text that is no number
+		local wanted = null
+		try { wanted = wantedNumber.tointeger() - 1 } catch ( e ) {}
+		if ( wanted == null || wanted < 0 || wanted >= teams.len() )
+			return false
+
+		candidates.append( wanted )
+	}
+	else
+	{
+		for ( local i = 1; i <= teams.len(); i++ )
+			candidates.append( ( current + i ) % teams.len() )
+	}
+
+	foreach ( index in candidates )
+	{
+		if ( index == current || GetTeamPlayerCount( teams[ index ] ) >= teamSize )
+			continue
+
+		player.SetTeam( teams[ index ] )
+		UpdatePrivateMatchReadyStatus( true )
+		return true
+	}
+
+	return false
 }
 
 function PrivateMatchLobbyLogic()
@@ -1951,6 +2138,10 @@ function ClientCommand_PrivateMatchSwitchTeams( player, ... )
     if ( level.ui.privatematch_starting == ePrivateMatchStartState.STARTING )
         return false
 
+    local multiTeamMode = Lobby_GetMultiTeamMode()
+    if ( multiTeamMode != "" )
+        return Lobby_SwitchMultiTeam( player, multiTeamMode, vargc > 0 ? vargv[0] : null )
+
     // Get current team counts
     local currentIMCCount = GetTeamPlayerCount( TEAM_IMC )
     local currentMilitiaCount = GetTeamPlayerCount( TEAM_MILITIA )
@@ -1970,67 +2161,24 @@ function ClientCommand_PrivateMatchSwitchTeams( player, ... )
         newMilitiaCount--
     }
 
+    // If auto-balance is enabled, prevent manual switches that increase imbalance.
+    if ( GetConVarBool( "delta_autoBalanceTeams" ) )
+    {
+        local currentImbalance = abs(currentIMCCount - currentMilitiaCount)
+        local newImbalance = abs(newIMCCount - newMilitiaCount)
+        if ( newImbalance > currentImbalance )
+        {
+             printt( "AutoBalance enabled: Preventing manual team switch that would increase imbalance." )
+             return false
+        }
+    }
+    // Original check (commented out): Don't allow the switch if it would create an imbalance of more than 1 player
+    // if (abs(newIMCCount - newMilitiaCount) > 1)
+    //    return false
+
     player.TrueTeamSwitch()
     UpdatePrivateMatchReadyStatus( true )
     return true
-}
-
-// Host only: shuffles everyone in the Private Match lobby across IMC and Militia, as evenly as possible
-// (with an odd count the extra player lands on a random side).
-function ClientCommand_PrivateMatchScrambleTeams( player, ... )
-{
-	if ( !IsPrivateMatch() )
-		return false
-	if ( GetLobbyType() != "game" )
-		return false
-	if ( GetMapName() != "mp_lobby" )
-		return false
-	if ( GetPartyLeader( player ) != player )
-	{
-		printt( "Player", player.GetPlayerName(), "tried to 'PrivateMatchScrambleTeams', but is a party follower." )
-		return false
-	}
-	if ( level.ui.privatematch_starting == ePrivateMatchStartState.STARTING )
-		return false
-
-	local players = []
-	foreach ( p in GetPlayerArray() )
-	{
-		if ( p.GetTeam() == TEAM_IMC || p.GetTeam() == TEAM_MILITIA )
-			players.append( p )
-	}
-
-	if ( players.len() < 2 )
-		return false
-
-	local imcCount = players.len() / 2
-	if ( players.len() % 2 == 1 && RandomInt( 2 ) == 0 )
-		imcCount++
-
-	// A scramble that leaves everybody where they were isn't one; reshuffle until at least one player moves
-	for ( local attempt = 0; attempt < 10; attempt++ )
-	{
-		ArrayRandomize( players )
-
-		local moves = 0
-		foreach ( i, p in players )
-		{
-			if ( p.GetTeam() != ( i < imcCount ? TEAM_IMC : TEAM_MILITIA ) )
-				moves++
-		}
-
-		if ( moves > 0 )
-			break
-	}
-
-	foreach ( i, p in players )
-	{
-		if ( p.GetTeam() != ( i < imcCount ? TEAM_IMC : TEAM_MILITIA ) )
-			p.TrueTeamSwitch()
-	}
-
-	UpdatePrivateMatchReadyStatus( true )
-	return true
 }
 
 function ClientCommand_CancelMatchSearch( player, ... )
@@ -2099,21 +2247,22 @@ function ClientCommand_UpdatePrivateMatchSetting( player, ... )
 	printt( "recv UpdatePrivateMatchSetting", vargv[0], vargv[1], vargv[2] )
 
 	local pmVarVal = vargv[2]
+	local gameMode = GetGameModeOfPrivateMatchMode( modeName ) // the score and time limits are playlist vars of the game mode
 
 	switch ( pmVarName )
 	{
 		case "pm_score_limit":
-			if ( modeName == "lts" || modeName == "lf" )
-				SetPlaylistVarOverride( modeName + "_roundscorelimit", "" + pmSettingsMap["pm_score_limit"][modeName][pmVarVal.tointeger()] )
+			if ( gameMode == "lts" || gameMode == "lf" )
+				SetPlaylistVarOverride( gameMode + "_roundscorelimit", "" + pmSettingsMap["pm_score_limit"][gameMode][pmVarVal.tointeger()] )
 			else
-				SetPlaylistVarOverride( modeName + "_scorelimit", "" + pmSettingsMap["pm_score_limit"][modeName][pmVarVal.tointeger()] )
+				SetPlaylistVarOverride( gameMode + "_scorelimit", "" + pmSettingsMap["pm_score_limit"][gameMode][pmVarVal.tointeger()] )
 			break
 
 		case "pm_time_limit":
-			if ( modeName == "lts" || modeName == "lf" )
-				SetPlaylistVarOverride( modeName + "_roundtimelimit", "" + pmVarVal.tointeger() )
+			if ( gameMode == "lts" || gameMode == "lf" )
+				SetPlaylistVarOverride( gameMode + "_roundtimelimit", "" + pmVarVal.tointeger() )
 			else
-				SetPlaylistVarOverride( modeName + "_timelimit", "" + pmVarVal.tointeger() )
+				SetPlaylistVarOverride( gameMode + "_timelimit", "" + pmVarVal.tointeger() )
 			break
 
 		case "pm_burn_cards":

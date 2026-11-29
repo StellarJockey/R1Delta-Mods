@@ -25,6 +25,8 @@ function main()
 			[TEAM_IMC] = 0,
 			[TEAM_MILITIA] = 0
 		}
+		for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+			level.waveSpawnTime[ i ] <- 0
 
 		level.waveSpawnByDropship <- false
 
@@ -2670,7 +2672,10 @@ function CodeCallback_OnPlayerRespawned( player )
 	player.s.respawnTime = Time()
 	player.s.lastAttacker = null
 
-	if (!player.s.hasDoneTryGameModeAnnouncement)
+	// a mode that set SetCallback_OnTryGameModeAnnouncement gets every respawn and decides what to announce
+	if ( level.onTryGameModeAnnouncement )
+		thread level.onTryGameModeAnnouncement.func.acall( [level.onTryGameModeAnnouncement.scope, player] )
+	else if (!player.s.hasDoneTryGameModeAnnouncement)
 		thread TryGameModeAnnouncement( player )
 
 	if ( GameRules.GetGameMode()  == CAPTURE_POINT )
@@ -2960,6 +2965,13 @@ function ShouldAutoBalancePlayer( player, manualSwitch, forceSwitch = false )
 	if ( IsFFABased() )
 		return false
 
+	if ( GameRules.GetGameMode() == SURVIVAL )
+		return false
+
+	// Fireteam and Wingman FFA: teams are filled when players connect, nobody is moved or switches after that
+	if ( IsMultiTeamMode() )
+		return false
+
 	if ( player.s.respawnCount < 1 )
 		return false
 
@@ -3134,24 +3146,24 @@ function AddEntityDestroyedCallback( entity, callbackFunc )
 
 function CodeCallback_WeaponFireInCloak( player )
 {
-    if ( !WeaponCancelsCloak( player.GetActiveWeapon() ) )
-        return
+	if ( !WeaponCancelsCloak( player.GetActiveWeapon() ) )
+		return
 
-    if ( player.IsTitan() )  // Fix timing issue with auto-eject cloak and firing your weapon as a Titan cancelling it.  This assumes we never want cloaked titans!
-        return
+	if ( player.IsTitan() )  // Fix timing issue with auto-eject cloak and firing your weapon as a Titan cancelling it.  This assumes we never want cloaked titans!
+		return
 
-    if ( player.cloakedForever )
-    {
-        player.SetCloakFlicker( 1.0, 2.0 )
-        return
-    }
+	if ( player.cloakedForever )
+	{
+		player.SetCloakFlicker( 1.0, 2.0 )
+		return
+	}
 
-    // Check if we are allowed some cloaked shots based on ability selection
-    if ( player.s.cloakedShotsAllowed > 0 )
-    {
-        player.s.cloakedShotsAllowed--
-        return
-    }
+	// Check if we are allowed some cloaked shots based on ability selection
+	if ( player.s.cloakedShotsAllowed > 0 )
+	{
+		player.s.cloakedShotsAllowed--
+		return
+	}
 
 	DisableCloak( player, 0.5 )
 }
@@ -3255,6 +3267,13 @@ function CodeCallback_OnClientConnectionStarted( player )
 	if ( GameRules.GetGameMode() == COOPERATIVE )
 	{
 		player.SetTeam( TEAM_MILITIA )
+	}
+	// A player keeps his team through a level change. After Survival or a multi team mode (TEAM_SPECTRE, TEAM_SURVIVAL0 and
+	// up) a mode of the IMC and the Militia gets him on one of its teams, the smaller one; the client scripts of those
+	// modes have no other team (cl_scoreboard.nut failed on file.teamElems).
+	else if ( player.GetTeam() > TEAM_MILITIA && GameRules.GetGameMode() != SURVIVAL && !IsMultiTeamMode() )
+	{
+		player.SetTeam( GetTeamPlayerCount( TEAM_IMC ) <= GetTeamPlayerCount( TEAM_MILITIA ) ? TEAM_IMC : TEAM_MILITIA )
 	}
 	else
 	{
@@ -3829,6 +3848,13 @@ function CheckForEmptyTeamVictory()
 	if ( IsFFABased() )
 		return
 
+	if ( GAMETYPE == SURVIVAL )
+		return
+
+	// Fireteam and Wingman FFA have nobody on the IMC or the Militia. A team that leaves is no reason to end the match.
+	if ( IsMultiTeamMode() )
+		return
+
 	if ( IsTrainingLevel() )
 		return
 	if ( GetDeveloperLevel() )
@@ -4204,6 +4230,11 @@ function ClientCommand_PrivateMatchEndMatch( player, ... )
 	if ( IsFFABased() )
 	{
 		winningPlayer = GetWinningPlayer()
+	}
+	else if ( IsMultiTeamMode() )
+	{
+		// Fireteam and Wingman FFA: the team ahead, a tie between the leaders is a draw
+		winningTeam = MultiTeam_GetLeadingTeam()
 	}
 	else if ( !IsRoundBased() )
 	{

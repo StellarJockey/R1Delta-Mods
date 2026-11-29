@@ -279,6 +279,23 @@ function deg_cos( angle )
 	return ( cos( angle * (PI/180) ) )
 }
 
+// Debug print of Titanfall Online's Survival scripts: "[digm] <calling function>() - <arguments>". Prints at developer 1 and up.
+function print_digm( ... )
+{
+	if ( vargc <= 0 )
+		return
+
+	local developerLevel = IsUI() ? GetDeveloperLevel() : developer()
+	if ( developerLevel <= 0 )
+		return
+
+	local msg = vargv[0]
+	for ( local i = 1; i < vargc; i++ )
+		msg = (msg + " " + vargv[i])
+
+	printl( "[digm] " + getstackinfos(2).func + "() - " + msg )
+}
+
 function IsLobby()
 {
 	if ( IsUI() )
@@ -298,6 +315,164 @@ function GetEnemyTeam( team )
 		return TEAM_MILITIA
 	else
 		return TEAM_IMC
+}
+
+// The multi team modes: Fireteam (four teams of three, plus a neutral AI force on TEAM_SPECTRE) and Wingman FFA (eight
+// teams of two). Their players are on the first GetMultiTeamCount() teams from TEAM_SURVIVAL0 up, each team's score is
+// the engine's team score, and level.nv.winningTeam is one team number (TEAM_UNASSIGNED for a draw). Survival has its own
+// rules and is not one of them.
+function GetMultiTeamModeName()
+{
+	// The UI has no GameRules. (IsUI() is false for code the UI runs from the console.)
+	if ( !( "GameRules" in getroottable() ) )
+	{
+		// the private match lobby is on the teams of the mode it has selected (menu/_lobby.nut)
+		if ( IsConnected() && IsLobby() && IsPrivateMatch() )
+		{
+			local lobbyMode = GetModeNameForEnum( level.ui.privatematch_mode )
+			return lobbyMode != null ? lobbyMode : ""
+		}
+
+		return GetConVarString( "mp_gamemode" )
+	}
+
+	return GameRules.GetGameMode()
+}
+
+function IsMultiTeamMode()
+{
+	local gameMode = GetMultiTeamModeName()
+	return gameMode == FIRETEAM || gameMode == WINGMAN_FFA
+}
+
+// The three functions below answer for the given mode, or for the mode being played. The private match lobby asks for the
+// mode that is selected there (menu/_lobby.nut, ui/menu_lobby.nut).
+
+// Players in a team. 0 in every other mode.
+function GetMultiTeamSize( gameMode = null )
+{
+	switch ( gameMode == null ? GetMultiTeamModeName() : gameMode )
+	{
+		case FIRETEAM:
+			return 3
+
+		case WINGMAN_FFA:
+			return 2
+	}
+
+	return 0
+}
+
+// Number of teams. 0 in every other mode.
+function GetMultiTeamCount( gameMode = null )
+{
+	switch ( gameMode == null ? GetMultiTeamModeName() : gameMode )
+	{
+		case FIRETEAM:
+			return 4
+
+		case WINGMAN_FFA:
+			return 8
+	}
+
+	return 0
+}
+
+// The team numbers the mode uses, from TEAM_SURVIVAL0 up. Empty in every other mode.
+function GetMultiTeams( gameMode = null )
+{
+	local teams = []
+	local count = GetMultiTeamCount( gameMode )
+	for ( local i = 0; i < count; i++ )
+		teams.append( TEAM_SURVIVAL0 + i )
+
+	return teams
+}
+
+// Fireteam's four teams are factions, from TEAM_SURVIVAL0 up. Each has:
+//   name            its name, a string token
+//   logo            its insignia. The Kodai and Delta Squad ones are the Titan insignias "Kodai Mining" and "Broken Star"
+//                   (the second in R1Delta's red) as logo materials.
+//   look            TEAM_IMC or TEAM_MILITIA: the side whose models and skins its Pilots and Titans have, which every
+//                   client shows them with (MultiTeam_ApplyFactionLook in client/cl_gamemode_multi_team.nut)
+//   playerSettings  the player settings its players get in place of their loadout's, where they are Spectres
+//                   (MultiTeam_OnPlayerRespawned in mp/_multi_team.nut). null for a faction of Pilots. The settings
+//                   give the body and the first person arms, and give them again when the player leaves a Titan.
+//   titanSkin       the skin of its Titans, a livery the Atlas, Ogre and Stryder bodies of the CORE files have there
+//                   (tools/port-work/survival/fireteam_liveries.py), in place of the side's skin and the insignia; null
+//                   for the side's. Delta Squad: RED-1, an Ogre in R1Delta's red, the red-striped Stryder. Kodai: Titanfall
+//                   Online liveries in Kodai's yellow. Their emblems are the faction's insignia, not the IMC's.
+//   titanArmsSkin   the same livery on the Titan's arms of the first person view (models/weapons/arms/<chassis>pov.mdl)
+// Kodai Industries are the Militia's Spectres and Delta Squad the IMC's. The Spectres of the neutral force are the
+// corporate ones (mp/_ai_soldiers.nut).
+function GetFireteamFaction( team )
+{
+	local factions = [
+		{ name = "#TEAM_MCOR", logo = "../ui/scoreboard_mcorp_logo", look = TEAM_MILITIA, playerSettings = null, titanSkin = null, titanArmsSkin = null },
+		{ name = "#FIRETEAM_TEAM_KODAI", logo = "../ui/scoreboard_kodai_logo", look = TEAM_MILITIA, playerSettings = "pilot_spectre_militia", titanSkin = 228, titanArmsSkin = 3 },
+		{ name = "#TEAM_IMC", logo = "../ui/scoreboard_imc_logo", look = TEAM_IMC, playerSettings = null, titanSkin = null, titanArmsSkin = null },
+		{ name = "#FIRETEAM_TEAM_DELTA", logo = "../ui/scoreboard_delta_squad_logo", look = TEAM_IMC, playerSettings = "pilot_spectre", titanSkin = 227, titanArmsSkin = 2 },
+	]
+
+	local index = team - TEAM_SURVIVAL0
+	return ( index >= 0 && index < factions.len() ) ? factions[ index ] : null
+}
+
+// The name of one of the mode's teams, as a string token. The teams of the modes without factions have the engine's team
+// names ("Team 1" ...).
+function GetMultiTeamNameToken( team, gameMode = null )
+{
+	local faction = ( gameMode == null ? GetMultiTeamModeName() : gameMode ) == FIRETEAM ? GetFireteamFaction( team ) : null
+	return faction != null ? faction.name : "#TEAM_SURVIVAL" + ( team - TEAM_SURVIVAL0 )
+}
+
+// The insignia of one of the mode's teams, as an image: Fireteam's factions have theirs, Wingman FFA's duos the Titan
+// insignias of the generations ("Gen 1 Emblem" for the first). null in a mode with neither: there a player sees his own
+// team as the IMC and every other as the Militia.
+function GetMultiTeamLogo( team, gameMode = null )
+{
+	local mode = gameMode == null ? GetMultiTeamModeName() : gameMode
+	if ( mode == WINGMAN_FFA )
+		return "../models/titans/custom_decals/decal_pack_01/titan_decal_gen" + ( team - TEAM_SURVIVAL0 + 1 ) + "_menu"
+
+	local faction = mode == FIRETEAM ? GetFireteamFaction( team ) : null
+	return faction != null ? faction.logo : null
+}
+
+// The stock side (TEAM_IMC or TEAM_MILITIA) whose pictures stand for a team, as in the loadout menus. A team above the
+// Militia has the IMC's models (the engine picks the Militia's for the Militia only), except Fireteam's factions on the
+// Militia's side (GetFireteamFaction).
+function GetTeamSide( team )
+{
+	if ( team == TEAM_IMC || team == TEAM_MILITIA )
+		return team
+
+	local faction = GetMultiTeamModeName() == FIRETEAM ? GetFireteamFaction( team ) : null
+	return faction != null ? faction.look : TEAM_IMC
+}
+
+// Fireteam and Wingman FFA: the team a player picked in the private match lobby, null if he has none. The engine puts a
+// player back on the IMC or the Militia at every level change, so the lobby (Lobby_StoreMultiTeamPicks in menu/_lobby.nut)
+// writes the picks into playlist var overrides, which the server keeps from level to level: MULTI_TEAM_PICK_VAR + N is
+// "<player UID> <team>". Server only.
+const MULTI_TEAM_PICK_VAR = "multi_team_pick_"
+const MULTI_TEAM_PICK_COUNT = 16
+
+function GetMultiTeamLobbyPick( player )
+{
+	local uid = player.GetUID() + ""
+	for ( local i = 0; i < MULTI_TEAM_PICK_COUNT; i++ )
+	{
+		local value = GetCurrentPlaylistVarOrUseValue( MULTI_TEAM_PICK_VAR + i, "" )
+		if ( value == null || value == "" )
+			continue
+
+		local pick = split( value, " " )
+		if ( pick.len() == 2 && pick[ 0 ] == uid )
+			return pick[ 1 ].tointeger()
+	}
+
+	return null
 }
 
 function GetMapDisplayName( mapname )
@@ -320,6 +495,68 @@ function GetMapDisplayDesc( mapname )
 	else
 		return "#" + mapname + "_CLASSIC_DESC"
 }
+
+// The maps Survival has crate points for: Nexus and Swampland with Titanfall Online's own, and the maps of
+// mp/_gamemode_survival_item_points.nut. tools/port-work/survival/crate_points.py build writes the lines between the two
+// marks, and the same maps into the survival playlist.
+// survival maps begin
+function IsSurvivalMap( mapName )
+{
+	switch ( mapName )
+	{
+		case "mp_nexus":
+		case "mp_swampland":
+		case "mp_airbase":
+		case "mp_angel_city":
+		case "mp_backwater":
+		case "mp_black_water_canal":
+		case "mp_boneyard":
+		case "mp_box":
+		case "mp_coliseum":
+		case "mp_coliseum_column":
+		case "mp_colony":
+		case "mp_colony02":
+		case "mp_complex3":
+		case "mp_corporate":
+		case "mp_crashsite3":
+		case "mp_drydock":
+		case "mp_eden":
+		case "mp_forwardbase_kodai":
+		case "mp_fracture":
+		case "mp_glitch":
+		case "mp_grave":
+		case "mp_harmony_mines":
+		case "mp_haven":
+		case "mp_homestead":
+		case "mp_lagoon":
+		case "mp_lf_deck":
+		case "mp_lf_meadow":
+		case "mp_lf_stacks":
+		case "mp_lf_township":
+		case "mp_lf_traffic":
+		case "mp_lf_uma":
+		case "mp_mia":
+		case "mp_nest2":
+		case "mp_o2":
+		case "mp_outpost_207":
+		case "mp_overlook":
+		case "mp_relic":
+		case "mp_relic02":
+		case "mp_rise":
+		case "mp_runoff":
+		case "mp_sandtrap":
+		case "mp_smugglers_cove":
+		case "mp_switchback":
+		case "mp_thaw":
+		case "mp_training_ground":
+		case "mp_wargames":
+		case "mp_zone_18":
+			return true
+	}
+
+	return false
+}
+// survival maps end
 
 // The converted Titanfall 2 maps are DLC group 5. dlc5_enabled is recomputed from the installed Titanfall 2 files.
 const R2_MAP_DLC_GROUP = 5
@@ -373,9 +610,13 @@ function IsSpecialMap( mapName )
 	return mapName == "mp_mia" || mapName == "mp_nest2" || mapName == "mp_box" || mapName == "mp_npe"
 }
 
-// false for a map that does not have the given ePrivateMatchModes name (Titanfall 2 maps and special maps); true for every other map
+// false for a map that does not have the given ePrivateMatchModes name (Titanfall 2 maps and special maps); true for every other map.
+// Survival (and its Trios playlist) runs on the maps it has crate points for.
 function MapSupportsMode( mapName, modeName )
 {
+	if ( GetGameModeOfPrivateMatchMode( modeName ) == SURVIVAL )
+		return IsSurvivalMap( mapName )
+
 	if ( IsSpecialMap( mapName ) )
 		return modeName != CAPTURE_POINT && modeName != COOPERATIVE && modeName != CAMPAIGN
 
@@ -1084,6 +1325,17 @@ function GetTitanCoreBuildTime()
 		buildTime = ( buildTime * TURBO_CORE_BUILD_TIME_SCALE ).tointeger()
 
 	return buildTime
+}
+
+// A private match mode (ePrivateMatchModes) is a game mode, and the match runs the playlist of the same name
+// (GameRules_ChangeMap). Survival Trios is the playlist SURVIVAL_TRIOS of the game mode SURVIVAL, so for that mode the game
+// mode (mp_gamemode, GAMETYPE, the prefix of its playlist vars such as survival_timelimit) is SURVIVAL.
+function GetGameModeOfPrivateMatchMode( modeName )
+{
+	if ( modeName == SURVIVAL_TRIOS )
+		return SURVIVAL
+
+	return modeName
 }
 
 function IsMultiGamemodePlaylist( playlist = null )

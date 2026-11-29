@@ -19,6 +19,7 @@ GAMETYPE_TEXT[ COOPERATIVE ] 			<- "#GAMEMODE_COOP"
 GAMETYPE_TEXT[ TITAN_BRAWL_AUTO ] 		<- "#GAMEMODE_TITAN_BRAWL_AUTO"
 GAMETYPE_TEXT[ VARIETY_PACK ] 			<- "#PL_variety_pack"
 GAMETYPE_TEXT[ "all_mini" ] 			<- "#PL_variety_pack_mini"
+GAMETYPE_TEXT[ SURVIVAL_TRIOS ] 		<- "#PL_survival_trios" // a playlist of SURVIVAL that the private match lists as a mode
 
 GAMETYPE_DESC <- {}
 GAMETYPE_DESC[ TEAM_DEATHMATCH ] 		<- "#GAMEMODE_PILOT_HUNTER_HINT"
@@ -31,6 +32,7 @@ GAMETYPE_DESC[ TITAN_TAG ] 				<- "#GAMEMODE_TITAN_TAG_HINT"
 GAMETYPE_DESC[ TITAN_BRAWL_AUTO ] 		<- "#GAMEMODE_TITAN_BRAWL_AUTO_HINT"
 GAMETYPE_DESC[ VARIETY_PACK ] 			<- "#PL_variety_pack_desc"
 GAMETYPE_DESC[ "all_mini" ] 			<- "#PL_variety_pack_mini_desc"
+GAMETYPE_DESC[ SURVIVAL_TRIOS ] 		<- "#PL_survival_trios_desc"
 
 GAMETYPE_ICON <- {}
 GAMETYPE_ICON[ TEAM_DEATHMATCH ] 		<- "../ui/menu/playlist/tdm"
@@ -48,6 +50,7 @@ GAMETYPE_ICON[ RANKED_PLAY ] 			<- "../ui/scoreboard_secret_logo"
 
 GAMETYPE_ICON[ VARIETY_PACK ] 			<- "../ui/menu/playlist/all"
 GAMETYPE_ICON[ "all_mini" ] 			<- "../ui/menu/playlist/all"
+GAMETYPE_ICON[ SURVIVAL_TRIOS ] 		<- "../ui/menu/playlist/classic"
 GAMETYPE_STAR_SCORE_REQUIREMENT <- {}
 GAMETYPE_STAR_SCORE_REQUIREMENT[ TEAM_DEATHMATCH ] 		<- [ 5, 10, 20 ]
 GAMETYPE_STAR_SCORE_REQUIREMENT[ CAPTURE_POINT ] 		<- [ 500, 1500, 2500 ]
@@ -86,7 +89,23 @@ COOP_STAR_SCORE_REQUIREMENT[ "mp_zone_18" ]					<- [ 615, 1235, 1855 ]
 COOP_STAR_SCORE_REQUIREMENT[ "mp_wargames" ]				<- [ 570, 1145, 1715 ]
 COOP_STAR_SCORE_REQUIREMENT[ "mp_swampland" ]				<- [ 655, 1310, 1970 ]
 
-COOP_STAR_SCORE_REQUIREMENT[ "mp_nest2" ]				<- [ 860, 1720, 2580 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_nest2" ]					<- [ 860, 1720, 2580 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_blackwater_canal" ]		<- [ 610, 1225, 1840 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_colony02" ]				<- [ 570, 1145, 1715 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_complex3" ]				<- [ 710, 1420, 2130 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_eden" ]					<- [ 935, 1875, 2810 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_forwardbase_kodai" ]		<- [ 645, 1295, 1945 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_glitch" ]		<- [ 750, 1500, 2250 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_grave" ]		<- [ 750, 1505, 2255 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_homestead" ]		<- [ 660, 1325, 1990 ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_deck" ]		<- [ 0, ,  ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_meadow" ]		<- [ 0, ,  ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_stacks" ]		<- [ 0, ,  ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_township" ]		<- [ 0, ,  ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_traffic" ]		<- [ 0, ,  ]
+//COOP_STAR_SCORE_REQUIREMENT[ "mp_lf_uma" ]		<- [ 0, ,  ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_relic02" ]		<- [ 540, 1085, 1625 ]
+COOP_STAR_SCORE_REQUIREMENT[ "mp_thaw" ]		<- [ 580, 1160, 1740 ]
 
 COOP_STAR_SCORE_REQUIREMENT[ "default" ]					<- [ 10000, 10000, 10000 ]
 
@@ -408,6 +427,42 @@ if ( IsClient() )
 	GameMode_SetDefaultScoreLimits( TURBO_TITAN_FFA, 20, 0 )
 	GameMode_SetDefaultTimeLimits( TURBO_TITAN_FFA, 15, 0 )
 
+	// Survival, from Titanfall Online: teams of survivors (TEAM_SURVIVAL0 and up; teams of two, of three in the survival_trios
+	// playlist) against the Spectre team.
+	// No score limit: the match ends on the time limit, when no survivor is left, or when the evac dropship leaves.
+	GameMode_Create( SURVIVAL )
+	GameMode_SetName( SURVIVAL, "#GAMEMODE_SURVIVAL" )
+	GameMode_SetDesc( SURVIVAL, "#GAMEMODE_SURVIVAL_HINT" )
+	GameMode_SetIcon( SURVIVAL, "../ui/menu/playlist/classic" )
+	GameMode_AddServerScript( SURVIVAL, "mp/_gamemode_survival" )
+	GameMode_AddClientScript( SURVIVAL, "client/cl_gamemode_survival" )
+	GameMode_SetDefaultScoreLimits( SURVIVAL, 0, 0 )
+	GameMode_SetDefaultTimeLimits( SURVIVAL, 15, 0 ) // the evac is called at 10 minutes at the latest and takes under 2 minutes
+
+	// Fireteam: four teams of three (TEAM_SURVIVAL0 to TEAM_SURVIVAL3) play Attrition against each other and against one
+	// neutral AI force (TEAM_SPECTRE). The first team to the score limit, or the team ahead at the time limit, wins.
+	GameMode_Create( FIRETEAM )
+	GameMode_SetName( FIRETEAM, "#GAMEMODE_FIRETEAM" )
+	GameMode_SetGameModeAnnouncement( FIRETEAM, "GameModeAnnounce_AT" )
+	GameMode_SetDesc( FIRETEAM, "#GAMEMODE_FIRETEAM_HINT" )
+	GameMode_SetIcon( FIRETEAM, "../ui/menu/playlist/at" )
+	GameMode_AddServerScript( FIRETEAM, "mp/_gamemode_fireteam" ) // includes mp/_multi_team, the rules both multi team modes share
+	GameMode_AddClientScript( FIRETEAM, "client/cl_gamemode_multi_team" )
+	GameMode_SetDefaultScoreLimits( FIRETEAM, 150, 0 )
+	GameMode_SetDefaultTimeLimits( FIRETEAM, 15, 0 )
+
+	// Wingman FFA: Free For All in teams of two (TEAM_SURVIVAL0 to TEAM_SURVIVAL7). A Pilot kill is one point for the
+	// killer's team. The first team to the score limit, or the team ahead at the time limit, wins.
+	GameMode_Create( WINGMAN_FFA )
+	GameMode_SetName( WINGMAN_FFA, "#GAMEMODE_WINGMAN_FFA" )
+	GameMode_SetGameModeAnnouncement( WINGMAN_FFA, "GameModeAnnounce_TDM" )
+	GameMode_SetDesc( WINGMAN_FFA, "#GAMEMODE_WINGMAN_FFA_HINT" )
+	GameMode_SetIcon( WINGMAN_FFA, "../ui/menu/playlist/wingman_lts" )
+	GameMode_AddServerScript( WINGMAN_FFA, "mp/_gamemode_wingman_ffa" ) // includes mp/_multi_team, the rules both multi team modes share
+	GameMode_AddClientScript( WINGMAN_FFA, "client/cl_gamemode_multi_team" )
+	GameMode_SetDefaultScoreLimits( WINGMAN_FFA, 40, 0 )
+	GameMode_SetDefaultTimeLimits( WINGMAN_FFA, 15, 0 )
+
 // Don't remove items from this list once the game is in production
 // Durango online analytics needs the numbers for each mode to stay the same
 // DO NOT CHANGE THESE VALUES AFTER THEY HAVE GONE LIVE
@@ -446,7 +501,10 @@ enum eGameModes
 
 	TITAN_FFA_ID =						28,
 	TURBO_TITAN_BRAWL_ID =				29,
-	TURBO_TITAN_FFA_ID =				30
+	TURBO_TITAN_FFA_ID =				30,
+	SURVIVAL_ID =						32,
+	FIRETEAM_ID =						33,
+	WINGMAN_FFA_ID =					34
 }
 
 gameModesStringToIdMap <- {}
@@ -484,6 +542,9 @@ gameModesStringToIdMap[ BURN_CARD_ESCALATION ]					<- eGameModes.BURN_CARD_ESCAL
 gameModesStringToIdMap[ TITAN_FFA ]							<- eGameModes.TITAN_FFA_ID
 gameModesStringToIdMap[ TURBO_TITAN_BRAWL ]					<- eGameModes.TURBO_TITAN_BRAWL_ID
 gameModesStringToIdMap[ TURBO_TITAN_FFA ]						<- eGameModes.TURBO_TITAN_FFA_ID
+gameModesStringToIdMap[ SURVIVAL ]							<- eGameModes.SURVIVAL_ID
+gameModesStringToIdMap[ FIRETEAM ]							<- eGameModes.FIRETEAM_ID
+gameModesStringToIdMap[ WINGMAN_FFA ]						<- eGameModes.WINGMAN_FFA_ID
 
 GameMode_VerifyModes()
 

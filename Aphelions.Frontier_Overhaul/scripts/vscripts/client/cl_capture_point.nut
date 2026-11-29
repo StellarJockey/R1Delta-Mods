@@ -1,5 +1,5 @@
 //********************************************************************************************
-//	capture_point mp gametype client script
+//	capture_point mp gametype client script FO
 //********************************************************************************************
 
 const TEAM_NEUTRAL = 0
@@ -29,6 +29,8 @@ const CAPTURE_POINT_UI_UPDATE = "CapturePointUIUpdate"
 
 function main()
 {
+	level.hardpointIDsToOwner <- {}
+
 	Globalize( CapturePoint_AddPlayer )
 	Globalize( ShowHardpointIcons )
 	Globalize( HideHardpointIcons )
@@ -56,7 +58,6 @@ function main()
 	AddCreatePilotCockpitCallback( CapturePointHudInit )
 	AddCreateTitanCockpitCallback( CapturePointHudInit )
 
-	level.hardpointIDsToOwner <- {}
 }
 
 // INITIALIZATION
@@ -146,10 +147,11 @@ function InitializeHardpoint( hardpoint )
 	else
 		hardpoint.s.worldIcon.Show()
 
-	if ( !( index in level.hardpointIDsToOwner ) )
+	if ( "hardpointIDsToOwner" in level && !( index in level.hardpointIDsToOwner ) )
 		level.hardpointIDsToOwner[index] <- null
 
-	level.hardpointIDsToOwner[ index ] = hardpoint.GetTeam()
+	if ( "hardpointIDsToOwner" in level )
+		level.hardpointIDsToOwner[ index ] = hardpoint.GetTeam()
 
 	//---------------------------------------------
 	// Set up data about the hardpoint
@@ -320,7 +322,14 @@ function HardpointChanged( hardpoint )
 		return
 
 	local index = hardpoint.GetHardpointID()
-	level.hardpointIDsToOwner[ index ] = hardpoint.GetTeam()
+	if ( index < 0 )
+		return
+
+	if ( "hardpointIDsToOwner" in level && !( index in level.hardpointIDsToOwner ) )
+		level.hardpointIDsToOwner[index] <- null
+
+	if ( "hardpointIDsToOwner" in level )
+		level.hardpointIDsToOwner[ index ] = hardpoint.GetTeam()
 
 	local player = GetLocalViewPlayer()
 	if ( !IsValid( player ) )

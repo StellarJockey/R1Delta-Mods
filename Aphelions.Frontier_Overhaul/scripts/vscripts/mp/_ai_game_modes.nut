@@ -24,6 +24,9 @@ const PLAYER_KPS_LIMIT = 0.75		// fraction of player count needed to be killed w
 const MID_SPEC_MAX_AI_COUNT = 9		// max number of AI per side when playing on less then high-end machines (durango)
 const MID_SPEC_PLAYER_CUTOFF = 8	// treat the server as high-end when the player count is less or equal to this.
 
+// Survival: a Spectre squad drops at a point of interest a living survivor is in, not at the frontline
+const SURVIVAL_POPULATED_POI_RADIUS = 2048 // the radius (2D) of the point of interest of a map's own drop pod spawn point
+const SURVIVAL_DROPPOD_MIN_PLAYER_DIST = 512 // no pod lands closer than this to a living survivor
 
 function main()
 {
@@ -101,6 +104,14 @@ function main()
 	level.midSpecAICount[ TEAM_IMC ] <- level.max_npc_per_side
 	level.midSpecAICount[ TEAM_MILITIA ] <- level.max_npc_per_side
 
+	// the Survival teams. Only TEAM_SPECTRE gets AI, but players of any team are counted in these tables
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+	{
+		level.occupiedAISlots[ i ] <- 0
+		level.levelAICount[ i ] <- level.max_npc_per_side
+		level.gameModeAICount[ i ] <- level.max_npc_per_side
+		level.midSpecAICount[ i ] <- level.max_npc_per_side
+	}
 	level.npcRespawnWait <- 10
 
 	level.modifyAISlots <- {}
@@ -117,6 +128,12 @@ function main()
 	// Start with the normal caps (12/9). AdjustNPCSpawns() raises them if need be
 	UpdateNPCCaps( false )
 
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+	{
+		level.modifyAISlots[ i ] <- 0
+		level.aiSpawnCounter[ i ] <- 0
+	}
+
 	// debug stuff
 	Globalize( DebugSendClientFrontline )
 	Globalize( DebugSendClientFrontlineAllPlayers )
@@ -128,11 +145,13 @@ function main()
 	Globalize( DrawMapCenter )
 	Globalize( MoveBot )
 
-	file.botIndex <-
+	file.botIndex <- 
 	{
-	 	[TEAM_IMC] = 0,
+	 	[TEAM_IMC] = 0, 
 	 	[TEAM_MILITIA] = 0
 	}
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+		file.botIndex[ i ] <- 0
 
 	RegisterSignal( "EndDebugSquadIndex" )
 
@@ -152,8 +171,13 @@ function main()
 //	file.debug = DEBUG_NPC_SPAWN // + DEBUG_ASSAULTPOINT // + DEBUG_KPS // + DEBUG_FRONTLINE_SELECTED
 	// end debug stuff
 
+	level.EnableAIWeaponDrop <- true // false: the AI squads of the game mode do not drop their weapons (Survival)
+
 	SpawnPoints_SetRatingMultipliers_Enemy( TD_AI, -2.0, -0.25, 0.0 )
 	SpawnPoints_SetRatingMultipliers_Friendly( TD_AI, 0.5, 0.25, 0.0 )
+
+	AddSpawnCallback( "npc_titan", SetupFakePilotValues )
+	AddDamageByCallback( "npc_titan", TryNPCTitanExecution )
 
 	// NEW: DRONES OUTSIDE COOP MODE
 	local mode = GameRules.GetGameMode()
@@ -826,6 +850,7 @@ function FreeAISlotOnDeathThread( soldier )
 }
 
 
+
 //////////////////////////////////////////////////////////
 function SetupTeamDeathmatchNPCs()
 {
@@ -930,8 +955,11 @@ function TeamDeathmatchSpawnNPCsThink()
         if ( !Flag( "Disable_MILITIA" ) )
             thread TeamDeathmatchSpawnNPCs( TEAM_MILITIA )
 
-        wait level.npcRespawnWait
-    }
+		if ( !Flag( "Disable_SPECTRE" ) )
+			thread TeamDeathmatchSpawnNPCs( TEAM_SPECTRE )
+
+		wait level.npcRespawnWait
+	}
 }
 
 function GetGruntBonusForTeam( team )
@@ -961,6 +989,11 @@ function TeamDeathmatchSpawnNPCs( team )
 
 	while ( numFreeSlots >= GetSpawnSquadSize( team ) )
 	{
+		// Survival: no squad while no living survivor is in a point of interest it could drop at; the next try is
+		// level.npcRespawnWait later (TeamDeathmatchSpawnNPCsThink)
+		if ( GameRules.GetGameMode() == SURVIVAL && !GetPopulatedPOIDropPodSpawnPoint( SpawnPoints_GetDropPod(), team ) )
+			return
+
 		// this will do all the heavy lifting of where and how many to spawn and what they should do once they are in the match.
 		thread SpawnFrontlineSquad( team, numFreeSlots )
 
@@ -970,6 +1003,7 @@ function TeamDeathmatchSpawnNPCs( team )
 		// the function above will have used up some free slots, lets see how many remain
 		numFreeSlots = GetFreeAISlots( team )
 	}
+
 }
 
 function SpawnFrontlineSquad( team, numFreeSlots )
@@ -1014,11 +1048,23 @@ function SpawnFrontlineSquad( team, numFreeSlots )
 	}
 	Assert( spawnPointArray.len() )
 
-	local spawnPoint = GetFrontlineSpawnPoint( spawnPointArray, team, squadIndex, shouldSpawnSpectre, useStartSpawn )
+	// Survival: a squad drops only at a point of interest a living survivor is in, and holds it
+	local populatedPOIGoal = null
+	local spawnPoint
+	if ( GameRules.GetGameMode() == SURVIVAL )
+	{
+		spawnPoint = GetPopulatedPOIDropPodSpawnPoint( SpawnPoints_GetDropPod(), team )
+		if ( !spawnPoint )
+			return
+		populatedPOIGoal = GetDropPodSpawnPointPOI( spawnPoint ).goal
+	}
+	else
+	{
+		spawnPoint = GetFrontlineSpawnPoint( spawnPointArray, team, squadIndex, shouldSpawnSpectre, useStartSpawn )
+	}
 	Assert( spawnPoint )
 	++level.aiSpawnCounter[ team ]
 
-	/////////////////////////////
 	local npcArray
     if ( shouldSpawnSpectre )
 	{
@@ -1026,7 +1072,8 @@ function SpawnFrontlineSquad( team, numFreeSlots )
     }
 	else
 	{
-		if ( Flag( "DisableDropships" ) || GameRules.GetGameMode() == EXFILTRATION )
+		// Fireteam: the grunts of the neutral force (TEAM_SPECTRE) only come in drop pods. The troop dropship has a model, sounds and turrets for the IMC and the Militia only.
+		if ( Flag( "DisableDropships" ) || GameRules.GetGameMode() == EXFILTRATION || GameRules.GetGameMode() == FIRETEAM )
 		{
 			Assert( squadSize <= GetFreeAISlots(team) )
 			npcArray = Spawn_TrackedDropPodGruntSquad( team, squadSize, spawnPoint, squadName )
@@ -1043,6 +1090,11 @@ function SpawnFrontlineSquad( team, numFreeSlots )
 
 	// Route the squad based on gamemode. Frontline-based modes use the old path;
 	// CTF gets dynamic objective logic via SquadFlagRunThink.
+
+	// make the squad assault the correct frontline, or hold the point of interest it dropped at
+	if ( populatedPOIGoal )
+		SquadAssault( npcArray, populatedPOIGoal )
+
 	if ( GameRules.GetGameMode() == CAPTURE_THE_FLAG )
 	{
 		if ( CTF_DEBUG )
@@ -1057,6 +1109,11 @@ function SpawnFrontlineSquad( team, numFreeSlots )
 	{
 		// make the squad assault the correct frontline
 		SquadAssaultFrontline( npcArray, squadIndex )
+	}
+	if ( level.EnableAIWeaponDrop == false )
+	{
+		foreach ( npc in npcArray )
+			npc.SetWeaponDrop( level.EnableAIWeaponDrop )
 	}
 }
 
@@ -1416,6 +1473,61 @@ function SquadValidForClass( squadName, classnameToMatch )
 }
 
 
+// the point of interest a drop pod spawn point belongs to, { center, radius, goal (where its AI goes) }: spawn.nut sets them on
+// the ones it makes for maps without any (Kings Canyon), and a map's own drop pod spawn point is the center of a point of
+// interest of its own
+function GetDropPodSpawnPointPOI( spawnpoint )
+{
+	if ( "poiCenter" in spawnpoint.s )
+		return { center = spawnpoint.s.poiCenter, radius = spawnpoint.s.poiRadius, goal = spawnpoint.s.poiGoal }
+	return { center = spawnpoint.GetOrigin(), radius = SURVIVAL_POPULATED_POI_RADIUS, goal = spawnpoint.GetOrigin() }
+}
+
+// a random free drop pod spawn point in a point of interest with a living survivor in it, at least
+// SURVIVAL_DROPPOD_MIN_PLAYER_DIST from every living survivor; null if there is none
+function GetPopulatedPOIDropPodSpawnPoint( spawnPointArray, team )
+{
+	local survivorOrigins = []
+	foreach ( player in GetPlayerArray() )
+	{
+		if ( IsAlive( player ) && player.GetTeam() >= TEAM_SURVIVAL0 )
+			survivorOrigins.append( player.GetOrigin() )
+	}
+	if ( !survivorOrigins.len() )
+		return null
+
+	local minPlayerDistSqr = SURVIVAL_DROPPOD_MIN_PLAYER_DIST * SURVIVAL_DROPPOD_MIN_PLAYER_DIST
+	local choices = []
+	foreach ( spawnpoint in spawnPointArray )
+	{
+		if ( !IsSpawnpointValidDrop( spawnpoint, team ) )
+			continue
+
+		local poi = GetDropPodSpawnPointPOI( spawnpoint )
+		local populatedRadiusSqr = poi.radius * poi.radius
+		local origin = spawnpoint.GetOrigin()
+		local populated = false
+		local tooClose = false
+		foreach ( survivorOrigin in survivorOrigins )
+		{
+			if ( Distance2DSqr( survivorOrigin, poi.center ) <= populatedRadiusSqr )
+				populated = true
+			if ( DistanceSqr( survivorOrigin, origin ) < minPlayerDistSqr )
+			{
+				tooClose = true
+				break
+			}
+		}
+
+		if ( populated && !tooClose )
+			choices.append( spawnpoint )
+	}
+
+	if ( !choices.len() )
+		return null
+	return Random( choices )
+}
+
 function GetFrontlineSpawnPoint( spawnPointArray, team, squadIndex, shouldSpawnSpectre, useStartSpawn )
 {
 	local frontlinePoint = GetFrontlineGoal( squadIndex, team, shouldSpawnSpectre )
@@ -1459,26 +1571,34 @@ function InitFrontLine()
 	file.nextOverrunCheck <- Time()
 	file.frontlineGroupTable <- {}
 	file.currentFrontline <- null
-
-	file.frontlineTeamSide <-
-	{
-		[TEAM_IMC] = 0,
+	
+	file.frontlineTeamSide <- 
+	{ 
+		[TEAM_IMC] = 0, 
 		[TEAM_MILITIA] = 1
 	}
 
-	file.npcDeathPerTeam <-
+	file.npcDeathPerTeam <- 
 	{
-		[TEAM_UNASSIGNED] = [],
-		[TEAM_IMC] = [],
+		[TEAM_UNASSIGNED] = [], 
+		[TEAM_IMC] = [], 
 		[TEAM_MILITIA] = []
 	}
 
-	file.playerDeathPerTeam <-
+	file.playerDeathPerTeam <- 
 	{
-	 	[TEAM_UNASSIGNED] = [],
-	 	[TEAM_IMC] = [],
+	 	[TEAM_UNASSIGNED] = [], 
+	 	[TEAM_IMC] = [], 
 	 	[TEAM_MILITIA] = []
 	 }
+
+	// Survival: the Spectre team and the survivor teams are on the side of TEAM_MILITIA
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+	{
+		file.frontlineTeamSide[ i ] <- 1
+		file.npcDeathPerTeam[ i ] <- []
+		file.playerDeathPerTeam[ i ] <- []
+	}
 
 	InitFrontlineGroups()
 	if ( !file.frontlineGroupTable.len() )
@@ -1689,6 +1809,11 @@ function CheckFrontlineOverrun( losingTeam )
 			otherTeam = TEAM_IMC
 			break
 		}
+		case TEAM_SPECTRE:
+		{
+			otherTeam = TEAM_SURVIVAL0
+			break
+		}
 		default:
 		{
 			// FIX: Exit if the dying entity is neutral/unassigned
@@ -1696,7 +1821,11 @@ function CheckFrontlineOverrun( losingTeam )
 		}
 	}
     
-	local teamScore = [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ]
+	if ( losingTeam >= TEAM_SURVIVAL0 && losingTeam < TEAM_COUNT )
+		otherTeam = TEAM_SPECTRE
+
+	local teamScore = []
+	teamScore.resize( TEAM_COUNT, 0.0 )
 	local frontline = file.currentFrontline
 	local center = frontline.frontlineCenter
 	local combatDir = GetTeamCombatDir( frontline, otherTeam )
@@ -1706,6 +1835,9 @@ function CheckFrontlineOverrun( losingTeam )
 	foreach( player in playerArray )
 	{
 		local team = player.GetTeam()
+		// Fireteam: every player team is against the neutral force, so on the frontline they are one side, the first team's
+		if ( team > TEAM_SURVIVAL0 && IsMultiTeamMode() )
+			team = TEAM_SURVIVAL0
 		local offsetCenter = team == losingTeam ? center - combatDir * 512 : center
 
 		if ( IsPointInFrontofLine( player.GetOrigin(), offsetCenter, combatDir ) )
@@ -2101,7 +2233,15 @@ function SetFrontlineSides( frontline, winningTeam )
 			otherTeam = TEAM_IMC
 			break
 		}
+		case TEAM_SPECTRE:
+		{
+			otherTeam = TEAM_SURVIVAL0
+			break
+		}
 	}
+
+	if ( winningTeam >= TEAM_SURVIVAL0 && winningTeam < TEAM_COUNT )
+		otherTeam = TEAM_SPECTRE
 	local center = frontline.frontlineCenter
 
 	// combatDir is towards side 1, away from side 0
@@ -2119,14 +2259,19 @@ function SetFrontlineSides( frontline, winningTeam )
 		if ( IsPlayer( player ) && player.GetDoomedState() )
 			continue
 
+		local playerTeam = player.GetTeam()
+		// Fireteam: every player team is against the neutral force, so on the frontline they are one side, the first team's
+		if ( playerTeam > TEAM_SURVIVAL0 && IsMultiTeamMode() )
+			playerTeam = TEAM_SURVIVAL0
+
 		if ( IsPointInFrontofLine( player.GetOrigin(), center, combatDir ) )
 		{
-			if ( player.GetTeam() == winningTeam )
+			if ( playerTeam == winningTeam )
 				teamCount[ 1 ]++
 		}
 		else
 		{
-			if ( player.GetTeam() == winningTeam )
+			if ( playerTeam == winningTeam )
 				teamCount[ 0 ]++
 		}
 
@@ -2243,7 +2388,12 @@ function CheckFrontlineNPCLosses( losingTeam )
 function FrontlineDeath( ent, damageInfo )
 {
 	if ( ent.IsTitan() && !ent.GetTitanSoul().GetBossPlayer() )
+	{
+		if ( ent.s.fakePilotProp )
+			ent.s.fakePilotProp.Kill()
+
 		return	// don't care about npc_titans that wasn't controlled by a player
+	}
 
 	if ( ent.IsNPC() && !ent.IsTitan() )
 	{
@@ -2516,6 +2666,9 @@ function SquadAssault( squad, pos )
 			thread DrawAssaultGoal( squad[ i ], nodePos )
 	}
 }
+
+
+
 
 
 // debug functions
@@ -2864,6 +3017,8 @@ function MoveBot( team )
 }
 
 
+
+
 function EntitiesDidLoad()
 {
 	switch( GameRules.GetGameMode() )
@@ -3097,4 +3252,41 @@ function SquadHardpointRunThink( squad, squadIndex )
 
 	// Let the existing hardpoint state machine take over.
 	thread SquadCapturePointThink( squadName, hp, team )
+}
+
+function SetupFakePilotValues( titan )
+{
+	titan.s.fakePilotModel <- ""
+	titan.s.fakePilotProp <- null
+
+	titan.s.npc_AllowTeamRodeo <- false
+}
+
+const NPC_TITAN_EXECUTIONS = 0
+function TryNPCTitanExecution( ent, damageInfo )
+{
+	if ( !NPC_TITAN_EXECUTIONS )
+		return
+
+	if ( "isFO_Titan" in ent.s || "pilotIsNPCCaptain" in ent.s )
+		return
+
+	local attacker = damageInfo.GetAttacker()
+	if ( !ent.IsTitan() )
+	    return
+
+	if ( damageInfo.GetDamageSourceIdentifier() != eDamageSourceId.titan_melee )
+		return
+
+	if ( !TitanHasPilotInTitan( attacker ) )
+		return
+
+	if ( !ent.GetDoomedState() )
+		return
+
+	if ( !CodeCallback_IsValidMeleeExecutionTarget( attacker, ent ) )
+		return
+
+    damageInfo.SetDamage( 0 )
+	thread PlayerTriesExecutionMelee( attacker, ent )
 }

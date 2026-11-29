@@ -1,4 +1,4 @@
-function main()
+function main() // FO
 {
 	Globalize( ScoreEventNameToInteger )
 	Globalize( ScoreEventFromName )
@@ -929,7 +929,7 @@ function InitScoreEvents()
 	event.SetSplashText( "Killed Combat Drone%s1" )
 	event.SetXPType( XP_TYPE.NPC_KILL )
 	event.SetShouldStackDisplay( true )
-	
+
 	event = cScoreEvent( "DroppodKill" )
 	event.SetPointValue( POINTVALUE_DROPPOD_KILL )
 	event.SetSplashText( "#SCORE_EVENT_DROPPOD_SMASH_KILL" )
@@ -2625,7 +2625,7 @@ function ScoreEventForNPCKilled(npc, damageInfo)
 				{
 					if ( IsBubbleShieldMinion( npc ) )
 						return "Auto_Titan_Killed_Bubble_Shield_Grunt"
-				}	
+				}
 					
 				return "Auto_Pilot_" + scoreEvent
 			}
@@ -2683,6 +2683,7 @@ function ScoreEventForNPCKilled(npc, damageInfo)
 				if ( npc.GetTeam() == TEAM_IMC )
 					scoreEvent = "MeleeHumanAttackVs_IMC_Soldier"
 			}
+
 			if ( damageSourceId == eDamageSourceId.human_execution )
 			{
 				scoreEvent =  "MeleeHumanExecutionVsGrunt"

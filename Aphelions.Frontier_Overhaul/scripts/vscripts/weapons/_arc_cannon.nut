@@ -853,7 +853,19 @@ function GetArcCannonTargets( origin, player )
 	if ( ARC_CANNON_TARGETS_MISSILES )
 	{
 		local enemyTeam = GetEnemyTeam( playerTeam )
-		targets.extend( GetProjectileArrayEx( "rpg_missile", IsFFABased() ? -1 : enemyTeam, origin, ARC_CANNON_TITAN_RANGE_CHAIN ) )
+		if ( IsMultiTeamMode() )
+		{
+			// several enemy teams: the missiles of every team but the player's
+			foreach ( missile in GetProjectileArrayEx( "rpg_missile", -1, origin, ARC_CANNON_TITAN_RANGE_CHAIN ) )
+			{
+				if ( IsValid( missile ) && missile.GetTeam() != playerTeam )
+					targets.append( missile )
+			}
+		}
+		else
+		{
+			targets.extend( GetProjectileArrayEx( "rpg_missile", IsFFABased() ? -1 : enemyTeam, origin, ARC_CANNON_TITAN_RANGE_CHAIN ) )
+		}
 	}
 
 	return targets

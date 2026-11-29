@@ -119,6 +119,11 @@ function main()
 	level.teamTrackRPGUsage <- {}
 	level.teamTrackRPGUsage[ TEAM_IMC ] <- 0
 	level.teamTrackRPGUsage[ TEAM_MILITIA ] <- 0
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i ) // the Survival teams
+	{
+		level.defaultTeamSquads[ i ] <- []
+		level.teamTrackRPGUsage[ i ] <- 0
+	}
 
 	level.spectreSpawnStyle <- eSpectreSpawnStyle.MORE_FOR_ENEMY_TITANS
 

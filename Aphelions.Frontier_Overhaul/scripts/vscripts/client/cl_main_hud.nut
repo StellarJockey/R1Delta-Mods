@@ -1227,7 +1227,7 @@ function TitanBuildBarThink( cockpit, player )
 		}
 		else
 		{
-			totalTime = GetCurrentPlaylistVarInt( "titan_core_build_time", TITAN_CORE_BUILD_TIME )
+			totalTime = GetTitanCoreBuildTime()
 			remainingTime = soul.GetNextCoreChargeAvailable() - Time()
 
 			buildingIcon = GetCoreBuildingIcon( player )
@@ -2374,15 +2374,9 @@ function MainHud_InitScoreBars( vgui, player, scoreGroup )
 	local enemyTeam = friendlyTeam == TEAM_IMC ? TEAM_MILITIA : TEAM_IMC
 
 	if ( IsRoundBased() )
-	{
-		level.scoreLimit[TEAM_IMC] <- IsMultiplayer() ? GetRoundScoreLimit_FromPlaylist() : 0
-		level.scoreLimit[TEAM_MILITIA] <- IsMultiplayer() ? GetRoundScoreLimit_FromPlaylist() : 0
-	}
+		SetScoreLimitForAllTeams( IsMultiplayer() ? GetRoundScoreLimit_FromPlaylist() : 0 )
 	else
-	{
-		level.scoreLimit[TEAM_IMC] <- IsMultiplayer() ? GetScoreLimit_FromPlaylist() : 0
-		level.scoreLimit[TEAM_MILITIA] <- IsMultiplayer() ? GetScoreLimit_FromPlaylist() : 0
-	}
+		SetScoreLimitForAllTeams( IsMultiplayer() ? GetScoreLimit_FromPlaylist() : 0 )
 
 	scoreboardProgressBars.ScoresFriendly 		<- scoreGroup.CreateElement( "ScoresFriendly", panel )
 	scoreboardProgressBars.ScoresFriendly.SetBarProgressSourceEntity( player )
@@ -2405,7 +2399,8 @@ function MainHud_InitScoreBars( vgui, player, scoreGroup )
 	scoreboardProgressBars.GameInfo_Label 	<- scoreGroup.CreateElement( "GameInfoLabel", panel )
 	scoreboardProgressBars.GameInfo_Icon 	<- scoreGroup.CreateElement( "GameInfoTeamIcon", panel )
 
-	if ( friendlyTeam == TEAM_IMC )
+	// In the multi team modes a player sees his own team as the IMC, see cl_gamemode_multi_team.nut
+	if ( friendlyTeam == TEAM_IMC || IsMultiTeamMode() )
 		scoreboardProgressBars.GameInfo_Icon.SetImage( TEAM_ICON_IMC )
 	else
 		scoreboardProgressBars.GameInfo_Icon.SetImage( TEAM_ICON_MILITIA )
@@ -2431,6 +2426,7 @@ function MainHud_InitScoreBars( vgui, player, scoreGroup )
 			break
 
 		case ATTRITION:
+		case FIRETEAM:
 			scoreboardProgressBars.ScorePopupLabel 		<- scoreGroup.CreateElement( "ScorePopupLabel", panel )
 			thread AttritionThink( vgui )
 			break
@@ -2688,7 +2684,7 @@ function UpdateScoreboardTeamProperties( vgui, player )
 	scoreboardProgressBars.Enemy_Team.SetAutoText( "", HATT_ENEMY_TEAM_NAME, 0 )
 
 	// Update Team Icon
-	if ( friendlyTeam == TEAM_IMC )
+	if ( friendlyTeam == TEAM_IMC || IsMultiTeamMode() )
 		scoreboardProgressBars.GameInfo_Icon.SetImage( TEAM_ICON_IMC )
 	else
 		scoreboardProgressBars.GameInfo_Icon.SetImage( TEAM_ICON_MILITIA )
@@ -2818,7 +2814,7 @@ function ClientCodeCallback_OnSelectedWeaponChanged( selectedWeapon )
 				HideChargeAmmoBar( selectedWeapon, player )
 			break
 /*
-		case "mp_weapon_mega3":
+		case "mp_titanweapon_minigun":
 			DisplayChargeAmmoBar( selectedWeapon, player, 1, 0, cockpit )
 //			HideWeaponAmmoUI( cockpit )
 			break
@@ -3269,7 +3265,25 @@ function ScoreBarsTitanCountThink( vgui, player, friendlyTitanCountElem, friendl
 		friendlyTitanCountBurnElem.SetBarProgress( friendlyBurnTitanCount / 8.0 )
 		friendlyTitanReadyCountElem.SetBarProgress( (friendlyTitanCount + friendlyTitanReadyCount) / 8.0 )
 
-		local enemyTitans = GetPlayerTitansOnTeam( enemyTeam )
+		local enemyTitans
+		if ( IsMultiTeamMode() )
+		{
+			// every other team is an enemy, and the bar has room for eight Titans
+			enemyTitans = []
+			foreach ( team in GetMultiTeams() )
+			{
+				if ( team != friendlyTeam )
+					enemyTitans.extend( GetPlayerTitansOnTeam( team ) )
+			}
+
+			if ( enemyTitans.len() > 8 )
+				enemyTitans.resize( 8 )
+		}
+		else
+		{
+			enemyTitans = GetPlayerTitansOnTeam( enemyTeam )
+		}
+
 		local enemyTitanCount = enemyTitans.len()
 		local enemyBurnTitanCount = GetBurnTitanCount( enemyTitans )
 
@@ -3304,15 +3318,9 @@ function RoundScoreThink( vgui, player )
 	local scoreLimit = GetScoreLimit_FromPlaylist()
 
 	if ( isRoundBased )
-	{
-		level.scoreLimit[TEAM_IMC] <- isMultiplayer ? roundScoreLimit : 0
-		level.scoreLimit[TEAM_MILITIA] <- isMultiplayer ? roundScoreLimit : 0
-	}
+		SetScoreLimitForAllTeams( isMultiplayer ? roundScoreLimit : 0 )
 	else
-	{
-		level.scoreLimit[TEAM_IMC] <- isMultiplayer ? scoreLimit : 0
-		level.scoreLimit[TEAM_MILITIA] <- isMultiplayer ? scoreLimit : 0
-	}
+		SetScoreLimitForAllTeams( isMultiplayer ? scoreLimit : 0 )
 
 	local scoreboardProgressBars = vgui.s.scoreboardProgressBars
 

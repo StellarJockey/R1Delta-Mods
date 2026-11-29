@@ -1,5 +1,5 @@
 const AI_FLASH_PROTOTYPE_DIST = 1
-
+// FO
 function main()
 {
 	if ( !IsMultiplayer() )
@@ -333,8 +333,11 @@ function SpawnSpectreFunction( spectre )
 		}
 	}
 
-	spectre.SetHealth( health )
-	spectre.SetMaxHealth( health )
+	if ( GAMETYPE != SURVIVAL ) // Survival sets the health of its Spectres itself, in its npc_spectre spawn callback
+	{
+		spectre.SetHealth( health )
+		spectre.SetMaxHealth( health )
+	}
 	spectre.s.preventOwnerDamage <- true
 	spectre.s.assaultPoint <- CreateAssaultPoint()
 
@@ -551,7 +554,9 @@ function SpawnGunship( vehicle )
 {
 	if ( !( "InitLeanGunship" in getroottable() ) )
 	{
+		//IncludeFile( "_vehicle_gunship" )
 		printt( "Add IncludeFile( \"_vehicle_gunship_new\" ) to your level" )
+
 		Assert( 0, "Add IncludeFile( \"_vehicle_gunship_new\" ) to your level" )
 		return
 	}

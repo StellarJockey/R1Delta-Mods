@@ -1,4 +1,4 @@
-::pdef_arrays <- {}
+::pdef_arrays <- {} // FO
 ::pdef_enums <- {}
 ::pdef_keys <- {}
 
@@ -710,6 +710,9 @@ function InitPersistence()
 		mp_weapon_bow_aog = 167,
 		mp_weapon_bow_burn_mod_bow = 168,
 		mp_weapon_bow_explosive_rounds = 169,
+
+		mp_titanweapon_shotgun_burn_mod_titan_shotgun = 170,
+		mp_weapon_smoke_grenade_burn_mod_smoke_grenade = 171,
     }
 
     AddPersistenceEnum("modsCombined", modsCombined)
@@ -885,6 +888,8 @@ function InitPersistence()
 		bc_volt_m2 = 81,
 		bc_flatline_m2 = 82,
 		bc_bow_m2 = 83,
+		bc_smoke_grenade_m2 = 84,
+
     }
 	::struct_activeBurnCardData <- {
 		cardRef = null,
@@ -1604,6 +1609,10 @@ function InitPersistence()
 	    ch_bow_grunt_kills = 252,
 	    ch_bow_hours_used = 253,
 	    ch_bow_headshots = 254,
+
+		ch_smoke_grenade_kills = 255,
+		ch_smoke_grenade_pilot_kills = 256,
+		ch_smoke_grenade_grunt_kills = 257,
     }
 
     AddPersistenceEnum("challenge", challenge)
@@ -1881,6 +1890,10 @@ function InitPersistence()
 		ch_daily_bow_spectre_kills = 223,
 		ch_daily_bow_grunt_kills = 224,
 		ch_daily_bow_headshots = 225,
+
+		ch_daily_smoke_grenade_kills = 226,
+		ch_daily_smoke_grenade_pilot_kills = 227,
+		ch_daily_smoke_grenade_grunt_kills = 228,
     }
 
     AddPersistenceEnum("dailychallenge", dailychallenge)
@@ -2010,7 +2023,7 @@ function InitPersistence()
     AddPersistenceKey("savedScoreboardData.campaign", "bool")
     AddPersistenceKey("savedScoreboardData.ranked", "bool")
     AddPersistenceKey("savedScoreboardData.hadMatchLossProtection", "bool")
-    AddPersistenceArray("savedScoreboardData.playersIMC", 9)
+    AddPersistenceArray("savedScoreboardData.playersIMC", 32)
     AddPersistenceKey("savedScoreboardData.playersIMC.name", "string")
     AddPersistenceKey("savedScoreboardData.playersIMC.xuid", "string")
     AddPersistenceKey("savedScoreboardData.playersIMC.level", "int")
@@ -2025,7 +2038,7 @@ function InitPersistence()
     AddPersistenceKey("savedScoreboardData.playersIMC.playingRanked", "bool")
     AddPersistenceKey("savedScoreboardData.playersIMC.rank", "int")
     AddPersistenceKey("savedScoreboardData.playersIMC.matchPerformance", "float")
-    AddPersistenceArray("savedScoreboardData.playersMCOR", 9)
+    AddPersistenceArray("savedScoreboardData.playersMCOR", 32)
     AddPersistenceKey("savedScoreboardData.playersMCOR.name", "string")
     AddPersistenceKey("savedScoreboardData.playersMCOR.xuid", "string")
     AddPersistenceKey("savedScoreboardData.playersMCOR.level", "int")

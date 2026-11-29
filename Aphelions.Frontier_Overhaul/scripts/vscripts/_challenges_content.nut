@@ -1,3 +1,4 @@
+// FO
 
 ::CF_NOTIFY_STARTED		<- 0x0001
 ::CF_NOTIFY_PROGRESS	<- 0x0002
@@ -2185,7 +2186,7 @@ function CreateChallenges()
 									eChallengeCategory.WEAPON_PROXIMITY_MINE,
 									eChallengeCategory.WEAPON_SATCHEL,
 									// eChallengeCategory.WEAPON_THROWING_KNIFE,
-									// eChallengeCategory.WEAPON_SMOKE_GRENADE,
+									eChallengeCategory.WEAPON_SMOKE_GRENADE,
 								]
 	SetChallengeCategory( eChallengeCategory.PILOT_ORDNANCE, "#CHALLENGE_CATEGORY_PILOT_ORDNANCE", "#CHALLENGE_CATEGORY_DESC_PILOT_ORDNANCE", "edit_pilots", linkedCategories )
 
@@ -2359,34 +2360,32 @@ function CreateChallenges()
 	//  Electric Smoke Grenade
 	//------------------------
 
-/*
 	local weaponRef = "mp_weapon_smoke_grenade"
-	SetChallengeCategory( eChallengeCategory.WEAPON_SMOKE_GRENADE, "#WEAPON_SMOKE_GRENADE", "", weaponRef )
+	SetChallengeCategory( eChallengeCategory.WEAPON_SMOKE_GRENADE, "#CHALLENGE_WEAPON_GRENADE_KILLS_DESC", "", weaponRef )
 
-	AddChallenge( "ch_throwing_knife_kills", "#CHALLENGE_THROWING_KNIFE_KILLS", "#CHALLENGE_THROWING_KNIFE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+	AddChallenge( "ch_smoke_grenade_kills", "#CHALLENGE_WEAPON_GRENADE_KILLS", "#CHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
 		SetChallengeTiers( [ 10, 25, 50, 100, 150 ] )
-		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 2, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
+		SetChallengeTierBurnCards( 1, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_smoke_grenade_m2"] )
 
-	AddChallenge( "ch_throwing_knife_pilot_kills", "#CHALLENGE_THROWING_KNIFE_PILOT_KILLS", "#CHALLENGE_THROWING_KNIFE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+	AddChallenge( "ch_smoke_grenade_pilot_kills", "#CHALLENGE_WEAPON_EMP_GRENADE_PILOT_KILLS", "#CHALLENGE_WEAPON_EMP_GRENADE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
 		SetChallengeTiers( [ 1, 5, 15, 30, 50 ] )
-		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 2, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
+		SetChallengeTierBurnCards( 1, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_smoke_grenade_m2"] )
 
-	AddChallenge( "ch_throwing_knife_grunt_kills", "#CHALLENGE_THROWING_KNIFE_GRUNT_KILLS", "#CHALLENGE_THROWING_KNIFE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+	AddChallenge( "ch_smoke_grenade_grunt_kills", "#CHALLENGE_WEAPON_EMP_GRENADE_GRUNT_KILLS", "#CHALLENGE_WEAPON_EMP_GRENADE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
 		SetChallengeTiers( [ 5, 15, 30, 50, 100 ] )
-		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 2, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
-		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
-*/
+		SetChallengeTierBurnCards( 1, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_smoke_grenade_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_smoke_grenade_m2"] )
 
 
 	/*#######################################################################
@@ -3810,24 +3809,24 @@ function CreateChallenges()
 	//  Electric Smoke Grenade
 	//------------------
 
-/*	local weaponRef = "mp_weapon_smoke_grenade"
+	local weaponRef = "mp_weapon_smoke_grenade"
 
-	AddChallenge( "ch_daily_throwing_knife_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+	AddChallenge( "ch_daily_smoke_grenade_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
 		SetChallengeTiers( [ 10 ] )
 		SetChallengeTierBurnCards( 0, ["bc_smoke_grenade_m2"] )
 
-	AddChallenge( "ch_daily_throwing_knife_pilot_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_PILOT_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+	AddChallenge( "ch_daily_smoke_grenade_pilot_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_PILOT_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
 		SetChallengeTiers( [ 5 ] )
 		SetChallengeTierBurnCards( 0, ["bc_smoke_grenade_m2"] )
 
-	AddChallenge( "ch_daily_throwing_knife_grunt_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_GRUNT_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+	AddChallenge( "ch_daily_smoke_grenade_grunt_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_GRUNT_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
 		SetChallengeTiers( [ 10 ] )
 		SetChallengeTierBurnCards( 0, ["bc_smoke_grenade_m2"] )
 
-*/
+
 
 	//-------------------------------------------------------------
 
@@ -4089,6 +4088,9 @@ function CreateChallenges()
 	level.dailyChallenges[1].append( "ch_daily_autopistol_kills" )
 	level.dailyChallenges[1].append( "ch_daily_win_at" )
 	level.dailyChallenges[1].append( "ch_daily_semipistol_headshots" )
+	level.dailyChallenges[1].append( "ch_daily_smoke_grenade_kills" )
+	level.dailyChallenges[1].append( "ch_daily_smoke_grenade_pilot_kills" )
+	level.dailyChallenges[1].append( "ch_daily_smoke_grenade_grunt_kills" )
 	//level.dailyChallenges[1].append( "ch_daily_win_wlts" )
 
 	level.dailyChallenges[2] <- []

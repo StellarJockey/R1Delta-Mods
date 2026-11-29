@@ -1,4 +1,4 @@
-enum eDamageSourceId
+enum eDamageSourceId // FO
 {
 	titan_step 	= -4  // used in code
 	despawn 	= -3 // used in code
@@ -64,7 +64,7 @@ enum eDamageSourceId
 	mp_weapon_satchel
 	mp_weapon_nuke_satchel
 	mp_weapon_proximity_mine
-	mp_weapon_sr_valkyrie7
+	mp_weapon_mega17
 	mp_weapon_laser_mine
 	mp_weapon_grenade_multi
 	mp_weapon_suck
@@ -143,6 +143,7 @@ enum eDamageSourceId
 	mp_titanweapon_minigun
 	mp_titanweapon_charge_cannon
 	mp_weapon_throwing_knife
+
 	mp_ability_deployable_cover
 	mp_ability_hologram
 	mp_weapon_wingman_elite
@@ -150,6 +151,16 @@ enum eDamageSourceId
 	mp_weapon_flatline
 	mp_weapon_smoke_grenade
 	mp_weapon_bow
+
+	mp_weapon_mega6
+	mp_weapon_mega7
+	mp_weapon_mega8
+	mp_weapon_mega9
+	mp_weapon_mega10
+
+	// Survival: the abilities of a player on the Spectre team. Added last so no other id changes.
+	mp_ability_transfer
+	mp_ability_teleport
 
 	//damageSourceId=eDamageSourceId.xxxxx
 	//fireteam
@@ -214,7 +225,7 @@ damageSourceStrings[ eDamageSourceId.mp_weapon_grenade_emp ] 			<- "#WPN_GRENADE
 damageSourceStrings[ eDamageSourceId.mp_weapon_satchel ] 				<- "#WPN_SATCHEL"
 damageSourceStrings[ eDamageSourceId.mp_weapon_nuke_satchel ] 			<- "#WPN_SATCHEL"
 damageSourceStrings[ eDamageSourceId.mp_weapon_proximity_mine ]			<- "#WPN_PROXIMITY_MINE"
-damageSourceStrings[ eDamageSourceId.mp_weapon_sr_valkyrie7 ] 				<- "#DEATH_RODEO_CABER"
+damageSourceStrings[ eDamageSourceId.mp_weapon_mega17 ] 				<- "#DEATH_RODEO_CABER"
 
 damageSourceStrings[ eDamageSourceId.mp_extreme_environment ] 			<- "#DAMAGE_EXTREME_ENVIRONMENT"
 damageSourceStrings[ eDamageSourceId.mp_titanability_healthdrop ] 		<- "Titan Health Drop"
@@ -322,7 +333,9 @@ damageSourceStrings[ eDamageSourceId.mp_weapon_twinb_shotgun ] 					<- "#WPN_TWI
 damageSourceStrings[ eDamageSourceId.mp_titanweapon_minigun ] 					<- "#WPN_TITAN_MINIGUN"
 damageSourceStrings[ eDamageSourceId.mp_titanweapon_charge_cannon ] 					<- "#WPN_TITAN_CHARGE_CANNON"
 damageSourceStrings[ eDamageSourceId.mp_weapon_throwing_knife ] 					<- "#WPN_THROWING_KNIFE"
-damageSourceStrings[ eDamageSourceId.mp_weapon_wingman_elite ] 					<- "Wingman Elite"
+damageSourceStrings[ eDamageSourceId.mp_ability_transfer ] 					<- "Transfer"
+damageSourceStrings[ eDamageSourceId.mp_ability_teleport ] 					<- "Teleport"
+damageSourceStrings[ eDamageSourceId.mp_weapon_wingman_elite ] 			<- "Wingman Elite"
 damageSourceStrings[ eDamageSourceId.mp_weapon_volt ] 					<- "M-18 Volt SMG"
 damageSourceStrings[ eDamageSourceId.mp_weapon_flatline ] 				<- "V-47 Flatline"
 damageSourceStrings[ eDamageSourceId.mp_weapon_smoke_grenade ] 			<- "Electric Smoke Grenade"
@@ -425,10 +438,12 @@ enum eModSourceId
 	titan_piercer
 	gunslinger
 	auto_converter
+	
 	burn_mod_wingman_elite
 	burn_mod_volt
 	burn_mod_flatline
 	burn_mod_bow
+	burn_mod_smoke_grenade
 }
 
 //Attachments intentionally left off. This prevents them from displaying in kill cards.
@@ -513,3 +528,4 @@ modNameStrings[ eModSourceId.burn_mod_wingman_elite] 		<- "Amped Wingman Elite"
 modNameStrings[ eModSourceId.burn_mod_volt ] 				<- "Amped Volt"
 modNameStrings[ eModSourceId.burn_mod_flatline ]			<- "Amped Flatline"
 modNameStrings[ eModSourceId.burn_mod_bow ]					<- "Amped Bocek"
+modNameStrings[ eModSourceId.burn_mod_smoke_grenade ]		<- "Fog of War"

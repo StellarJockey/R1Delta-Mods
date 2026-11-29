@@ -54,13 +54,14 @@ function Wallrun_OnPlayerSpawn( player )
 }
 
 
+// The engine keeps origins within +-32768 on each axis; converted maps use all of it.
 function LegalOrigin( origin )
 {
-	if ( fabs( origin.x ) > 16000 )
+	if ( fabs( origin.x ) > 32768 )
 		return false
-	if ( fabs( origin.y ) > 16000 )
+	if ( fabs( origin.y ) > 32768 )
 		return false
-	if ( fabs( origin.z ) > 16000 )
+	if ( fabs( origin.z ) > 32768 )
 		return false
 	return true
 }
@@ -80,6 +81,9 @@ function Wallrun_GiveLoadout( player, loadoutTable )
 	if ( level.onOverrideLoadoutCallbacks )
 		foreach ( callbackInfo in level.onOverrideLoadoutCallbacks )
 			callbackInfo.func.acall( [callbackInfo.scope, player, table, false] )
+
+	if ( level.onCustomPilotPreset )
+		Wallrun_ApplyCustomPilotPreset( player, table )
 
 	UpdateLastPilotLoadout( player )
 
@@ -255,6 +259,63 @@ function Wallrun_GiveLoadout( player, loadoutTable )
 			callbackInfo.func.acall( [callbackInfo.scope, player, table, false] )
 }
 
+// Runs the callback of SetCallback_OnCustomPilotPreset on the loadout about to be given. Titanfall Online ran it on its own
+// loadout table when it built the player's saved loadouts, so the callback gets a table with those field names and the
+// result is written back to the class data table. Titanfall Online loadouts have two weapons (primary and secondary), so
+// the sidearm is only given when the callback sets it.
+function Wallrun_ApplyCustomPilotPreset( player, table )
+{
+	local loadout = {}
+	loadout.primary <- table.primaryWeapon
+	loadout.primaryMods <- table.primaryWeaponMods ? clone table.primaryWeaponMods : []
+	loadout.primaryAttachment <- null
+	loadout.secondary <- table.secondaryWeapon
+	loadout.secondaryMods <- table.secondaryWeaponMods ? clone table.secondaryWeaponMods : []
+	loadout.sidearm <- null
+	loadout.sidearmMods <- []
+	loadout.ordnance <- null
+	loadout.ordnanceMods <- []
+	loadout.tactical <- null
+	loadout.tacticalMods <- []
+
+	local offhands = table.offhandWeapons
+	if ( offhands )
+	{
+		if ( 0 in offhands && offhands[0] != null && "weapon" in offhands[0] )
+		{
+			loadout.ordnance = offhands[0].weapon
+			if ( "mods" in offhands[0] && offhands[0].mods )
+				loadout.ordnanceMods = clone offhands[0].mods
+		}
+
+		if ( 1 in offhands && offhands[1] != null && "weapon" in offhands[1] )
+		{
+			loadout.tactical = offhands[1].weapon
+			if ( "mods" in offhands[1] && offhands[1].mods )
+				loadout.tacticalMods = clone offhands[1].mods
+		}
+	}
+
+	level.onCustomPilotPreset.func.acall( [level.onCustomPilotPreset.scope, player, loadout] )
+
+	local primaryMods = loadout.primaryMods ? loadout.primaryMods : []
+	if ( loadout.primaryAttachment != null && loadout.primaryAttachment != "" )
+		primaryMods.append( loadout.primaryAttachment )
+
+	table.primaryWeapon = loadout.primary
+	table.primaryWeaponMods = primaryMods
+	table.secondaryWeapon = loadout.secondary
+	table.secondaryWeaponMods = loadout.secondaryMods ? loadout.secondaryMods : []
+	table.sidearmWeapon = loadout.sidearm
+	table.sidearmWeaponMods = loadout.sidearmMods ? loadout.sidearmMods : []
+
+	// a new array: table is a shallow clone, its offhandWeapons array is the player's class data
+	table.offhandWeapons = [
+		{ weapon = loadout.ordnance, mods = loadout.ordnanceMods ? loadout.ordnanceMods : [] },
+		{ weapon = loadout.tactical, mods = loadout.tacticalMods ? loadout.tacticalMods : [] }
+	]
+}
+
 function AddLethalityMod( lethality, weaponName, modName )
 {
 	if ( !( weaponName in level.lethalityMods ) )
@@ -339,7 +400,7 @@ function AdjustDamageForRodeoPlayers( player, damageInfo, attacker )
 	/* // dont let npcs hurt rodeo player
 	if ( attacker.IsNPC() && attacker != playerParent && damageInfo.GetDamageSourceIdentifier() != eDamageSourceId.mp_titanability_smoke )
 	{
-		damageInfo.SetDamage( 1 )
+		damageInfo.SetDamage( 0 )
 		return
 	} */
 

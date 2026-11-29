@@ -10,6 +10,44 @@ const TEAM_SPECTATOR = 1 //used for clients who connect as spectators through pr
 const TEAM_IMC = 2
 const TEAM_MILITIA = 3
 const TEAM_BOTH = 4
+const TEAM_SPECTRE = 5 // Survival: the AI Spectres and the players who ran out of lives
+// Survival: the survivor teams, one per team of survivors ( playlist var survival_team_size, see mp/_gamemode_survival ).
+// The R1Delta server.dll has 32 teams, 0 to 31: its team names go up to #TEAM_SURVIVAL25, and a native that takes a team
+// number fails on one past the last. Fireteam and Wingman FFA use TEAM_SURVIVAL0 to TEAM_SURVIVAL7 only.
+// The minimap natives that take a team (Minimap_AlwaysShow, Minimap_Hide, Minimap_DisplayDefault, Minimap_CreatePingForTeam)
+// only know teams 0 to 13 and give a script error for a higher team: never call them with a survivor team past
+// TEAM_SURVIVAL7. Team bitmasks ( 1 << team ) use all 32 bits of the VM's integers, so TEAM_SURVIVAL25's bit is the sign bit:
+// test a bit with ( mask & ( 1 << team ) ) != 0, never with > 0.
+const TEAM_SURVIVAL0 = 6
+const TEAM_SURVIVAL1 = 7
+const TEAM_SURVIVAL2 = 8
+const TEAM_SURVIVAL3 = 9
+const TEAM_SURVIVAL4 = 10
+const TEAM_SURVIVAL5 = 11
+const TEAM_SURVIVAL6 = 12
+const TEAM_SURVIVAL7 = 13
+const TEAM_SURVIVAL8 = 14
+const TEAM_SURVIVAL9 = 15
+const TEAM_SURVIVAL10 = 16
+const TEAM_SURVIVAL11 = 17
+const TEAM_SURVIVAL12 = 18
+const TEAM_SURVIVAL13 = 19
+const TEAM_SURVIVAL14 = 20
+const TEAM_SURVIVAL15 = 21
+const TEAM_SURVIVAL16 = 22
+const TEAM_SURVIVAL17 = 23
+const TEAM_SURVIVAL18 = 24
+const TEAM_SURVIVAL19 = 25
+const TEAM_SURVIVAL20 = 26
+const TEAM_SURVIVAL21 = 27
+const TEAM_SURVIVAL22 = 28
+const TEAM_SURVIVAL23 = 29
+const TEAM_SURVIVAL24 = 30
+const TEAM_SURVIVAL25 = 31
+const TEAM_SURVIVAL_LAST = 31
+const TEAM_COUNT = 32
+const TEAM_EXPLODING = 23 //used on explosions to indicate hit everything. (Survival's TEAM_SURVIVAL17 is team 23 too: only the Coop nuke Titan and the suicide Spectres use this, and neither is in Survival.)
+
 const TEAM_COUNT = 5
 const TEAM_EXPLODING = 6 //used on explosions to indicate hit everything
 
@@ -71,7 +109,12 @@ const BURN_CARD_ESCALATION = "bce"
 const TITAN_FFA = "tffa"
 const TURBO_TITAN_BRAWL = "ttdm_turbo"
 const TURBO_TITAN_FFA = "tffa_turbo"
+const SURVIVAL = "survival"		// also the playlist of teams of two
+const SURVIVAL_TRIOS = "survival_trios"	// the playlist of Survival in teams of three. Its game mode is SURVIVAL, see GetGameModeOfPrivateMatchMode
+const FIRETEAM = "fireteam"		// four teams of three (TEAM_SURVIVAL0 to TEAM_SURVIVAL3) play Attrition against each other and a neutral AI force (TEAM_SPECTRE)
+const WINGMAN_FFA = "wffa"		// Free For All in teams of two (TEAM_SURVIVAL0 to TEAM_SURVIVAL7)
 
+const SURVIVAL_ITEM_ENABLE_DELAY = 12 // Survival: seconds an item crate stays hidden after it is created
 
 const MAX_TRACKED_CHALLENGES = 3
 
@@ -161,6 +204,8 @@ enum eSubClass
 
 	bubbleShieldGrunt
 	bubbleShieldSpectre
+
+	atdmFreeTitan // AI Titan that belongs to no player (ATDM, Survival)
 
 	LAST_INDEX //always the last one!
 }
@@ -1676,7 +1721,11 @@ enum ePrivateMatchModes
 	tffa,
 	ttdm_turbo,
 	tffa_turbo,
-	lf
+	lf,
+	survival,
+	fireteam,
+	wffa,
+	survival_trios	// the playlist SURVIVAL_TRIOS, game mode SURVIVAL (GetGameModeOfPrivateMatchMode)
 }
 
 
@@ -2434,6 +2483,26 @@ pmSettingsMap["pm_score_limit"]["bce"] <- [
 	40,
 	50,
 	75,
+]
+pmSettingsMap["pm_score_limit"]["survival"] <- [0]
+pmSettingsMap["pm_score_limit"]["fireteam"] <- [
+	50,
+	100,
+	150,
+	200,
+	250,
+	300,
+	400,
+	500,
+]
+pmSettingsMap["pm_score_limit"]["wffa"] <- [
+	10,
+	20,
+	30,
+	40,
+	50,
+	75,
+	100,
 ]
 
 pmSettingsMap["pm_pilot_health"] <- [

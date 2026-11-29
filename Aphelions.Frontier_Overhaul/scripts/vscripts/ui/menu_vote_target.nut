@@ -1,4 +1,4 @@
-
+// FO
 const MAP_LIST_VISIBLE_ROWS = 17
 const MAP_LIST_SCROLL_SPEED = 0
 

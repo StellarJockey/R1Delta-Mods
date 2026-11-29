@@ -1,4 +1,4 @@
-const EVAC_ARRIVE_ANIM	= "cd_dropship_rescue_side_start"
+const EVAC_ARRIVE_ANIM	= "cd_dropship_rescue_side_start" // FO
 const EVAC_IDLE_ANIM 	= "cd_dropship_rescue_side_idle"
 const EVAC_LEAVE_ANIM 	= "cd_dropship_rescue_side_end"
 const EVAC_SPACE_ANIM 	= "ds_space_flyby_dropshipA"
@@ -9,6 +9,7 @@ const EVAC_TRIGGER_RADIUS = 120
 const EVAC_PROXIMITY_VDU_RADIUS = 400
 const EVAC_SHIP_DAMAGE_MULTIPLIER_AGAINST_CLUSTER_ROCKET = 0.6
 const EVAC_PREVENT_TITANFALL_RADIUS = 600
+const SURVIVAL_EVAC_SHIP_IDLE_TIME = 20.0 // Survival: seconds the evac dropship waits for the survivors
 
 const EVAC_MINIMAP_ICON_FRIENDLY = "vgui/HUD/minimap_evac_location_friendly"
 const EVAC_MINIMAP_ICON_ENEMY = "vgui/HUD/minimap_evac_location_enemy"
@@ -118,6 +119,25 @@ function main()
 
 	EvacShipEventsInit()
 
+	// Survival runs its own evac while the match is on. Its script (mp/_evac_survival) is included into this file's
+	// scope, as in Titanfall Online, so it can use the evac functions that are not global.
+	Globalize( CreateEvacShipIcon )
+	Globalize( GetEvacStartDelay )
+	Globalize( EvacShipInit )
+	Globalize( EvacObjective )
+	Globalize( EvacVDU )
+	Globalize( MonitorPlayers )
+	Globalize( EvacShipMain )
+	Globalize( ShouldLetPilotBoardDropship )
+	Globalize( Evac_GetDropshipIdleTime )
+
+	if ( GAMETYPE == SURVIVAL )
+	{
+		IncludeScript( "mp/_evac_survival", this )
+		Globalize( SurvivalShouldRunEvac )
+		Globalize( SurvivalEvacMain )	// the epilogue at the time limit (Survival_RunEpilogueEvac)
+	}
+
 	//GM_AddEndGameFunc( EvacMain )
 	Globalize( EvacMain )
 	Globalize( ExfiltrationEvacMain )
@@ -133,7 +153,8 @@ function Evac_SetEvacTeam( team )
 	printt( "The team is: " + team )
 	Assert(
 		team == TEAM_IMC ||
-		team == TEAM_MILITIA
+		team == TEAM_MILITIA ||
+		( team >= TEAM_SPECTRE && team < TEAM_COUNT )
 	)
 
 	level.evacTeam = team
@@ -145,6 +166,9 @@ function Evac_SetEvacTeam( team )
 			break
 		case TEAM_MILITIA:
 			level.pursuitTeam = TEAM_IMC
+			break
+		case TEAM_SPECTRE:
+			level.pursuitTeam = TEAM_SURVIVAL0
 			break
 	}
 }
@@ -229,7 +253,17 @@ function Evac_SetDropshipArrivalIdleTime( time )
 
 function Evac_GetDropshipArrivalIdleTime()
 {
+	// Survival: the dropship waits SURVIVAL_EVAC_SHIP_IDLE_TIME, whatever the level set
+	if ( GAMETYPE == SURVIVAL )
+		return level.survivalCheatOn ? 720.0 : SURVIVAL_EVAC_SHIP_IDLE_TIME
+
 	return level.dropshipArrivalIdleTime
+}
+
+// Titanfall Online's name for Evac_GetDropshipArrivalIdleTime
+function Evac_GetDropshipIdleTime()
+{
+	return Evac_GetDropshipArrivalIdleTime()
 }
 
 function Evac_CreateAnimPackage( arriveAnim, idleAnim, leaveAnim )
@@ -511,6 +545,11 @@ function EvacObjective( evacTeam )
 {
 	local pursuitTeam = GetOtherTeam( evacTeam )
 
+	// Survival: the survivors of every team evacuate, the Spectre team stops them. evacTeam (TEAM_MILITIA) has no players.
+	local IsSurvival = GAMETYPE == SURVIVAL
+	if ( IsSurvival )
+		pursuitTeam = TEAM_SPECTRE
+
 	FlagEnd( "EvacFinished" )
 
 	local timeThatDropshipArrives = Time() + Evac_GetDropshipArrivalWaitTime()
@@ -525,8 +564,16 @@ function EvacObjective( evacTeam )
 	else
 	{
 		ShowEvacShipIconOnMinimap()
-		SetTeamActiveObjective( evacTeam, "EG_DropshipExtract", timeThatDropshipArrives,  level.evacShipIcon )
-		SetTeamActiveObjective( pursuitTeam, "EG_StopExtract", timeThatDropshipArrives,  level.evacShipIcon )
+		SetTeamActiveObjective( evacTeam, "EG_DropshipExtract", timeThatDropshipArrives,  level.evacShipIcon, !IsSurvival )
+		if ( IsSurvival )
+		{
+			for ( local i = TEAM_SURVIVAL0; i < TEAM_COUNT; ++i )
+			{
+				if ( GetTeamPlayerCount( i ) > 0 )
+					SetTeamActiveObjective( i, "EG_DropshipExtract", timeThatDropshipArrives,  level.evacShipIcon, false )
+			}
+		}
+		SetTeamActiveObjective( pursuitTeam, "EG_StopExtract", timeThatDropshipArrives,  level.evacShipIcon, !IsSurvival )
 	}
 
 	if ( GameRules.GetGameMode()  == HEIST )
@@ -546,8 +593,16 @@ function EvacObjective( evacTeam )
 
 	local timeThatDropshipTakesOff =  Time() + Evac_GetDropshipArrivalIdleTime()
 
-	SetTeamActiveObjective( evacTeam, "EG_DropshipExtract2", timeThatDropshipTakesOff,  level.evacShipIcon )
-	SetTeamActiveObjective( pursuitTeam, "EG_StopExtract2", timeThatDropshipTakesOff,  level.dropship )
+	SetTeamActiveObjective( evacTeam, "EG_DropshipExtract2", timeThatDropshipTakesOff,  level.evacShipIcon, !IsSurvival )
+	if ( IsSurvival )
+	{
+		for ( local i = TEAM_SURVIVAL0; i < TEAM_COUNT; ++i )
+		{
+			if ( GetTeamPlayerCount( i ) > 0 )
+				SetTeamActiveObjective( i, "EG_DropshipExtract2", timeThatDropshipTakesOff,  level.evacShipIcon, false )
+		}
+	}
+	SetTeamActiveObjective( pursuitTeam, "EG_StopExtract2", timeThatDropshipTakesOff,  level.dropship, !IsSurvival )
 
 	wait Evac_GetDropshipArrivalIdleTime()
 
@@ -818,6 +873,13 @@ function GetRescuedPlayers( dropship )
 
 function Dropship_TookDamage( dropship, damageInfo )
 {
+	// Survival cheat mode: the evac dropship takes no damage
+	if ( GAMETYPE == SURVIVAL && level.survivalCheatOn )
+	{
+		damageInfo.SetDamage( 0 )
+		return
+	}
+
 	if ( dropship != level.dropship )
 		return
 
@@ -1408,12 +1470,24 @@ function ShowEvacShipIconOnMinimap()
 {
 	level.evacShipIcon.Minimap_AlwaysShow( level.pursuitTeam, null )
 	level.evacShipIcon.Minimap_AlwaysShow( level.evacTeam, null )
+
+	if ( GAMETYPE == SURVIVAL )
+	{
+		foreach ( player in GetPlayerArray() )
+			level.evacShipIcon.Minimap_AlwaysShow( TEAM_SPECTRE, player )
+	}
 }
 
 function HideEvacShipIconOnMinimap()
 {
 	level.evacShipIcon.Minimap_Hide( level.pursuitTeam, null )
 	level.evacShipIcon.Minimap_Hide( level.evacTeam, null )
+
+	if ( GAMETYPE == SURVIVAL )
+	{
+		foreach ( player in GetPlayerArray() )
+			level.evacShipIcon.Minimap_Hide( TEAM_SPECTRE, player )
+	}
 }
 
 function Evac_SetEvacTeamOverride( evacTeam )
@@ -1554,6 +1628,13 @@ function EndEpilogue()
 
 	ClearTeamActiveObjective( TEAM_IMC )
 	ClearTeamActiveObjective( TEAM_MILITIA )
+
+	// Survival: the evac objectives were set for the Spectre team and the survivor teams, see EvacObjective
+	if ( GAMETYPE == SURVIVAL )
+	{
+		for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+			ClearTeamActiveObjective( i, false )
+	}
 
 	ForceEpilogueEnd()
 }

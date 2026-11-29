@@ -859,6 +859,13 @@ function InitItems()
 		PrecacheWeapon( "mp_turretweapon_rockets" )
 		PrecacheWeapon( "mp_weapon_yh803_bullet" )
 
+		// Survival: the abilities of a player on the Spectre team. The mode gives them, they are not loadout items.
+		if ( GameRules.GetGameMode() == SURVIVAL )
+		{
+			PrecacheWeapon( "mp_ability_transfer" )
+			PrecacheWeapon( "mp_ability_teleport" )
+		}
+
 		// Weapons in progress
 		if ( developer() > 0 )
 		{
@@ -866,7 +873,7 @@ function InitItems()
 			PrecacheWeapon( "mp_titanweapon_sniper" )
 			PrecacheWeapon( "mp_weapon_pss" )
 
-			for ( local i = 1; i <= 10; i++ )
+			for ( local i = 6; i <= 10; i++ )
 				PrecacheWeapon( "mp_weapon_mega" + i )
 		}
 
@@ -984,6 +991,12 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_bow",			"burn_mod_bow",				"Amped Bocek",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 
+	/////////////////////
+	// FO ORDNANCE BURN CARDS
+	////////////////////
+	CreateModData( itemType.PILOT_ORDNANCE_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_weapon_smoke_grenade",		"burn_mod_smoke_grenade",		"#BC_FRAG_GRENADE_M2",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
+
+
 	////////////////////
 	//TITAN WEAPON DATA
 	////////////////////
@@ -1008,7 +1021,7 @@ function CreateR1DeltaItems()
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	null, 	"mp_titanweapon_shotgun",	 "plasma_rifle",			"#MOD_PLASMA_RIFLE_NAME",			"#MOD_PLASMA_RIFLE_DESC",			"#MOD_PLASMA_RIFLE_LONGDESC",			0, -10, 0, 20, 9, 		"../ui/menu/items/mod_icons/plasma_rifle", 		"../ui/menu/items/mod_icons/plasma_rifle" )
 
-	CreateModData( itemType.TITAN_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_shotgun",				"burn_mod_titan_shotgun", 					"#BC_TITAN_SHOTGUN_M2",				"#BC_TITAN_SHOTGUN_M2_FLYOUT_DESC",				"#BC_TITAN_SHOTGUN_M2_FLYOUT_DESC",				0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.TITAN_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_shotgun",				"burn_mod_titan_shotgun", 					"#BC_TITAN_SHOTGUN_M2",				"Fully-automatic weapon fire",				"#BC_TITAN_SHOTGUN_M2_FLYOUT_DESC",				0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_minigun",			"burn_mod_thunderbolt", 			"#BC_TITAN_MINIGUN_M2",			"#BC_TITAN_MINIGUN_M2_FLYOUT_DESC",			"#BC_TITAN_MINIGUN_M2_FLYOUT_DESC",			0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp", HideFromMenus )
 
@@ -1329,6 +1342,11 @@ function GetDecalSkinForTeam( decalRef, team )
 		return itemData[decalRef].imcSkinIndex
 	else if ( team == TEAM_MILITIA )
 		return itemData[decalRef].mcorSkinIndex
+
+	// Fireteam and Wingman FFA: a player on one of their teams has the IMC look, as his Pilot has. The client shows the
+	// Titans of the other teams with the Militia skin.
+	if ( team >= TEAM_SURVIVAL0 && team < TEAM_COUNT && IsMultiTeamMode() )
+		return itemData[decalRef].imcSkinIndex
 
 	Assert( 0, "Can't set decal for a titan not on IMC or MILITIA" )
 }

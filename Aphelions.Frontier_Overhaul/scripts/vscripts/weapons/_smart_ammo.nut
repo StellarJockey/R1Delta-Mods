@@ -1,4 +1,4 @@
-const SMART_AMMO_DEFAULT_AIM_ATTACHMENT = "CHESTFOCUS"
+const SMART_AMMO_DEFAULT_AIM_ATTACHMENT = "CHESTFOCUS" // FO
 const SMART_AMMO_AI_AIM_ATTACHMENT = "HEADSHOT"
 const SMART_AMMO_GRENADE_AIM_ATTACHMENT = "LIGHT" //Satchels have LIGHT others grenades default to worldspace.
 const TARGET_SET_FRACTION = 0.0001 //This target.fraction is set so the target is not seen as new.

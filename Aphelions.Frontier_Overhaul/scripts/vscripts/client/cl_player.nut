@@ -1,4 +1,4 @@
-const ACTIVE_BURN_CARD_PREVIEW = 1
+const ACTIVE_BURN_CARD_PREVIEW = 1 // FO
 const USE_PROMPT_SIZE = 75
 const DAMAGEHUD_SIZE = 512
 const DAMAGEHUD_HALFSIZE = 256
@@ -95,6 +95,7 @@ function main()
 	Globalize( ToggleGrenadeIndicators )
 
 	Globalize( ServerCallback_GiveMatchLossProtection )
+	Globalize( ServerCallback_EnableStimmedForever )
 
 	PrecacheParticleSystem( "death_pinkmist_LG" )
 	PrecacheParticleSystem( "death_pinkmist_LG_nochunk" )
@@ -986,7 +987,10 @@ function ServerCallback_PlayerChangedTeams( player_eHandle, oldTeam, newTeam )
 	local playerName = player.GetPlayerName()
 	local playerNameColor = OBITUARY_COLOR_ENEMY
 	local changedString = Localize( "#PLAYER_CHANGED_TEAMS_TO" )
-	local teamString = Localize(newTeam == TEAM_IMC ? "#TEAM_IMC" : "#TEAM_MCOR")
+	local teamToken = newTeam == TEAM_IMC ? "#TEAM_IMC" : "#TEAM_MCOR"
+	if ( IsMultiTeamMode() && IsMultiTeamNumber( newTeam ) )
+		teamToken = GetMultiTeamNameToken( newTeam )
+	local teamString = Localize( teamToken )
 	if ( newTeam == GetLocalViewPlayer().GetTeamNumber() )
 	{
 		playerNameColor = OBITUARY_COLOR_FRIENDLY
@@ -1094,7 +1098,17 @@ function ScoreboardInitValues()
 	level.teamName[TEAM_IMC] <- "IMC"
 	level.teamName[TEAM_MILITIA] <- "MIL"
 
-	switch( GetLocalViewPlayer().GetTeamNumber() )
+	local team = GetLocalViewPlayer().GetTeamNumber()
+
+	// Survival: the Spectre team is the other team of a survivor team, the first survivor team that of the Spectre team
+	if ( team == TEAM_SPECTRE || ( team >= TEAM_SURVIVAL0 && team < TEAM_COUNT ) )
+	{
+		level.teamNumFriendly <- team
+		level.teamNumEnemy <- GetOtherTeam( team )
+		return
+	}
+
+	switch( team )
 	{
 		case TEAM_IMC:
 			level.teamNumFriendly <- TEAM_IMC
@@ -1225,21 +1239,24 @@ function ClientCodeCallback_PlayerDidDamage( params )
 	params.hitIneffective				<- hitIneffective
 	params.hitWeakpoint 				<- hitWeakpoint
 
+	// Shotguns report your origin instead of the damage position on client
+	// damagePosition isnt used here in the regular game, but it might help someone eventually
+	if ( IsValid( victim ) && ( isShotgun || !damagePosition || !IsValid( damagePosition ) || ( damagePosition.x <= 0 && damagePosition.z <= 0 ) ) )
+	{
+		damagePosition = victim.GetWorldSpaceCenter()
+		params.damagePosition = damagePosition
+	}
+
 	if ( showCrosshairHitIndicator )
 	{
 		Tracker_PlayerAttackedTarget( player, victim )
 
 		TryShowHitIndicator( hitWeakpoint, hitIneffective )
-
-		// Shotguns report your origin instead of the damage position on client
-		// damagePosition isnt used here in the regular game, but it might help someone eventually
-		if ( isShotgun )
-			damagePosition = victim.GetWorldSpaceCenter()
 	}
 	// --- R1DELTA DAMAGE NUMBERS START ---
 	if ( GetConVarInt( "delta_damage_numbers" ) == 1 && IsValid( victim ) )
 	{
-	    if ( showCrosshairHitIndicator && ("damagePosition" in params) && (damageAmount > 0 )) // Don't show for 0 damage
+	    if ( showCrosshairHitIndicator && (damageAmount > 0 )) // Don't show for 0 damage
 	    {
 	        local isCritical = (damageType & DF_CRITICAL) != 0
 	        local pos = victim.EyePosition() //("damagePosition" in params && params.damagePosition != Vector(0,0,0)) ? params.damagePosition : victim.GetWorldSpaceCenter()
@@ -2313,7 +2330,8 @@ function ServerCallback_OnEntityKilled( attackerEHandle, victimEHandle, scriptDa
 	local attacker = attackerEHandle ? GetEntityFromEncodedEHandle( attackerEHandle ) : null
 	local localPlayer = GetLocalClientPlayer()
 
-	if ( GameRules.GetGameMode() == ATTRITION && IsValid( attacker ) && attacker.IsPlayer() )
+	// Fireteam scores as Attrition does
+	if ( ( GameRules.GetGameMode() == ATTRITION || GameRules.GetGameMode() == FIRETEAM ) && IsValid( attacker ) && attacker.IsPlayer() )
 	{
 		local scoreVal = GetAttritionScore( attacker, victim )
 		if ( scoreVal > 0 )
@@ -2354,9 +2372,10 @@ function ServerCallback_OnEntityKilled( attackerEHandle, victimEHandle, scriptDa
 			attacker = victim.s.latestAssistPlayer
 			damageSourceId = victim.s.latestAssistDamageSource
 		}
+		
 	}
 
-	if ( victim.IsPlayer() && victim != attacker && GetConVarBool( "delta_play_killsounds" ) )
+	if( victim.IsPlayer() && victim != attacker && GetConVarBool( "delta_play_killsounds" ) )
 	{
 		if( attacker == localPlayer )
 		{
@@ -3638,7 +3657,7 @@ function HandleDoomedState( player, titan )
 			player.Signal( "DoomedTarget" )
 
 		//Attrition score splash in lower left needs to handle doomed titans, not just killed enemies
-		if ( GameRules.GetGameMode() == ATTRITION )
+		if ( GameRules.GetGameMode() == ATTRITION || GameRules.GetGameMode() == FIRETEAM )
 			level.ent.Signal( "AttritionPoints", { scoreVal = ATTRITION_SCORE_TITAN, attacker = player } )
 	}
 
@@ -3801,7 +3820,8 @@ function GetHealthBarTargetEntity( player )
 
 function IsEnemyTeam( firstEntity, secondEntity )
 {
-	if ( IsFFABased() )
+	// the multi team modes: every team but one's own is an enemy
+	if ( IsFFABased() || IsMultiTeamMode() )
 		return !ShouldPreventFriendlyFire( firstEntity, secondEntity )
 
 	if ( ( firstEntity.GetTeamNumber() == TEAM_MILITIA ) && ( secondEntity.GetTeamNumber() == TEAM_IMC ) )
@@ -3912,6 +3932,10 @@ function UpdateRespawnHUD()
 RegisterSignal( "OnClientPlayerAlive" )
 function OnClientPlayerAlive( player )
 {
+	// Set with SetCallback_OnYouRespawn. This function only runs for ServerCallback_YouRespawned.
+	if ( level.onYouRespawn )
+		level.onYouRespawn.func.acall( [level.onYouRespawn.scope, player] )
+
 	player.Signal( "OnClientPlayerAlive" ) // TEMP; this should not be necessary, but IsWatchingKillReplay is wrong
 	player.EndSignal( "OnClientPlayerAlive" )
 
@@ -4025,6 +4049,12 @@ function UpdateScreenFade()
 function ServerCallback_GiveMatchLossProtection()
 {
 	level.hasMatchLossProtection = true
+}
+
+// Survival: the stim skill that never runs out. The server keeps the player stimmed, this starts the screen effect.
+function ServerCallback_EnableStimmedForever()
+{
+	StimPlayer( GetLocalViewPlayer(), USE_TIME_INFINITE )
 }
 
 function ClRodeo_OnClientScriptInit( player, isRecreate )

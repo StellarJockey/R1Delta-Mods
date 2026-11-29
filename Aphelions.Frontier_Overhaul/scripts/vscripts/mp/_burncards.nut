@@ -462,14 +462,18 @@ function ApplyAmpedTactical( player, cardRef )
 // account for edge cases where it makes no sense to actually use the card
 function IsBurnCardEdgeCaseUseValid( player, cardRef )
 {
-    // Just blanket ban all of them
+	// Just blanket ban all of them
 	if ( GameRules.GetGameMode() == GUN_GAME )
+		return false
+
+	// Survival, from Titanfall Online, has no burn cards: weapons, abilities and Titans come from items and the skill tree
+	if ( GameRules.GetGameMode() == SURVIVAL )
 		return false
 
 	local cardData = GetBurnCardData( cardRef )
 
 	if ( cardData.ctFlags & CT_TITAN || cardData.ctFlags & CT_BUILDTIME )
-    {
+	{
         if ( Riff_TitanAvailability() == eTitanAvailability.Never )
             return false
 
@@ -527,8 +531,8 @@ function IsBurnCardEdgeCaseUseValid( player, cardRef )
             return false
     }
 
-	// This burncard is always enabled on ffa
-	if ( IsFFABased() && cardRef == "bc_minimap_scan" )
+	// This burncard is always enabled on ffa, and on Wingman FFA
+	if ( ( IsFFABased() || GameRules.GetGameMode() == WINGMAN_FFA ) && cardRef == "bc_minimap_scan" )
 		return false
 
     return true

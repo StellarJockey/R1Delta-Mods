@@ -1,5 +1,5 @@
 //=========================================================
-//	_score.nut
+//	_score.nut FO
 //  Handles scoring for MP.
 //
 //	Interface:
@@ -660,13 +660,13 @@ function ScoreCheck_Kill( attacker, killed )
 	// Check for various score bonuses for killing players
 	if ( IsPlayer( killed ) )
 	{
+		ScoreCheck_FirstStrike( attacker, killed )
 		ScoreCheck_KillingSpree( attacker, killed )
 		ScoreCheck_Comeback( attacker )
 		ScoreCheck_VictoryKill( attacker, killed )
 		ScoreCheck_Nemesis( attacker, killed )
 		ScoreCheck_SpotAssist( attacker, killed, currentTime )
 		ScoreCheck_Revenge( attacker, killed, currentTime )
-		ScoreCheck_FirstStrike( attacker, killed )
 		ScoreCheck_KilledMVP( attacker, killed )
 	}
 

@@ -1,4 +1,4 @@
-function main()
+function main() // FO
 {
 	RegisterGameStateConversations()
 	RegisterReplacementTitanConversations()
@@ -58,8 +58,9 @@ function main()
 			break
 
 		default:
-			GameMode_RunSharedDialogueScripts( GAMETYPE )
-
+			if ( !IsLobby() || !IsMultiGamemodePlaylist( GAMETYPE ) )
+				GameMode_RunSharedDialogueScripts( GAMETYPE )
+			break
 	}
 
 	RegisterR1DeltaConversations()
@@ -1017,8 +1018,7 @@ function RegisterAutoTitanConversations()
 				"diag_gs_titan" + modifiedAliasSuffix + "_def_autoengagetitans_02"
 			]}	]
 
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titans", TEAM_MILITIA, lines )
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titans", TEAM_IMC, lines )
+		AddAutoTitanConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titans", lines )
 
 		local lines = [	{ dialogType = "radio",
 			choices = [
@@ -1026,8 +1026,7 @@ function RegisterAutoTitanConversations()
 				"diag_gs_titan" + modifiedAliasSuffix + "_def_autoengagetitan_02"
 			]}	]
 
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titan", TEAM_MILITIA, lines )
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titan", TEAM_IMC, lines )
+		AddAutoTitanConversation( "autotitan" + modifiedAliasSuffix + "_engaged_titan", lines )
 
 		local lines = [	{ dialogType = "radio",
 			choices = [
@@ -1035,8 +1034,7 @@ function RegisterAutoTitanConversations()
 				"diag_gs_titan" + modifiedAliasSuffix + "_def_autoengagegrunt_02"
 			]}	]
 
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_grunt", TEAM_MILITIA, lines )
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_grunt", TEAM_IMC, lines )
+		AddAutoTitanConversation( "autotitan" + modifiedAliasSuffix + "_engaged_grunt", lines )
 
 		local lines = [	{ dialogType = "radio",
 			choices = [
@@ -1044,9 +1042,21 @@ function RegisterAutoTitanConversations()
 				"diag_gs_titan" + modifiedAliasSuffix + "_def_autoengagepilot_02"
 			]}	]
 
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_pilot", TEAM_MILITIA, lines )
-		AddConversation( "autotitan" + modifiedAliasSuffix + "_engaged_pilot", TEAM_IMC, lines )
+		AddAutoTitanConversation( "autotitan" + modifiedAliasSuffix + "_engaged_pilot", lines )
     }
+}
+
+// The auto titan lines are the same for every team. Survival players are on TEAM_SPECTRE or a survivor team.
+function AddAutoTitanConversation( conversation, lines )
+{
+	AddConversation( conversation, TEAM_MILITIA, lines )
+	AddConversation( conversation, TEAM_IMC, lines )
+
+	if ( GameRules.GetGameMode() != SURVIVAL )
+		return
+
+	for ( local i = TEAM_SPECTRE; i < TEAM_COUNT; ++i )
+		AddConversation( conversation, i, lines )
 }
 
 //dev only, DO NOT SHIP
@@ -1137,6 +1147,8 @@ function RegisterR1DeltaConversations()
 	RegisterConversation( "CoopTD_SpectreRodeoWarning", 			VO_PRIORITY_GAMESTATE ) // Spectre rodeoing player- HACK the priority is super high so players will hear it
 	RegisterConversation( "CoopTD_SpectreRodeoWarning_Short", 		VO_PRIORITY_GAMESTATE ) // Spectre rodeoing player (short duration variant)
 
+	RegisterConversation( "PlayerKicked",				    		VO_PRIORITY_PLAYERSTATE )
+
 	if ( IsServer() )
 		return
 
@@ -1157,6 +1169,9 @@ function RegisterR1DeltaConversations()
 
 	AddVDULineForBlisk( "NoEject", "" )      // diag_gm_tidm_noEjectNote_imc_Blisk
 	AddVDULineForBlisk( "NoDisembark", "" )  // diag_gm_tidm_noDisembarkNote_imc_Blisk
+	AddVDULineForBlisk( "PlayerKicked", "diag_imc_blisk_kc_pilotejectkill_03" ) //Blisk: You almost feel bad for them.
+	AddVDULineForBlisk( "PlayerKicked", "diag_imc_blisk_kc_iced_01" ) //Blisk: That should cool him off.
+	AddVDULineForBlisk( "PlayerKicked", "diag_imc_blisk_kc_dominating_04" ) //Blisk: He's going to hold a grudge.
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -1178,6 +1193,9 @@ function RegisterR1DeltaConversations()
 	AddVDULineForBish( "NoEject", "" )      // diag_gm_tidm_noEjectNote_mcor_Bish
 	AddVDULineForBish( "NoDisembark", "" )  // diag_gm_tidm_noDisembarkNote_mcor_Bish
 
+	AddVDULineForBish( "PlayerKicked", "diag_kc_bish_pilotejectkill_03" ) //Bish: You almost feel bad for them... Naah
+	AddVDULineForBish( "PlayerKicked", "diag_kc_bish_iced_01" ) //Bish: That should cool him off.
+	AddVDULineForBish( "PlayerKicked", "diag_kc_bish_dominating_04" ) //Bish: He's going to hold a grudge.
 
 	if ( GameRules.GetGameMode() == COOPERATIVE )
 		// Spectre rodeoing player

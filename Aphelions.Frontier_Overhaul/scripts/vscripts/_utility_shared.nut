@@ -844,6 +844,7 @@ function GetEntityOwningPlayer( entity )
 }
 Globalize( GetEntityOwningPlayer )
 
+
 function GetOtherTeam( guy )
 {
 	local team
@@ -856,6 +857,9 @@ function GetOtherTeam( guy )
 		team = guy.GetTeam()
 
 
+	// Survival: the Spectre team for a survivor team, the first survivor team for the Spectre team
+	if ( team >= TEAM_SPECTRE && team < TEAM_COUNT )
+		return GetTeamIndex( GetOtherTeams( 1 << team ) )
 
 	if ( team == 2 )
 		return 3
@@ -987,13 +991,14 @@ function CoinFlip()
 	return RandomInt( 0, 2 )
 }
 
+// The engine keeps origins within +-32768 on each axis; converted maps use all of it.
 function LegalOrigin( origin )
 {
-	if ( fabs( origin.x ) > 16000 )
+	if ( fabs( origin.x ) > 32768 )
 		return false
-	if ( fabs( origin.y ) > 16000 )
+	if ( fabs( origin.y ) > 32768 )
 		return false
-	if ( fabs( origin.z ) > 16000 )
+	if ( fabs( origin.z ) > 32768 )
 		return false
 	return true
 }
@@ -1011,11 +1016,12 @@ function AnglesOnSurface( surfaceNormal, playerVelocity )
 
 function ClampToWorldspace( origin )
 {
-	// temp solution for start positions that are outside the world bounds
-	origin.x = clamp( origin.x, -16000, 16000 )
-	origin.y = clamp( origin.y, -16000, 16000 )
-	origin.z = clamp( origin.z, -16000, 16000 )
+	// temp solution for start positions that are outside the world bounds (+-32768 on each axis)
+	origin.x = clamp( origin.x, -32768, 32768 )
+	origin.y = clamp( origin.y, -32768, 32768 )
+	origin.z = clamp( origin.z, -32768, 32768 )
 }
+
 
 function UseReturnTrue( user, usee )
 {
@@ -2010,6 +2016,9 @@ function EvacEnabled()
 	if ( GAMETYPE == COOPERATIVE )
 		return false
 
+	if ( IsMultiTeamMode() ) // the evac epilogue has two sides, a winner and a loser
+		return false
+
 	return true
 }
 
@@ -2039,6 +2048,9 @@ function ShouldRunEvac()
 		return false
 
 	if ( gamemode == CAPTURE_THE_FLAG_PRO )
+		return false
+
+	if ( gamemode == SURVIVAL ) // Survival calls its own evac while the match is on (SurvivalShouldRunEvac)
 		return false
 
 	if ( gamemode == LAST_TITAN_STANDING || gamemode == WINGMAN_LAST_TITAN_STANDING )
@@ -2449,6 +2461,7 @@ function ScoreboardCompareFuncForGamemode( gamemode )
 	{
 		case TEAM_DEATHMATCH:
 		case PILOT_SKIRMISH:
+		case SURVIVAL:
 		case LIVE_FIRE:
 			return CompareKills
 		case CAPTURE_POINT:
@@ -2459,8 +2472,11 @@ function ScoreboardCompareFuncForGamemode( gamemode )
 		case TITAN_MFD_PRO:
 			return CompareMFD
 		case ATTRITION:
+		case FIRETEAM:
 		case COOPERATIVE:
 			return CompareAssaultScore
+		case WINGMAN_FFA:
+			return CompareFFA
 		case CAPTURE_THE_FLAG:
 		case CAPTURE_THE_FLAG_PRO:
 			return CompareCTF
@@ -2478,7 +2494,7 @@ function ScoreboardCompareFuncForGamemode( gamemode )
 		case HEIST:
 		default:
 			if ( IsFFABased() )
-				return CompareAssaultScore
+				return CompareFFA
 
 			return CompareScore
 	}
@@ -3511,6 +3527,11 @@ function IsSuicideSpectre( npc )
 	return ( npc.GetSubclass() == eSubClass.suicideSpectre )
 }
 
+function IsAtdmFreeTitan( npc )
+{
+	return ( npc.GetSubclass() == eSubClass.atdmFreeTitan )
+}
+
 function IsSniperSpectre( npc )
 {
 	return ( npc.GetSubclass() == eSubClass.sniperSpectre )
@@ -3600,6 +3621,18 @@ function GetTeamIndex(team)
 	return TEAM_UNASSIGNED
 }
 
+// The bits ( 1 << team ) of TEAM_SURVIVAL0 to TEAM_SURVIVAL_LAST. The VM's integers are 32 bits and TEAM_SURVIVAL_LAST is 31, so
+// the mask has the sign bit set (it is negative); it is built bit by bit, as ( 1 << ( TEAM_SURVIVAL_LAST + 1 ) ) would be 1 << 32.
+function GetSurvivalTeamsBits()
+{
+	local bits = 0
+	for ( local team = TEAM_SURVIVAL0; team <= TEAM_SURVIVAL_LAST; ++team )
+		bits = bits | ( 1 << team )
+
+	return bits
+}
+SURVIVAL_TEAMS_BITS <- GetSurvivalTeamsBits()
+
 function GetOtherTeams( guy )
 {
 	local team
@@ -3615,40 +3648,30 @@ function GetOtherTeams( guy )
 	if (team & (1 << TEAM_MILITIA))
 		return (1 << TEAM_IMC)
 
-	// if (team & (1 << TEAM_SPECTRE))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7))
+	// Survival: every survivor team is an enemy of the Spectre team; the Spectre team and the other survivor teams are
+	// the enemies of a survivor team. (Titanfall Online left the Spectre team out of the second mask and cleared the
+	// team number instead of the team bit.)
+	if (team & (1 << TEAM_SPECTRE))
+		return SURVIVAL_TEAMS_BITS
 
-	// if (team & (1 << TEAM_SURVIVAL0))
-	// 	return ((1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL1))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL2))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL3))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL4))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL5))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL6))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL7) | (1 << TEAM_SPECTRE))
-
-	// if (team & (1 << TEAM_SURVIVAL7))
-	// 	return ((1 << TEAM_SURVIVAL0) | (1 << TEAM_SURVIVAL1) | (1 << TEAM_SURVIVAL2) | (1 << TEAM_SURVIVAL3) | (1 << TEAM_SURVIVAL4) | (1 << TEAM_SURVIVAL5) | (1 << TEAM_SURVIVAL6) | (1 << TEAM_SPECTRE))
+	for ( local i = TEAM_SURVIVAL0; i < TEAM_COUNT; ++i )
+	{
+		if (team & (1 << i))
+			return ( SURVIVAL_TEAMS_BITS & ~(1 << i) ) | (1 << TEAM_SPECTRE)
+	}
 
 	return (1 << TEAM_UNASSIGNED)
 }
 
+// Survival can have several winning teams (every team with a survivor on the evac dropship), so in that mode
+// level.nv.winningTeam is a bitmask of teams ( 1 << team ), as in Titanfall Online. Every other mode stores one team number.
 function IsWinningTeam(team)
 {
 	if (!level.nv.winningTeam)
 		return false
+
+	if ( GameRules.GetGameMode() == SURVIVAL )
+		return ( level.nv.winningTeam & (1 << team) ) != 0
 
 	if (level.nv.winningTeam == team)
 		return true
@@ -3675,23 +3698,27 @@ function IsShoulderTurret( ent )
 	return ent.GetName().find( "turret_shoulder" ) != null
 }
 
-function ShouldPreventFriendlyFire( victim, attacker )
+function ShouldPreventFriendlyFire( entityA, entityB )
 {
-	local victimTeam = victim.GetTeam()
-	local attackerTeam = attacker.GetTeam()
+	if ( !IsValid( entityA ) || !IsValid( entityB ) )
+		return false
 
-	if ( victimTeam == attackerTeam )
+	if ( entityA == entityB )
+		return true
+
+	local ownerA = GetEntityOwningPlayer( entityA )
+	local ownerB = GetEntityOwningPlayer( entityB )
+
+	if ( IsValid( ownerA ) && IsValid( ownerB ) )
 	{
-		if ( victim == attacker )
+		if ( ownerA == ownerB )
 			return true
 
 		if ( IsFFABased() )
 			return false
-		
-		return true
 	}
 
-	return false
+	return entityA.GetTeam() == entityB.GetTeam()
 }
 
 function IsUplinkMode()
@@ -3732,4 +3759,45 @@ function GetWinningPlayer()
 		return null
 
 	return players[0]
+}
+
+function GetLeadingOpponent( player )
+{
+	local players = GetSortedPlayers( GetScoreboardCompareFunc(), null )
+	if ( players.len() == 0 )
+		return null
+
+	local leadingOpponent = null
+	foreach ( candidate in players )
+	{
+		if ( candidate == player )
+			continue
+
+		leadingOpponent = candidate
+		break
+	}
+
+	return leadingOpponent
+}
+
+// Sorts by kills and resolves ties in this order: fewest deaths
+function CompareFFA( a, b )
+{
+	local aKills = a.GetAssaultScore()
+	local bKills = b.GetAssaultScore()
+
+	if ( aKills < bKills )
+		return 1
+	else if ( aKills > bKills )
+		return -1
+
+	local aDeaths = a.GetDeathCount()
+	local bDeaths = b.GetDeathCount()
+
+	if ( aDeaths > bDeaths )
+		return 1
+	else if ( aDeaths < bDeaths )
+		return -1
+
+	return 0
 }

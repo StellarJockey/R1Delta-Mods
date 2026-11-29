@@ -1,4 +1,4 @@
-const DEFAULT_FUSE_TIME = 2.55
+const DEFAULT_FUSE_TIME = 2.55 // FO
 const DEFAULT_WARNING_TIME = 0.5
 const GRENADE_EXPLOSIVE_WARNING_SFX_LOOP = "Weapon_Vortex_Gun.ExplosiveWarningBeep"
 

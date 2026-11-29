@@ -1,5 +1,5 @@
 
-function GetLoadoutName( loadout )
+function GetLoadoutName( loadout ) // FO
 {
 	if ( LoadoutNameIsToken( loadout.name ) )
 		return TranslateTokenToUTF8( loadout.name )
@@ -346,14 +346,17 @@ function SetImageFromSubitemIcon( element, parentRef, childRef, defaultIcon = nu
 	}
 }
 
+// The picture of a class for a team: its IMC or Militia one. The teams of Survival, Fireteam and Wingman FFA have none of
+// their own and take their side's (GetTeamSide).
 function SetImageFromItemTeamImages( element, ref, team )
 {
 	if ( ref )
 	{
 		local itemTeamImages = GetItemTeamImages( ref )
+		team = GetTeamSide( team )
 		if (itemTeamImages && team in itemTeamImages)
 		{
-			element.SetImage( GetItemTeamImages( ref )[team] )
+			element.SetImage( itemTeamImages[team] )
 			element.Show()
 		}
 		else

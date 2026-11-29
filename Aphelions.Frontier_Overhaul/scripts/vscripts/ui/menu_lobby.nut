@@ -202,6 +202,25 @@ function InitLobbyMenu( menu )
 	file.teamSlotBackgrounds <- GetElementsByClassnameForMenus( "LobbyTeamSlotBackgroundClass", uiGlobal.allMenus )
 	file.teamSlotBackgroundsNeutral <- GetElementsByClassnameForMenus( "LobbyTeamSlotBackgroundNeutralClass", uiGlobal.allMenus )
 
+	// Fireteam's team panels, see UpdateMultiTeamPanels
+	file.multiTeamPanels <- []
+	for ( local i = 0; i < 4; i++ )
+	{
+		local panel = {}
+		panel.background <- menu.GetChild( "MultiTeamBackground" + i )
+		panel.logo <- menu.GetChild( "MultiTeamLogo" + i )
+		panel.name <- menu.GetChild( "MultiTeamName" + i )
+		panel.slots <- []
+		for ( local row = 0; row < 3; row++ )
+			panel.slots.append( menu.GetChild( "MultiTeamSlot" + i + "_" + row ) )
+		panel.lists <- [ menu.GetChild( "ListMultiTeamFriendly" + i ), menu.GetChild( "ListMultiTeamEnemy" + i ) ]
+		file.multiTeamPanels.append( panel )
+	}
+	file.multiTeamPanelsShown <- false
+	file.nextMapImage <- menu.GetChild( "NextMapImage" )
+	file.nextMapImageFrame <- menu.GetChild( "NextMapImageFrame" )
+	file.nextMapImageSize <- null
+
 	file.displayedMap <- null
 	file.displayedMode <- null
 	uiGlobal.cancelledPrivateMatch <- false
@@ -945,7 +964,6 @@ function SetMapInfo( mapName )
 		mapImage = "../ui/menu/lobby/lobby_image_" + mapName // mapImage = GetMapImage( mapName )
 	else
 		mapImage = "../ui/menu/lobby/lobby_image_" + mapName
-
 
 	nextMapImage.SetImage( mapImage )
 	nextMapImage.Show()
@@ -1867,6 +1885,111 @@ function MonitorTeamChange()
 	}
 }
 
+// The mode a private match lobby has selected when it is Fireteam or Wingman FFA, "" otherwise. In these modes the players
+// are on the mode's own teams in the lobby already and pick theirs with the team switch (Lobby_UpdateMultiTeams in
+// menu/_lobby.nut).
+function GetLobbyMultiTeamMode()
+{
+	if ( !IsConnected() || GetLobbyTypeScript() != eLobbyType.PRIVATE_MATCH )
+		return ""
+
+	local modeName = GetModeNameForEnum( level.ui.privatematch_mode )
+	if ( modeName == null || GetMultiTeamCount( modeName ) == 0 )
+		return ""
+
+	return modeName
+}
+
+// Fireteam: a panel for each of the four teams, in place of the two team lists, with the team's name, how full it is and
+// its players. The player's own team has the friendly rows. The map picture gives up some of its height for them.
+// Returns whether the panels are showing.
+function UpdateMultiTeamPanels( myTeam )
+{
+	local modeName = GetLobbyMultiTeamMode()
+	local show = modeName == FIRETEAM && myTeam >= TEAM_SURVIVAL0 && myTeam <= TEAM_SURVIVAL_LAST
+
+	if ( show != file.multiTeamPanelsShown )
+	{
+		file.multiTeamPanelsShown = show
+
+		// Showing an element puts it in front of its siblings, so the order matters: the backgrounds, then what is drawn on
+		// them. The team names were never hidden and would stay behind the backgrounds: they are shown anew.
+		local stockElems = [ file.friendlyTeamBackgroundPanel, file.enemyTeamBackgroundPanel, file.friendlyPlayerList, file.enemyPlayerList ]
+		stockElems.extend( file.myTeamNameElems )
+		stockElems.extend( file.enemyTeamNameElems )
+		foreach ( elem in stockElems )
+		{
+			elem.Hide()
+			if ( !show )
+				elem.Show()
+		}
+
+		foreach ( panel in file.multiTeamPanels )
+		{
+			local elems = [ panel.background, panel.name ]
+			elems.extend( panel.slots )
+			elems.extend( panel.lists )
+			foreach ( elem in elems )
+			{
+				if ( show )
+					elem.Show()
+				else
+					elem.Hide()
+			}
+
+			if ( !show )
+				panel.logo.Hide()
+		}
+
+		// The picture keeps its shape and its right edge: 427 by 161 of the menu file's 493 by 186
+		if ( file.nextMapImageSize == null )
+			file.nextMapImageSize = [ file.nextMapImage.GetWidth(), file.nextMapImage.GetHeight() ]
+
+		local width = file.nextMapImageSize[0]
+		local height = file.nextMapImageSize[1]
+		if ( show )
+		{
+			height = ( height * 161 ) / 186
+			width = ( file.nextMapImageSize[0] * 427 ) / 493
+			file.nextMapImage.SetPos( file.nextMapImage.GetBaseX() + file.nextMapImageSize[0] - width, file.nextMapImage.GetBaseY() )
+		}
+		else
+		{
+			file.nextMapImage.ReturnToBasePos()
+		}
+
+		file.nextMapImage.SetSize( width, height )
+		file.nextMapImageFrame.SetSize( width, height )
+	}
+
+	if ( !show )
+		return false
+
+	local teamSize = GetMultiTeamSize( modeName )
+	foreach ( index, panel in file.multiTeamPanels )
+	{
+		local team = TEAM_SURVIVAL0 + index
+		panel.logo.SetImage( GetMultiTeamLogo( team, modeName ) )
+		panel.logo.Show()
+		panel.name.SetText( "#PRIVATE_MATCH_TEAM", GetMultiTeamNameToken( team, modeName ), GetTeamSize( team ), teamSize )
+
+		local slotImage = team == myTeam ? "../ui/menu/lobby/friendly_slot" : "../ui/menu/lobby/enemy_slot"
+		foreach ( slot in panel.slots )
+			slot.SetImage( slotImage )
+	}
+
+	foreach ( elem in file.myTeamLogoElems )
+		elem.Hide()
+	foreach ( elem in file.enemyTeamLogoElems )
+		elem.Hide()
+	foreach ( elem in file.myTeamNameElems )
+		elem.SetText( "" )
+	foreach ( elem in file.enemyTeamNameElems )
+		elem.SetText( "" )
+
+	return true
+}
+
 function UpdateTeamInfo( menu, myTeam )
 {
 	local backgroundElements = GetElementsByClassname( menu, "BackgroundImageClass" )
@@ -1950,6 +2073,33 @@ function UpdateTeamInfo( menu, myTeam )
 			elem.SetY( ContentScaledY( 0 ) )
 		else if ( slotID == 0 )
 			elem.SetY( elem.GetBaseY() )
+	}
+
+	if ( UpdateMultiTeamPanels( myTeam ) )
+		return
+
+	// Wingman FFA has too many teams for a panel each: the friendly list is the player's team, with its insignia (a
+	// generation's Titan insignia, GetMultiTeamLogo) and how full it is, and the other list everyone else, under none.
+	local multiTeamMode = GetLobbyMultiTeamMode()
+	local multiTeamSize = GetMultiTeamSize( multiTeamMode )
+	if ( multiTeamSize > 0 && myTeam >= TEAM_SURVIVAL0 && myTeam <= TEAM_SURVIVAL_LAST )
+	{
+		foreach ( elem in file.myTeamLogoElems )
+		{
+			elem.SetImage( GetMultiTeamLogo( myTeam, multiTeamMode ) )
+			elem.Show()
+		}
+
+		foreach ( elem in file.enemyTeamLogoElems )
+			elem.Hide()
+
+		foreach ( elem in file.myTeamNameElems )
+			elem.SetText( "#PRIVATE_MATCH_TEAM", GetMultiTeamNameToken( myTeam, multiTeamMode ), GetTeamSize( myTeam ), multiTeamSize )
+
+		foreach ( elem in file.enemyTeamNameElems )
+			elem.SetText( "#LOBBY_OTHER_TEAMS" )
+
+		return
 	}
 
 	local myTeamImage = GetLobbyTeamImage( myTeam )
