@@ -383,12 +383,9 @@ WeaponData
 		burn_mod_thunderbolt
 		{
 			"crosshair_index"								"1"
-			
-			"charge_time" 						 			"0.01" //	"0.01"
-			"fire_rate"										"15"
-			"fire_rate_max"									"15"
-			"fire_rate_max_time_speedup"					"0"
-			"fire_rate_max_time_cooldown"					"0"
+			"is_burn_mod"									"1"
+
+			"ammo_clip_size"   								"200" //"60"
 		}
 	}
 

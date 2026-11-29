@@ -1,4 +1,4 @@
-**FRONTIER OVERHAUL** is a heavily modified version of Extended Attrition. This is meant to be an immersive, hardcore solo experience, like playing the TF|2 campaign on Master difficulty. This was NOT designed for PvP servers. NPCs are now an actual threat and will kill you very quickly. You'll need to pick and choose your battles, use cover, and retreat when necessary to survive.
+**FRONTIER OVERHAUL** is a massive single-player PvE modpack. This is meant to be an immersive, hardcore experience, like playing the TF|2 campaign on Master difficulty. This was NOT designed for multiplayer servers. NPCs are now an actual threat and will kill you very quickly. You'll need to pick and choose your battles, use cover, and retreat when necessary to survive.
 
 
 Supported Game Modes:
@@ -13,13 +13,12 @@ NPC Features:
 * Spectre variants, Ghost Pilots, and airborne enemies will spawn mid-late game
 * New Gunship enemy type
 * New Combat Drone enemy type
-* Destroyer Titan as a rare NPC mini-boss (temporarily disabled)
 * All NPC weapons will do the same damage as the player's
 * Grunts have a bit more health now and will capture points faster in Hardpoint
 
 Weapon Features:
 -
-* New Pilot Primaries: M-18 Volt SMG, V-47 Flatline and Bocek Compound Bow
+* New Pilot Primaries: M-18 Volt SMG, V-47 Flatline, and Bocek Compound Bow
 * New Pilot Sidearm: Wingman Elite
 * New Pilot Ordnance: Electric Smoke Grenade and Throwing Knife
 * New Pilot Tacticals: Deployable Cover and Hologram
@@ -68,7 +67,6 @@ Other quality of life changes:
 * IMC Spectres now use the Militia (Mk.I) model on The Refueling Raid, since the Mk.II model isn't canonically introduced until The Colony
 * The team you pick in the lobby will always be the team you're assigned to in-game
 * Campaign mission briefings will now play in full
-* Cloak drones, Destroyers, and Spectre variants will not spawn in campaign, since those are canonically introduced afterwards
 * Titans will have a chance to use any Titan execution, regardless of the chassis, since they were (almost) all animated
 * Harvester in Frontier Defense has been given increased HP
 * Comes bundled with several other mods! (see `Aphelions.Frontier_Overhaul\FAQ\LIST\_OF\_INCLUDED\_MODS.txt`)

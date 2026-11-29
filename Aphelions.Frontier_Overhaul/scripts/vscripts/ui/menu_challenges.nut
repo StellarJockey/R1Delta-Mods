@@ -353,7 +353,7 @@ function UpdateCategoryButtons( category )
 											eChallengeCategory.WEAPON_PROXIMITY_MINE,
 											eChallengeCategory.WEAPON_SATCHEL,
 											// eChallengeCategory.WEAPON_THROWING_KNIFE,
-											// eChallengeCategory.WEAPON_SMOKE_GRENADE,
+											eChallengeCategory.WEAPON_SMOKE_GRENADE,
 										 ] )
 			break
 
