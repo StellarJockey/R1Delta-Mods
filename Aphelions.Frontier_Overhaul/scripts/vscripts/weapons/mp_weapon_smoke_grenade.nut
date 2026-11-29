@@ -52,6 +52,8 @@ function OnWeaponTossReleaseAnimEvent( attackParams )
 	if ( IsServer() )
 	{
 		Grenade_Init( grenade, self )
+		// self is the weapon here, so HasMod is valid. Remember the result on the grenade.
+		grenade.s.pilotSmokeBurn <- self.HasMod( "burn_mod_smoke_grenade" )
 		thread PilotSmokeFlightTimeout( grenade )
 	}
 	else
@@ -87,11 +89,13 @@ function PilotSmokeBurst( grenade, impact, reason )
 	grenade.s.pilotSmokeBurst <- true
 	local owner = grenade.GetOwner()
 	local team = grenade.GetTeam()
+	// Read the burn flag before the grenade is killed. Defaults to false if the grenade was never tagged.
+	local isBurn = ( "pilotSmokeBurn" in grenade.s ) && grenade.s.pilotSmokeBurn
 	grenade.Kill()
-	thread PilotSmokeCloud( impact + Vector( 0, 0, 12 ), owner, team )
+	thread PilotSmokeCloud( impact + Vector( 0, 0, 12 ), owner, team, isBurn )
 }
 
-function PilotSmokeCloud( origin, owner, team )
+function PilotSmokeCloud( origin, owner, team, isBurn )
 {
 	local control = CreateEntity( "info_placement_helper" )
 	control.SetName( UniqueString( "pilot_smoke_lifetime" ) )
@@ -110,11 +114,21 @@ function PilotSmokeCloud( origin, owner, team )
 	damage.kv.spawnflags = ( SF_ENVEXPLOSION_NOSOUND | SF_ENVEXPLOSION_NODECAL |
 		SF_ENVEXPLOSION_REPEATABLE | SF_ENVEXPLOSION_NOFIREBALL | SF_ENVEXPLOSION_NOSMOKE | SF_ENVEXPLOSION_NOSPARKS |
 		SF_ENVEXPLOSION_NOPARTICLES | SF_ENVEXPLOSION_NOFIREBALLSMOKE | SF_ENVEXPLOSION_NODLIGHTS | SF_ENVEXPLOSION_MASK_BRUSHONLY )
-	
+
 	damage.kv.damageSourceId = eDamageSourceId.mp_weapon_smoke_grenade
 	damage.kv.scriptDamageType = DF_ELECTRICAL | DF_NO_HITBEEP
-	damage.kv.iMagnitude = 20
-	damage.kv.iMagnitudeHeavyArmor = 40
+
+	local humanDamage = 20
+	local titanDamage = 40
+
+	if ( isBurn )
+	{
+		humanDamage = 40
+		titanDamage = 80
+	}
+
+	damage.kv.iMagnitude = humanDamage
+	damage.kv.iMagnitudeHeavyArmor = titanDamage
 	damage.kv.iInnerRadius = 50
 	damage.kv.iRadiusOverride = PILOT_SMOKE_RADIUS
 	damage.SetOrigin( origin )

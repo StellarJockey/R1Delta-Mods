@@ -333,9 +333,11 @@ WeaponData
 		burn_mod_titan_shotgun
 		{
 			// TODO
-
 			"crosshair_index"								"2"
 			"is_burn_mod"									"1"
+
+            "fire_rate"                                       "7"
+            "fire_mode"                                       "auto"
 		}
     }
 
