@@ -17,6 +17,11 @@ const NPC_TAC_COVER_HEALTH    = 32000
 const NPC_TAC_HOLO_DURATION   = 10.0
 const NPC_TAC_BASE_MOVESPEED  = 1.20
 
+// ---- NPC pilot necksnap executions ----
+const NPC_EXEC_CHECK_INTERVAL = 0.2
+const NPC_EXEC_SEARCH_RADIUS  = 160     // a bit over HUMAN_EXECUTION_RANGE (115); exact range check is done by the melee code
+const NPC_EXEC_COOLDOWN       = 3.0     // seconds after a started execution before this pilot can try another
+
 function main()
 {
     Minimap_PrecacheMaterial( "vgui/hud/threathud_runner_friendly" )
@@ -182,6 +187,8 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
 		AssignNPCPilotTacAbility( guy )
 
 	thread NPCPilotRoamThink( guy )
+	thread NPCPilotExecutionThink( guy )
+
     return guy
 }
 Globalize( SpawnPilotInfantry )
@@ -662,6 +669,53 @@ function NPCPilotDeployCover( npc, lifetime )
 	}
 }
 
+
+///////////////////////////////////
+///////// PILOT EXECUTIONS ////////
+///////////////////////////////////
+
+// Periodically looks for an enemy human-sized NPC in necksnap range and, if the shared
+// melee validity checks pass (behind the target, in FOV, not busy, etc.), starts the execution.
+function NPCPilotExecutionThink( npc )
+{
+	npc.EndSignal( "OnDeath" )
+	npc.EndSignal( "OnDestroy" )
+
+	local nextTryTime = 0.0
+
+	while ( true )
+	{
+		wait NPC_EXEC_CHECK_INTERVAL
+
+		if ( Time() < nextTryTime )
+			continue
+
+		if ( !IsAlive( npc ) || !npc.IsInterruptable() || npc.ContextAction_IsActive() || npc.ContextAction_IsBusy() )
+			continue
+
+		local candidates = GetNPCArrayEx( "any", GetOtherTeam( npc.GetTeam() ), npc.GetOrigin(), NPC_EXEC_SEARCH_RADIUS )
+		foreach ( player in GetPlayerArray() )
+		{
+			if ( player.GetTeam() != npc.GetTeam() && Distance( player.GetOrigin(), npc.GetOrigin() ) <= NPC_EXEC_SEARCH_RADIUS )
+				candidates.append( player )
+		}
+
+		foreach ( enemy in candidates )
+		{
+			if ( !IsValid( enemy ) || !IsAlive( enemy ) || enemy == npc )
+				continue
+
+			if ( !enemy.IsNPC() || enemy.GetBodyType() != "human" )
+				continue
+
+			if ( NPCTriesExecutionMelee( npc, enemy ) )
+			{
+				nextTryTime = Time() + NPC_EXEC_COOLDOWN
+				break
+			}
+		}
+	}
+}
 
 ///////////////////////////////////
 ///////// PILOT ROAMING ///////////

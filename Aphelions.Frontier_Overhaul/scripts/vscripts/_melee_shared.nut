@@ -61,6 +61,7 @@ function main()
 	Globalize( IsPlayerTitanAttackerMeleeingVictim )
 	Globalize( CreateMeleeScriptMoverBetweenEnts )
     Globalize( PlayerTriesExecutionMelee )
+	Globalize( NPCTriesExecutionMelee )
 	Globalize( FindBestMeleeAction )
 	Globalize( GetMeleeActions )
 	Globalize( AddMeleeAction )
@@ -1243,6 +1244,186 @@ function MeleeThread_HumanVsHuman_Attacker( actions, action, attacker, target, r
 
 	wait duration
 }
+
+//////////////////////////////////////////////////////////////////////
+// NPC-initiated necksnap executions (Reskinned Pilots / Ghost Pilots)
+// Mirrors MeleeThread_HumanVsHuman but never touches player-only
+// functions (PlayerMelee_*, HolsterWeapon, ClearAnimViewEntity, etc.)
+//////////////////////////////////////////////////////////////////////
+function NPCTriesExecutionMelee( npc, target )
+{
+	if ( !IsServer() )
+		return false
+
+	if ( !IsValid( npc ) || !IsAlive( npc ) || !npc.IsNPC() )
+		return false
+
+	if ( !IsValid( target ) || !IsAlive( target ) )
+		return false
+
+	if ( !target.IsNPC() && !target.IsPlayer() )
+		return false
+
+	if ( "GetNoTarget" in target && target.GetNoTarget() )
+		return false
+
+	// same rule the player path uses (ShouldPlayerExecuteTarget): no necksnapping someone at sprint speed
+	if ( target.GetVelocity().LengthSqr() > 40000 )
+		return false
+
+	if ( npc.ContextAction_IsActive() || npc.ContextAction_IsBusy() || !npc.IsInterruptable() )
+		return false
+
+	if ( IsValid( npc.GetParent() ) )
+		return false
+
+	if ( "meleeExecutionAttacker" in npc.s ) //currently being executed himself
+		return false
+
+	// all the position / angle / team / busy checks are shared with the player path
+	if ( !CodeCallback_IsValidMeleeExecutionTarget( npc, target ) )
+		return false
+
+	local actions = GetMeleeActions( npc, target )
+	if ( !actions )
+		return false
+
+	local action = FindBestMeleeAction( npc, target, actions )
+	if ( !action )
+		return false
+
+	thread MeleeThread_NPCvsHuman( action, npc, target )
+	return true
+}
+
+function MeleeThread_NPCvsHuman( action, attacker, target )
+{
+	attacker.EndSignal( "OnDeath" )
+	attacker.EndSignal( "OnDestroy" )
+
+	if ( target.IsPlayer() )
+		BurnCardOnDeath( target, attacker, BC_NEXTDEATH )
+
+	// claim the target right away so nobody else (player or NPC) starts a second execution on him
+	target.s.meleeExecutionAttacker <- attacker
+
+	local ref = CreateMeleeScriptMoverBetweenEnts( attacker, target )
+
+	local angles = target.GetAngles()
+	angles.x = ref.GetAngles().x.tointeger()
+	ref.SetAngles( angles )
+	ref.SetOrigin( target.GetOrigin() )
+
+	attacker.ContextAction_SetBusy()
+
+	OnThreadEnd(
+		function() : ( ref, attacker, target )
+		{
+			if ( IsValid( attacker ) )
+			{
+				attacker.ClearParent()
+				attacker.ContextAction_ClearBusy()
+			}
+
+			if ( IsValid( target ) )
+			{
+				// target thread normally cleans this up; this is the failsafe
+				if ( "meleeExecutionAttacker" in target.s )
+					delete target.s.meleeExecutionAttacker
+			}
+
+			if ( IsValid( ref ) )
+				ref.Kill()
+		}
+	)
+
+	thread MeleeThread_NPCvsHuman_Target( action, attacker, target, ref )
+
+	local attackerSequence = CreateFirstPersonSequence()
+	attackerSequence.blendTime = 0.4
+	attackerSequence.attachment = "ref"
+	attackerSequence.thirdPersonAnim = action.attackerAnimation3p
+
+	waitthread FirstPersonSequence( attackerSequence, attacker, ref )
+}
+
+function MeleeThread_NPCvsHuman_Target( action, attacker, target, ref )
+{
+	// same signals the player version ends on, minus "Disconnected"
+	attacker.EndSignal( "OnAnimationDone" )
+	attacker.EndSignal( "OnAnimationInterrupted" )
+	attacker.EndSignal( "OnDeath" )
+	attacker.EndSignal( "OnDestroy" )
+	attacker.EndSignal( "ScriptAnimStop" )
+
+	OnThreadEnd(
+		function() : ( attacker, target )
+		{
+			if ( !IsValid( target ) )
+				return
+
+			target.ClearParent()
+			target.Solid()
+			target.PlayerMelee_ExecutionEndTarget()
+			DeleteAnimEvent( target, "mark_for_death", MarkForDeath )
+
+			if ( target.IsPlayer() )
+				target.ClearAnimViewEntity()
+
+			if ( IsAlive( target ) )
+			{
+				if ( "markedForExecutionDeath" in target.s ) //Kill off player if he already reached blackout part of melee
+				{
+					if ( "meleeExecutionAttacker" in target.s )
+					{
+						local damageAmount = target.GetMaxHealth() + 1
+						target.TakeDamage( damageAmount, target.s.meleeExecutionAttacker, target.s.meleeExecutionAttacker, { forceKill = true, damageType = DMG_MELEE_EXECUTION, damageSourceId = eDamageSourceId.human_execution } )
+					}
+					delete target.s.markedForExecutionDeath
+				}
+				else if ( target.IsPlayer() ) //NPCs don't have DeployWeapon()
+				{
+					target.DeployWeapon()
+				}
+			}
+
+			if ( "meleeExecutionAttacker" in target.s )
+			{
+				if ( "lastMeleeExecutionAttacker" in target.s )
+					delete target.s.lastMeleeExecutionAttacker
+
+				target.s.lastMeleeExecutionAttacker <- target.s.meleeExecutionAttacker
+				delete target.s.meleeExecutionAttacker
+			}
+		}
+	)
+
+	// break out of context actions like hacking control panel etc
+	if ( target.ContextAction_IsActive() )
+		target.Anim_Stop()
+
+	target.PlayerMelee_ExecutionStartTarget( attacker )
+	AddAnimEvent( target, "mark_for_death", MarkForDeath )
+
+	local targetSequence = CreateFirstPersonSequence()
+	targetSequence.blendTime = 0.25
+	targetSequence.attachment = "ref"
+	targetSequence.thirdPersonAnim = action.targetAnimation3p
+
+	if ( target.IsPlayer() )
+	{
+		target.HolsterWeapon()
+		targetSequence.firstPersonAnim = action.targetAnimation1p
+	}
+
+	target.NotSolid()
+
+	local necksnapSoundPrefix = target.IsSpectre() ? "Spectre_" : "Human_"
+	EmitSoundOnEntity( target, necksnapSoundPrefix + "Mvmt_Melee_NeckSnap_3p_vs_3p" )
+
+	waitthread FirstPersonSequence( targetSequence, target, ref )
+}
+
 
 function WeaponCatch( attacker, weaponClass )
 {
