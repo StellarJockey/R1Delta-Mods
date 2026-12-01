@@ -50,7 +50,6 @@ const AI_GUNSHIP_JINK_COOLDOWN_MAX = 8.0
 const AI_GUNSHIP_JINK_MIN_DIST = 800           // sideways hop distance
 const AI_GUNSHIP_JINK_MAX_DIST = 1800
 const AI_GUNSHIP_JINK_DEPTH = 300              // random +/- movement toward/away from the attacker
-const AI_GUNSHIP_JINK_HEIGHT = 300             // random +/- height change
 const AI_GUNSHIP_JINK_PICK_TRIES = 4           // random spots to try before giving up
 const AI_GUNSHIP_JINK_MAX_TIME = 3.0           // safety: abandon a dodge that takes longer than this
 
@@ -433,17 +432,18 @@ function AI_GunshipHuntThink( gunship, team = null )
 		else
 			gunship.ClearEnemy()
 
-		// Dogfight: keep circling/strafing instead of parking at one spot.
-		if ( target != null && AI_GunshipIsGunship( target ) && Time() >= gunship.s.gunshipNextStrafeTime )
+		// Keep circling/strafing instead of parking at one spot (gunships and Titans only)
+		if ( target != null && ( AI_GunshipIsGunship( target ) || target.IsTitan() )
+			&& Time() >= gunship.s.gunshipNextStrafeTime )
 		{
 			gunship.s.gunshipNextStrafeTime = Time() + RandomFloat( 3.0, 6.0 )
 
 			local strafeAngle = RandomFloat( 0, 360 ) * 0.0174532925
-			local strafeRadius = RandomFloat( 900, 2200 )
+			local strafeRadius = RandomFloat( 900, 1200 )
 			gunship.s.gunshipTargetOffset = Vector(
 				cos( strafeAngle ) * strafeRadius,
 				sin( strafeAngle ) * strafeRadius,
-				RandomFloat( -250, 250 )
+				gunship.s.gunshipTargetOffset.z
 			)
 		}
 
@@ -847,8 +847,7 @@ function AI_GunshipJink( gunship, mover )
 		local sign = RandomInt( 0, 2 ) == 0 ? -1 : 1
 		local sideways = side * ( sign * RandomFloat( AI_GUNSHIP_JINK_MIN_DIST, AI_GUNSHIP_JINK_MAX_DIST ) )
 		local depth = away * RandomFloat( -AI_GUNSHIP_JINK_DEPTH, AI_GUNSHIP_JINK_DEPTH )
-		local lift = Vector( 0, 0, RandomFloat( -AI_GUNSHIP_JINK_HEIGHT, AI_GUNSHIP_JINK_HEIGHT ) )
-		local spot = start + sideways + depth + lift
+		local spot = start + sideways + depth
 
 		local route = AI_GunshipBuildRoute( gunship, start, spot )
 		if ( route == null )

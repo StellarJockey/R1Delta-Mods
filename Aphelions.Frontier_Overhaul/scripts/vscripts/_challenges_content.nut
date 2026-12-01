@@ -2361,7 +2361,7 @@ function CreateChallenges()
 	//------------------------
 
 	local weaponRef = "mp_weapon_smoke_grenade"
-	SetChallengeCategory( eChallengeCategory.WEAPON_SMOKE_GRENADE, "#CHALLENGE_WEAPON_GRENADE_KILLS_DESC", "", weaponRef )
+	SetChallengeCategory( eChallengeCategory.WEAPON_SMOKE_GRENADE, "Electric Smoke Grenade", "", weaponRef )
 
 	AddChallenge( "ch_smoke_grenade_kills", "#CHALLENGE_WEAPON_GRENADE_KILLS", "#CHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )

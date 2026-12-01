@@ -24,7 +24,7 @@ const lmg_SHORTDESC =      "Light machine gun"
 const MEGA1_SHORTDESC =    "Bolt-action sniper rifle"
 const MEGA1_LONGDESC =     "The VSR-1 'Valkyrie' is a bolt-action sniper that fires .338 Norma rounds. It is favored by veterans of the Titan Wars. Despite its age, its light weight and reliability make it more than suitable for eliminating fast-moving targets."
 const MEGA2_SHORTDESC =    "Sawn-off shotgun"
-const MEGA2_LONGDESC =     "The TWIN-B is a 12-gauge break-action shotgun. Originally used by colonists for game hunting, the barrel has been sawed down for easier concealment - making it highly illegal to own in most IMC districts."
+const MEGA2_LONGDESC =     "The TWIN-B is a 12-gauge break-action shotgun, originally used by colonists for game hunting. The barrel has been sawed down for easier concealment - making it highly illegal to own in most IMC districts."
 
 const r97_SCATTER_LONGDESC =  "This mod increases the R-97's rate of fire even further to 1,260 RPM, tightens the hipfire spread, and grants a small boost to rodeo damage. However, this also comes with a 25% increase to the weapon's recoil."
 const slammer_LONGDESCv2 =    "This mod upgrades the Spitfire with high-powered anti-Titan rounds, giving it a 50% increase in rodeo damage against enemy Titans."
@@ -1017,7 +1017,7 @@ function CreateR1DeltaItems()
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	"ch_titan_shotgun_titan_kills", 		1, 	"mp_titanweapon_shotgun",				"shredder_rounds",		"Shredder Rounds",			"Increased burst-fire rate",			MOD_SHREDDER_LONGDESC,			5, 0, -3, 12, 0, 		"../ui/menu/items/mod_icons/shredder_rounds",	 		"../ui/menu/items/mod_icons/shredder_rounds" )
 
-	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	1, 		"mp_titanweapon_minigun",				"extended_ammo",		"#MOD_EXTENDED_MAG_NAME",			"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 20, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	1, 		"mp_titanweapon_minigun",				"extended_ammo",		"#MOD_EXTENDED_MAG_NAME",			"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 40, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	null, 	"mp_titanweapon_shotgun",	 "plasma_rifle",			"#MOD_PLASMA_RIFLE_NAME",			"#MOD_PLASMA_RIFLE_DESC",			"#MOD_PLASMA_RIFLE_LONGDESC",			0, -10, 0, 20, 9, 		"../ui/menu/items/mod_icons/plasma_rifle", 		"../ui/menu/items/mod_icons/plasma_rifle" )
 

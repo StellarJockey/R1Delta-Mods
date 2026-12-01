@@ -830,7 +830,7 @@ function PlayerOrNPCKilledByEnemy( entity, damageInfo )
 	else
 	{
 		if ( "isPilotProp" in entity.s && attacker.IsPlayer() && damageSourceID == eDamageSourceId.titan_execution
-			&& !ShouldPreventFriendlyFire( entity, attacker ) )
+			&& entity.GetTeam() != attacker.GetTeam() )
 			PilotPropTerminated( attacker, entity )
 
 		ScoreEvent_NPCKilled( entity, attacker, damageInfo )

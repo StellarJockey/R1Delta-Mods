@@ -380,12 +380,12 @@ function CreateAllBurnCards()
 	const wingman_e_flavor = "\"One good act of vengeance deserves another.\""
 	const volt_flavor = "\"Beware of a static shock when handling.\""
 	const flatline_flavor = "\"I promised you a solution that would work. I did not say it would be aesthetically pleasing.\""
-	const bow_flavor = "\"Steady... Remember, shoot to kill. Don't let them suffer.\""
+	const bow_flavor = "\"We don't take kindly to poachers 'round here.\""
 	
 	const chargecannon_flavor = "\"To avoid long-term eye damage, do not look directly into the beam.\""
 	const minigun_flavor = "\"A threat in that direction? Solid copy. Removing that direction.\""
 	const throwing_knife_flavor = "\"We've got a surplus of counterfeit knives that can't hack anything... what else were we supposed to do?\""
-	const smoke_gren_flavor = "\"Guaranteed to get rid of fleas, ticks, and enemy Pilots.\""
+	const smoke_gren_flavor = "\"Guaranteed to get rid of fleas, ticks, and hostile infantry.\""
 	const deployable_flavor = "\"I cast 'Circle of Protection.'\""
 	const hologram_flavor = "\"If a Pilot claims to see a deepfake outside of their HUD, refer them to a psychiatric technician.\""
 

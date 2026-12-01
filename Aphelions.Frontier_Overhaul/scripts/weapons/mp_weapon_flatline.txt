@@ -405,8 +405,8 @@ WeaponData
 			"viewkick_pitch_base" 							"0.0"
 			"viewkick_pitch_random"   						"0.1"
 
-			"viewkick_yaw_base"   							"-0.65"
-			"viewkick_yaw_random" 							"2.5"
+			"viewkick_yaw_base"   							"-0.55"
+			"viewkick_yaw_random" 							"2.0"
 			"viewkick_yaw_softScale"  						"0.75" // "1.0"
 			"viewkick_yaw_hardScale"  						"0.75" // "1.0"
 		}
