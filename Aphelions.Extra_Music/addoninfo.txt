@@ -1,8 +1,8 @@
 "AddonInfo"
 {
 	"addontitle"			"Aphelion's Extra Music"
-	"addonDescription"		"Adds new intro/evac themes"
-	"addonversion"			"1.0.0"
+	"addonDescription"		"Adds new music into the game"
+	"addonversion"			"1.0.1"
 	"addonauthor"			"Aphelion"
 
 	"addonContent_Script"	"1"

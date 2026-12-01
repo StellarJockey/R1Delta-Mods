@@ -500,6 +500,7 @@
 	"wave"				"music\ClassicMP\New_Militia_v1.wav"
 	"wave"				"music\ClassicMP\New_Militia_v2.wav"
 	"wave"				"music\ClassicMP\New_Militia_v3.wav"
+	"wave"				"music\ClassicMP\New_Militia_v4.wav"
 	
 	}
 }
@@ -523,11 +524,11 @@
 			"2"		"R,1.0"
 			"2"		"RS,0.5"
 		}
-	"wave"			"music\ClassicMP\Music_ClassicMP_IMCIntro_2ch_v1_01.wav"
-	
+	"wave"				"music\ClassicMP\Music_ClassicMP_IMCIntro_2ch_v1_01.wav"
 	"wave"				"music\ClassicMP\New_IMC_v1.wav"
 	"wave"				"music\ClassicMP\New_IMC_v2.wav"
 	"wave"				"music\ClassicMP\New_IMC_v3.wav"
+	"wave"				"music\ClassicMP\New_IMC_v4.wav"
 
 	}
 }
