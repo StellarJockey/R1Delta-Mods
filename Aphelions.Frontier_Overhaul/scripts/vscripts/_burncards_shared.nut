@@ -370,7 +370,7 @@ function CreateAllBurnCards()
 	const bow_desc = "Replace Primary Weapon with a fully kitted Bocek Compound Bow."
 
 	const throwing_knife_desc = "Replace Ordnance Weapon with infinite throwing knives."
-	const smoke_gren_desc = "Replace Ordnance Weapon with infinite, more leathal Electric Smoke Grenades."
+	const smoke_gren_desc = "Replace Ordnance Weapon with infinite, more lethal Electric Smoke Grenades."
 	const deployable_cover_desc = "Replace Pilot Tactical Ability with longer lasting Deployable Cover."
 	const hologram_desc = "Replace Pilot Tactical Ability with longer lasting Hologram and temporary Cloak."
 
