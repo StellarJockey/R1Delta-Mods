@@ -7,24 +7,24 @@ fireteam_pilot
 	FOV_Near_Dist			500
 	FOV_Far_Dist			3000
 
-	FOV_Idle_Near_Horz		170
-	FOV_Idle_Near_Vert		180
-	FOV_Idle_Far_Horz		90
-	FOV_Idle_Far_Vert		90
+	FOV_Idle_Near_Horz		220		// 170
+	FOV_Idle_Near_Vert		220		// 180
+	FOV_Idle_Far_Horz		220		// 110
+	FOV_Idle_Far_Vert		220		// 90
 
-	FOV_Alert_Near_Horz		160
-	FOV_Alert_Near_Vert		180
-	FOV_Alert_Far_Horz		120
-	FOV_Alert_Far_Vert		90
+	FOV_Alert_Near_Horz		220		// 160
+	FOV_Alert_Near_Vert		220		// 180
+	FOV_Alert_Far_Horz		220		// 120
+	FOV_Alert_Far_Vert		220		// 90
 
-	FOV_Combat_Near_Horz	160
-	FOV_Combat_Near_Vert	180
-	FOV_Combat_Far_Horz		130
-	FOV_Combat_Far_Vert		100
+	FOV_Combat_Near_Horz	220		// 160
+	FOV_Combat_Near_Vert	220		// 180
+	FOV_Combat_Far_Horz		220		// 130
+	FOV_Combat_Far_Vert		220		// 100
 
 	YawSpeed				40
 	MoveYawSpeed			35
-	AimAngularSpeed			10
+	AimAngularSpeed			40
 
 	MeleeDamageMin			400
 	MeleeDamageMax			400

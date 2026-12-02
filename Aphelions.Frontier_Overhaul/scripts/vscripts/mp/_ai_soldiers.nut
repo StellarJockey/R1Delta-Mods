@@ -28,12 +28,12 @@ const STANDARDGOALRADIUS = 100
 const AI_SPECTRE_ACCURACY_DEFAULT = 1.0
 const AI_SOLDIER_ACCURACY_DEFAULT = 0.6 
 const AI_CAPTAIN_ACCURACY_DEFAULT = 1.0
-const AI_PILOT_ACCURACY_DEFAULT   = 2.0
+const AI_PILOT_ACCURACY_DEFAULT   = 4.0
 
 const AI_SPECTRE_PROFICIENCY_DEFAULT = 2
 const AI_SOLDIER_PROFICIENCY_DEFAULT = 2
 const AI_CAPTAIN_PROFICIENCY_DEFAULT = 2.5
-const AI_PILOT_PROFICIENCY_DEFAULT   = 2.5
+const AI_PILOT_PROFICIENCY_DEFAULT   = 4
 
 const CAPTAIN_NAME_FREQUENCY = 0.35
 
@@ -986,7 +986,7 @@ function UpdateAILethality( soldier, enemy )
 					weaponProficiency = 2
 					weaponProficiencySpectre = 2
 					weaponProficiencyCaptain = 2
-					weaponProficiencyPilot = 2
+					weaponProficiencyPilot = 4
 					weaponProficiencySniper = 4
 					break
 
@@ -1009,27 +1009,27 @@ function UpdateAILethality( soldier, enemy )
 					accuracyMultiplier = 1.0
 					accuracyMultiplierSpectre = 1.0
 					accuracyMultiplierCaptain = 3.0
-					accuracyMultiplierPilot = 3.0
+					accuracyMultiplierPilot = 100
 					accuracyMultiplierSniper = 1000
 
 					weaponProficiency = 3
 					weaponProficiencySpectre = 3
 					weaponProficiencyCaptain = 3
-					weaponProficiencyPilot = 3
+					weaponProficiencyPilot = 100
 					weaponProficiencySniper = 1000
 					break
 
 				case eAILethality.VeryHigh:
-					accuracyMultiplier = 3.5
-					accuracyMultiplierSpectre = 4.0
-					accuracyMultiplierCaptain = 3.75
-					accuracyMultiplierPilot = 4.0
+					accuracyMultiplier = 4
+					accuracyMultiplierSpectre = 5.0
+					accuracyMultiplierCaptain = 4
+					accuracyMultiplierPilot = 500
 					accuracyMultiplierSniper = 1000
 
 					weaponProficiency = 4
 					weaponProficiencySpectre = 4
 					weaponProficiencyCaptain = 4
-					weaponProficiencyPilot = 4
+					weaponProficiencyPilot = 500
 					weaponProficiencySniper = 1000
 					break
 			}
@@ -1049,7 +1049,7 @@ function UpdateAILethality( soldier, enemy )
 		targetAccuracy = accuracyMultiplierCaptain
 		targetProficiency = weaponProficiencyCaptain
 	}
-	else if ( IsReskinnedPilot( soldier ) || IsGhostPilot( soldier ) )
+	else if ( IsReskinnedPilot( soldier ) )
 	{
 		targetAccuracy = accuracyMultiplierPilot
 		targetProficiency = weaponProficiencyPilot

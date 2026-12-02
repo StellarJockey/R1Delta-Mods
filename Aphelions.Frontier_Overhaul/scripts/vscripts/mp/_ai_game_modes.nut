@@ -903,7 +903,6 @@ function TeamDeathmatchSpawnNPCsThink()
 			case TITAN_FFA:
 			case LAST_TITAN_STANDING:
 			case CAPTURE_THE_FLAG:
-			case COOPERATIVE:
 				return true
 		}
 		return false

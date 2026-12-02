@@ -1115,9 +1115,9 @@ function Spawn_TrackedPilotWithTitan_Delayed( team, spawnPoint )
 		local handicap = 0.0
 		local lethality = Riff_AILethality()
 		if ( lethality == eAILethality.High )
-			handicap = 20.0
+			handicap = RandomFloat( 20.0, 40.0 )
 		else if ( lethality == eAILethality.VeryHigh )
-			handicap = 40.0
+			handicap = RandomFloat( 40.0, 60.0 )
 
 		local spawnDelay = RandomFloat( 20.0, 90.0 )
 		if ( team == playerTeam )
@@ -1258,7 +1258,7 @@ function Coop_SpawnTitansAfterDelay()
 	// Wait 60 in-game seconds
 	wait 60.0
 	
-	// Start spawning Titans for friendly team (TEAM_MILITIA in Coop)
+	// THEN start spawning Titans for friendly team
 	thread SpawnPilotWithTitans( TEAM_MILITIA )
 }
 

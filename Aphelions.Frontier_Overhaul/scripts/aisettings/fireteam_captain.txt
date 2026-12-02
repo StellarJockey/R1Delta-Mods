@@ -24,7 +24,7 @@ fireteam_captain
 
 	YawSpeed				35
 	MoveYawSpeed			30
-	AimAngularSpeed			10
+	AimAngularSpeed			15
 
 	MeleeDamageMin			200
 	MeleeDamageMax			200
