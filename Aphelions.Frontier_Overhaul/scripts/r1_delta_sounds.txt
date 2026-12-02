@@ -1,5 +1,5 @@
 ///////////////////////////////////
-// RE-45 Supressor (WIP)
+// RE-45 Supressor (WIP)  FO
 ///////////////////////////////////
 
 "Weapon_RE45Auto_FirstShotSuppressed_1P"
@@ -1417,7 +1417,7 @@
 
 {
 	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Reloads,SFX_Weapons_Pilot_1P_Reloads_Shotgun"
-	"volume"			"4.5"
+	"volume"			"2.5"
 	"radius"			"400"
 	"pitch"				"90,110"
 
@@ -3030,7 +3030,6 @@
 ////////////////
 
 "player_B3_Elite_fire"
-
 {
 
 	"volume"			"2.5"
@@ -3071,8 +3070,7 @@
  	"falloffCurve"      		"0"
  	"clampVolume"       		"0"
 
-	"wave"				"weapons\wingman_elite\357_fire3.wav"
-	"wave"				"weapons\wingman_elite\357_fire3.wav"
+	"wave"				"weapons\wingman_elite\revolver-1_01.wav"
 	}
 
 	"rndwave"
@@ -3094,28 +3092,6 @@
 
 
 ////// 3P ASSETS //////////
-
-	"rndwave"
-   	{
-	"volume"			"1"
-	"limit"				"1"
-	"pitch"				"110,130"
-	"delay"				"50"
-	"flags"				"spatialized"
-	"panwidth"			"45"
-	"folddownDistance"	"200"
-
-	"startDistance"     		"0"
- 	"peakDistance"     		"0"
- 	"startCurve"       		"0"
- 	"falloffStart"      		"0"
- 	"falloffEnd"        		"2000"
- 	"falloffCurve"      		"5"
- 	"clampVolume"       		"0"
-
-	"wave"				"weapons\Wingman\Wpn_Wingman_3P_WpnFire_MidTail_2ch_v1_01.wav"
-	"wave"				"weapons\Wingman\Wpn_Wingman_3P_WpnFire_MidTail_2ch_v1_02.wav"
-	}
 
 
 	"rndwave"
@@ -3156,9 +3132,7 @@
  	"falloffCurve"      		"6"
  	"clampVolume"       		"0"
 
-	"wave"				"weapons\Wingman\Wpn_Wingman_3P_WpnFire_MidShot_2ch_v1_03.wav"
-	"wave"				"weapons\Wingman\Wpn_Wingman_3P_WpnFire_MidShot_2ch_v1_04.wav"
-	"wave"				"weapons\Wingman\Wpn_Wingman_3P_WpnFire_MidShot_2ch_v1_05.wav"
+	"wave"				"weapons\Wingman\revolver-1_distant.wav"
 	}
 
 

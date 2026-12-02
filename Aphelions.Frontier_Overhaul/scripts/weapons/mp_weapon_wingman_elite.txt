@@ -50,7 +50,7 @@ WeaponData
 	"sound_trigger_pull"							"rifle_dryfire"
 	"sound_trigger_release"							"rifle_dryfire"
 	"fire_sound_1"									"player_B3_Elite_fire"
-	"fire_sound_1_npc"								"Weapon_XO16.Single"
+	"fire_sound_1_npc"								"player_B3_Elite_fire"
 
 	// Damage - When Used by Players
 	"damage_type" 									"bullet"
