@@ -61,6 +61,7 @@ Yes... but I would strongly advise against it. The main threat in a MP match is 
 Other quality of life changes:
 -
 * Map, weapon, and item descriptions contain more information
+* Codex entries inside `Aphelions.Frontier_Overhaul\Codex` that give more context and lore to the world
 * All weapons now have upscaled preview images
 * Dropship will take off as soon as all living players are in
 * All Titans have been given the increased health of their TF|2 counterparts
