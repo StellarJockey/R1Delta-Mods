@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"Bocek Compound Bow"
 	"shortprintname"   								"Bocek"
 	"description" 									"Silent marksman bow"
-	"longdesc"										"The BX-70 'Bocek' is a mechanical bow used in hunting and sporting events. It has been fitted with armor penetrating arrowheads. A full draw fires the arrow faster and will silently one-shot human targets."
+	"longdesc"										"The BX-70 \"Bocek\" is a mechanical bow used in hunting and sporting events. It has been fitted with armor penetrating arrowheads. A full draw fires the arrow faster and will silently one-shot human targets."
 	"weaponClass" 									"human"
 	"body_type"										"designated_marksman"
 	"fire_mode"   									"semi-auto"

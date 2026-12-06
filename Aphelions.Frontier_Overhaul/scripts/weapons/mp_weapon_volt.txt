@@ -4,7 +4,7 @@ WeaponData
 	"printname"									"M-18 Volt SMG"
 	"shortprintname"							"Volt SMG"
 	"description"								"Tactical submachine gun"
-	"longdesc"									"The M-18 Volt is a submachine gun made by Siwhan Industries that fires 5.8x42mm rounds at 660 RPM, commonly used by military police. It is renowned for its mid-range accuracy and fast handling speed."
+	"longdesc"									"The M-18 Volt is a submachine gun made by Siwhan Industries that fires 5.7x28mm rounds at 660 RPM, commonly used by military police. It is renowned for its mid-range accuracy and fast handling speed."
 
 	"weaponClass"								"human"
 	"body_type"									"close_quarters"

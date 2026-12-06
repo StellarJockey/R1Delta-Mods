@@ -5,8 +5,8 @@
 // Everybody say "Thank you, Claude!"
 
 
-const AI_GUNSHIP_HEALTH = 6000
-const AI_GUNSHIP_AIRSPEED = 2500
+const AI_GUNSHIP_HEALTH = 5000
+const AI_GUNSHIP_AIRSPEED = 2200
 const AI_GUNSHIP_ACCEL = 1.75
 const AI_GUNSHIP_YAWRATE = 60
 const AI_GUNSHIP_HOVER_HEIGHT = 700
