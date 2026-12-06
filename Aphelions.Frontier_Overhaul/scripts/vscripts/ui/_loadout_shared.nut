@@ -14,7 +14,7 @@ titanOsVoiceSelectionSuffix <- [ "_outnumbered2to1_1", "_def_dmgCoreOnline_01_02
 // tools/weapon-port/register.py adds the weapons it registers.
 primaryWeaponGroups <- [
 	{
-		title = "ASSAULT RIFLES",
+		title = "ASSAULT RIFLES >>",
 		refs = [
 			"mp_weapon_rspn101",
 			"mp_weapon_hemlok",
@@ -23,27 +23,29 @@ primaryWeaponGroups <- [
 		]
 	},
 	{
-		title = "SUBMACHINE GUNS",
+		title = "SUBMACHINE GUNS >>",
 		refs = [
 			"mp_weapon_r97",
+			"mp_weapon_pdw",
 			"mp_weapon_volt",
 			"mp_weapon_car",
+			"mp_weapon_r1_smg",
 		]
 	},
 	{
-		title = "LIGHT MACHINE GUNS",
+		title = "LIGHT MACHINE GUNS >>",
 		refs = [
 			"mp_weapon_lmg",
 		]
 	},
 	{
-		title = "SHOTGUNS",
+		title = "SHOTGUNS >>",
 		refs = [
 			"mp_weapon_shotgun",
 		]
 	},
 	{
-		title = "SNIPER RIFLES",
+		title = "SNIPER RIFLES >>",
 		refs = [
 			"mp_weapon_dmr",
 			"mp_weapon_sniper",
@@ -51,7 +53,7 @@ primaryWeaponGroups <- [
 		]
 	},
 	{
-		title = "SPECIALIST WEAPONS",
+		title = "SPECIALIST WEAPONS >>",
 		refs = [
 			"mp_weapon_smart_pistol",
 			"mp_weapon_bow",
@@ -1753,12 +1755,7 @@ function UpdateLockElements( menu, button, page, ref, childRef = null )
 
 		itemImage.SetAlpha( 200 )
 
-		if ( SwordBlockLacksSword( ref ) )
-		{
-			lockLabel.SetText( "#LOADOUT_SWORD_BLOCK_NEEDS_SWORD" )
-			lockLabel.Show()
-		}
-		else if ( GetItemDevLocked( ref, childRef ) )
+		if ( GetItemDevLocked( ref, childRef ) )
 		{
 			lockLabel.SetText( "Disabled" )
 			lockLabel.Show()

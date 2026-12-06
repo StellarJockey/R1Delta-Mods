@@ -1,0 +1,5 @@
+"Basic"
+{
+	"$surfaceprop" "glass"
+	"$basetexture" "models\weapons\prowler_smg\ammo_counter_screen_bg"
+}

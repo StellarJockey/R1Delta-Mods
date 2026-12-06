@@ -263,6 +263,24 @@
 		InheritProperties		StatsWeaponListButton
 		scriptID				28
 		navUp					BtnWeapon27
-		navDown					BtnWeapon28
+		navDown					BtnWeapon29
+	}
+
+	BtnWeapon29
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		StatsWeaponListButton
+		scriptID				29
+		navUp					BtnWeapon28
+		navDown					BtnWeapon30
+	}
+
+	BtnWeapon30
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		StatsWeaponListButton
+		scriptID				30
+		navUp					BtnWeapon29
+		navDown					BtnWeapon30
 	}
 }

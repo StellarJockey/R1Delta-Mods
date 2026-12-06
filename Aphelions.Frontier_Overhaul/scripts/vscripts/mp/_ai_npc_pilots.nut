@@ -131,6 +131,57 @@ function IsReskinnedPilot( npc )
     return ( "s" in npc && "isPilot" in npc.s && npc.s.isPilot )
 }
 
+
+function GetRandomPilotWeaponMods( weapon )
+{
+	// Keep the NPC's usual sight, then independently roll for a weapon mod.
+	local mods = []
+	switch ( weapon )
+	{
+		case "mp_weapon_shotgun":
+		case "mp_weapon_smart_pistol":
+			break
+
+		case "mp_weapon_dmr":
+		case "mp_weapon_sniper":
+		case "mp_weapon_sr_valkyrie":
+			mods.append( "scope_6x" )
+			break
+
+		default:
+			mods.append( "iron_sights" )
+			break
+	}
+
+	local pilotWeaponModPools = {
+		mp_weapon_rspn101      = [ null, "extended_ammo", "silencer", "burn_mod_rspn101", ],
+		mp_weapon_shotgun      = [ null, "extended_ammo", "silencer", "auto_converter", "pump_action", "spread_increase_sg", "burn_mod_shotgun", ],
+		mp_weapon_dmr          = [ null, "extended_ammo", "silencer", "stabilizer", "skull_piercer", "burn_mod_dmr", ],
+		mp_weapon_r97          = [ null, "extended_ammo", "silencer", "scatterfire", "burn_mod_r97", ],
+		mp_weapon_hemlok       = [ null, "extended_ammo", "silencer", "starburst", "burn_mod_hemlok", ],
+		mp_weapon_g2           = [ null, "extended_ammo", "silencer", "match_trigger", "skull_piercer", "burn_mod_g2", ],
+		mp_weapon_car          = [ null, "extended_ammo", "silencer", "integrated_gyro", "burn_mod_car", ],
+		mp_weapon_sr_valkyrie  = [ null, "extended_ammo", "silencer", "stabilizer", "burn_mod_valkyrie", ],
+		mp_weapon_lmg          = [ null, "extended_ammo", "slammer", "cyclic_receiver", "burn_mod_lmg", ],
+		mp_weapon_sniper       = [ null, "extended_ammo", "silencer", "stabilizer", "titan_piercer", "burn_mod_sniper", ],
+		mp_weapon_smart_pistol = [ null, "extended_ammo", "silencer", "enhanced_targeting", "burn_mod_smart_pistol", ],
+		mp_weapon_volt         = [ null, "extended_ammo", "silencer", "laser_sight", "burn_mod_volt", ],
+		mp_weapon_flatline     = [ null, "extended_ammo", "silencer", "kick_switch", "burn_mod_flatline", ],
+		mp_weapon_bow          = [ null, "extended_ammo", "stabilizer", "explosive_rounds", "burn_mod_bow", ],
+		mp_weapon_pdw		   = [ null, "extended_ammo", "silencer", "auto_converter", "burn_mod_pdw", ],
+	}
+
+	if ( weapon in pilotWeaponModPools )
+	{
+		local selectedMod = Random( pilotWeaponModPools[weapon] )
+		if ( selectedMod != null )
+			mods.append( selectedMod )
+	}
+
+	return mods
+}
+Globalize( GetRandomPilotWeaponMods )
+
 function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weapon = null, hidden = false, giveTacAbility = true )
 {
     local pilotWeapons = [
@@ -147,12 +198,17 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
 		"mp_weapon_smart_pistol",
 		"mp_weapon_volt",
 		"mp_weapon_flatline",
+		"mp_weapon_bow",
+		"mp_weapon_pdw",
 	]
 
     if ( weapon == null )
         weapon = pilotWeapons[ RandomInt( pilotWeapons.len() ) ]
+	local guy = SpawnGrunt( team, squadName, origin, angles, alert, weapon, hidden, false )
 
-    local guy = SpawnGrunt( team, squadName, origin, angles, alert, weapon, hidden, false )
+	// Replace the default weapon so the random mod is equipped at spawn.
+	guy.TakeActiveWeapon()
+	guy.GiveWeapon( weapon, GetRandomPilotWeaponMods( weapon ) )
 
     local title = GetRandomPilotName( team )
 
@@ -219,6 +275,7 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
         "mp_weapon_wingman_elite",
 		"mp_weapon_volt",
 		"mp_weapon_flatline",
+		"mp_weapon_pdw",
     ]
 
     local chosenWeapon = Random( pilotWeapons )

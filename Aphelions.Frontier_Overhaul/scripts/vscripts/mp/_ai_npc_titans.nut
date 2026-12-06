@@ -394,10 +394,12 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 			"mp_weapon_volt",
 			"mp_weapon_flatline",
 			"mp_weapon_bow",
+			"mp_weapon_pdw",
 		]
 		local pilotWeapon = Random( pilotWeapons )
-		GiveMinionWeapon( pilot, pilotWeapon )
-		
+		pilot.TakeActiveWeapon()
+		pilot.GiveWeapon( pilotWeapon, GetRandomPilotWeaponMods( pilotWeapon ) )
+
 		DispatchSpawn( pilot )
 
 		
@@ -424,7 +426,7 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 
     // TITAN CREATION
     local titanDataTable = GetRandomTitanLoadout()
-    local titans = Random(["titan_stryder", "titan_atlas", "titan_ogre", ])
+    local titans = Random(["titan_stryder", "titan_atlas", "titan_ogre",])
 	
     titanDataTable.setFile = titans
     local settings = titanDataTable.setFile
@@ -479,8 +481,8 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
         mp_titanweapon_arc_cannon      = [ null, null, "capacitor", "capacitor", "burn_mod_titan_arc_cannon", ],  
         mp_titanweapon_rocket_launcher = [ null, null, "rapid_fire_missiles", "rapid_fire_missiles", "extended_ammo", "extended_ammo", "burn_mod_titan_rocket_launcher", ],
         mp_titanweapon_triple_threat   = [ null, null, "mine_field", "mine_field", "extended_ammo", "extended_ammo", "burn_mod_titan_triple_threat", ],
-        mp_titanweapon_shotgun         = [ null, "extended_ammo", "shredder_rounds", "plasma_rifle", ],
-		mp_titanweapon_minigun                = [ null, "extended_ammo", ],
+        mp_titanweapon_shotgun         = [ null, "extended_ammo", "shredder_rounds", ],
+		mp_titanweapon_minigun         = [ null, "extended_ammo", ],
     }
 
     local primaryWeapon = titanDataTable.primary
@@ -1719,6 +1721,9 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 	pilot.s.isPilot <- true
 
 	GiveMinionWeapon( pilot, info.weapon )
+	pilot.TakeActiveWeapon()
+	pilot.GiveWeapon( info.weapon, GetRandomPilotWeaponMods( info.weapon ) )
+
 	DispatchSpawn( pilot )
 
 	pilot.SetModel( info.model )

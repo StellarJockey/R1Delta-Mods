@@ -85,6 +85,8 @@ level.weaponCategories.append( eChallengeCategory.WEAPON_VOLT )
 level.weaponCategories.append( eChallengeCategory.WEAPON_FLATLINE )
 level.weaponCategories.append( eChallengeCategory.WEAPON_SMOKE_GRENADE )
 level.weaponCategories.append( eChallengeCategory.WEAPON_BOW )
+level.weaponCategories.append( eChallengeCategory.WEAPON_PDW )
+level.weaponCategories.append( eChallengeCategory.WEAPON_R1_SMG )
 
 level.regenChallenges <- {}
 level.dailyChallenges <- {}
@@ -1054,7 +1056,9 @@ function CreateChallenges()
 									eChallengeCategory.WEAPON_VALKYRIE,
 									eChallengeCategory.WEAPON_VOLT,
 									eChallengeCategory.WEAPON_FLATLINE,
-									eChallengeCategory.WEAPON_BOW
+									eChallengeCategory.WEAPON_BOW,
+									eChallengeCategory.WEAPON_PDW,
+									eChallengeCategory.WEAPON_R1_SMG
 								]
 	SetChallengeCategory( eChallengeCategory.PILOT_PRIMARY, "#CHALLENGE_CATEGORY_PILOT_PRIMARY", "#CHALLENGE_CATEGORY_DESC_PILOT_PRIMARY", "edit_pilots", linkedCategories )
 
@@ -1798,6 +1802,119 @@ function CreateChallenges()
 		SetChallengeTierBurnCards( 2, ["bc_bow_m2"] )
 		SetChallengeTierBurnCards( 3, ["bc_bow_m2"] )
 		SetChallengeTierBurnCards( 4, ["bc_bow_m2"] )
+
+
+	//-----------------------
+	//	 PH-50 Prowler PDW
+	//-----------------------
+
+	local weaponRef = "mp_weapon_pdw"
+	SetChallengeCategory( eChallengeCategory.WEAPON_PDW, "Prowler PDW", "", weaponRef )
+
+	AddChallenge( "ch_pdw_kills", "#CHALLENGE_WEAPON_KILLS", "#CHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( goals_kills )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_pdw_pilot_kills", "#CHALLENGE_WEAPON_PILOT_KILLS", "#CHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( goals_pilot_kills )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_pdw_spectre_kills", "#CHALLENGE_WEAPON_SPECTRE_KILLS", "#CHALLENGE_WEAPON_SPECTRE_KILLS_DESC", ICON_SPECTRE, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "spectres", weaponRef )
+		SetChallengeTiers( goals_spectre_kills )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_pdw_grunt_kills", "#CHALLENGE_WEAPON_GRUNT_KILLS", "#CHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( goals_grunt_kills )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_pdw_hours_used", "#CHALLENGE_WEAPON_HOURS_USED", "#CHALLENGE_WEAPON_HOURS_USED_DESC", ICON_TIME_PLAYED, weaponRef, true )
+		SetChallengeStat( "weapon_stats", "hoursUsed", weaponRef )
+		SetChallengeTiers( goals_hours_used )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_pdw_headshots", "#CHALLENGE_WEAPON_HEADSHOTS", "#CHALLENGE_WEAPON_HEADSHOTS_DESC", ICON_HEADSHOT, weaponRef )
+		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
+		SetChallengeTiers( goals_headshots )
+		SetChallengeTierBurnCards( 1, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_pdw_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_pdw_m2"] )
+
+
+	//-----------------------
+	//	 R1-S SMG
+	//-----------------------
+
+	local weaponRef = "mp_weapon_r1_smg"
+	SetChallengeCategory( eChallengeCategory.WEAPON_R1_SMG, "R1 SMG", "", weaponRef )
+
+	AddChallenge( "ch_r1_smg_kills", "#CHALLENGE_WEAPON_KILLS", "#CHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( goals_kills )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_r1_smg_pilot_kills", "#CHALLENGE_WEAPON_PILOT_KILLS", "#CHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( goals_pilot_kills )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_r1_smg_spectre_kills", "#CHALLENGE_WEAPON_SPECTRE_KILLS", "#CHALLENGE_WEAPON_SPECTRE_KILLS_DESC", ICON_SPECTRE, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "spectres", weaponRef )
+		SetChallengeTiers( goals_spectre_kills )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_r1_smg_grunt_kills", "#CHALLENGE_WEAPON_GRUNT_KILLS", "#CHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( goals_grunt_kills )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_r1_smg_hours_used", "#CHALLENGE_WEAPON_HOURS_USED", "#CHALLENGE_WEAPON_HOURS_USED_DESC", ICON_TIME_PLAYED, weaponRef, true )
+		SetChallengeStat( "weapon_stats", "hoursUsed", weaponRef )
+		SetChallengeTiers( goals_hours_used )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_r1_smg_headshots", "#CHALLENGE_WEAPON_HEADSHOTS", "#CHALLENGE_WEAPON_HEADSHOTS_DESC", ICON_HEADSHOT, weaponRef )
+		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
+		SetChallengeTiers( goals_headshots )
+		SetChallengeTierBurnCards( 1, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 2, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 3, ["bc_r1_smg_m2"] )
+		SetChallengeTierBurnCards( 4, ["bc_r1_smg_m2"] )
+
 
 	/*##################################################################################
 						########  #### ##        #######  ########
@@ -3485,6 +3602,70 @@ function CreateChallenges()
 		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
 		SetChallengeTiers( [ 15 ] )
 		SetChallengeTierBurnCards( 0, ["bc_bow_m2"] )
+
+
+	//----------------------
+	//   PH-50 Prowler PDW
+	//----------------------
+
+	local weaponRef = "mp_weapon_pdw"
+
+	AddChallenge( "ch_daily_pdw_kills", "#DAILYCHALLENGE_WEAPON_KILLS", "#DAILYCHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( [ 20 ] )
+		SetChallengeTierBurnCards( 0, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_daily_pdw_pilot_kills", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_daily_pdw_spectre_kills", "#DAILYCHALLENGE_WEAPON_SPECTRE_KILLS", "#DAILYCHALLENGE_WEAPON_SPECTRE_KILLS_DESC", ICON_SPECTRE, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "spectres", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_daily_pdw_grunt_kills", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( [ 20 ] )
+		SetChallengeTierBurnCards( 0, ["bc_pdw_m2"] )
+
+	AddChallenge( "ch_daily_pdw_headshots", "#DAILYCHALLENGE_WEAPON_HEADSHOTS", "#DAILYCHALLENGE_WEAPON_HEADSHOTS_DESC", ICON_HEADSHOT, weaponRef )
+		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
+		SetChallengeTiers( [ 15 ] )
+		SetChallengeTierBurnCards( 0, ["bc_pdw_m2"] )
+
+
+	//----------------------
+	//   R1 SMG
+	//----------------------
+
+	local weaponRef = "mp_weapon_r1_smg"
+
+	AddChallenge( "ch_daily_r1_smg_kills", "#DAILYCHALLENGE_WEAPON_KILLS", "#DAILYCHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( [ 20 ] )
+		SetChallengeTierBurnCards( 0, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_daily_r1_smg_pilot_kills", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_daily_r1_smg_spectre_kills", "#DAILYCHALLENGE_WEAPON_SPECTRE_KILLS", "#DAILYCHALLENGE_WEAPON_SPECTRE_KILLS_DESC", ICON_SPECTRE, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "spectres", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_daily_r1_smg_grunt_kills", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( [ 20 ] )
+		SetChallengeTierBurnCards( 0, ["bc_r1_smg_m2"] )
+
+	AddChallenge( "ch_daily_r1_smg_headshots", "#DAILYCHALLENGE_WEAPON_HEADSHOTS", "#DAILYCHALLENGE_WEAPON_HEADSHOTS_DESC", ICON_HEADSHOT, weaponRef )
+		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
+		SetChallengeTiers( [ 15 ] )
+		SetChallengeTierBurnCards( 0, ["bc_r1_smg_m2"] )
 
 
 	//------------------

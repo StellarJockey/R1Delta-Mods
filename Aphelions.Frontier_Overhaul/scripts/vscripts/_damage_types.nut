@@ -151,6 +151,8 @@ enum eDamageSourceId // FO
 	mp_weapon_flatline
 	mp_weapon_smoke_grenade
 	mp_weapon_bow
+	mp_weapon_pdw
+	mp_weapon_r1_smg
 
 	mp_weapon_mega6
 	mp_weapon_mega7
@@ -340,6 +342,8 @@ damageSourceStrings[ eDamageSourceId.mp_weapon_volt ] 					<- "M-18 Volt SMG"
 damageSourceStrings[ eDamageSourceId.mp_weapon_flatline ] 				<- "V-47 Flatline"
 damageSourceStrings[ eDamageSourceId.mp_weapon_smoke_grenade ] 			<- "Electric Smoke Grenade"
 damageSourceStrings[ eDamageSourceId.mp_weapon_bow ] 					<- "Bocek Compound Bow"
+damageSourceStrings[ eDamageSourceId.mp_weapon_pdw ] 					<- "Prowler PDW"
+damageSourceStrings[ eDamageSourceId.mp_weapon_r1_smg ] 					<- "R1 SMG"
 
 //When adding new mods, they need to be added below and to persistent_player_data_version_N.pdef in r1/cfg/server.
 //Then when updating that file, save a new one and increment N.
@@ -444,6 +448,8 @@ enum eModSourceId
 	burn_mod_flatline
 	burn_mod_bow
 	burn_mod_smoke_grenade
+	burn_mod_pdw
+	burn_mod_r1_smg
 }
 
 //Attachments intentionally left off. This prevents them from displaying in kill cards.
@@ -529,3 +535,5 @@ modNameStrings[ eModSourceId.burn_mod_volt ] 				<- "Amped Volt"
 modNameStrings[ eModSourceId.burn_mod_flatline ]			<- "Amped Flatline"
 modNameStrings[ eModSourceId.burn_mod_bow ]					<- "Amped Bocek"
 modNameStrings[ eModSourceId.burn_mod_smoke_grenade ]		<- "Fog of War"
+modNameStrings[ eModSourceId.burn_mod_pdw ]					<- "Amped Prowler PDW"
+modNameStrings[ eModSourceId.burn_mod_r1_smg ]				<- "Amped R1 SMG"

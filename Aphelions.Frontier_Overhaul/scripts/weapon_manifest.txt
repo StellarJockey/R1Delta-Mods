@@ -23,4 +23,6 @@ weaponscripts
 	"file"  "mp_weapon_flatline"
 	"file"  "mp_weapon_smoke_grenade"
 	"file"  "mp_weapon_bow"
+	"file"	"mp_weapon_pdw"
+	"file"	"mp_weapon_r1_smg"
 }

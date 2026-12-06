@@ -175,6 +175,8 @@ function InitPersistence()
 		mp_weapon_yh803 = 52 // rocket turret
 		mp_weapon_smoke_grenade = 53
 		mp_weapon_bow = 54
+		mp_weapon_pdw = 55
+		mp_weapon_r1_smg = 56
     }
 
     AddPersistenceEnum("loadoutItems", loadoutItems)
@@ -254,6 +256,8 @@ function InitPersistence()
 		burn_mod_flatline = 71
 		combat_drone_dmg = 72
 		burn_mod_bow = 73
+		burn_mod_pdw = 74
+		burn_mod_r1_smg = 75
 
     }
 
@@ -713,6 +717,25 @@ function InitPersistence()
 
 		mp_titanweapon_shotgun_burn_mod_titan_shotgun = 170,
 		mp_weapon_smoke_grenade_burn_mod_smoke_grenade = 171,
+
+		mp_weapon_pdw_extended_ammo = 172,
+		mp_weapon_pdw_iron_sights = 173,
+		mp_weapon_pdw_hcog = 174,
+		mp_weapon_pdw_holosight = 175,
+		mp_weapon_pdw_aog = 176,
+		mp_weapon_pdw_silencer = 177,
+		mp_weapon_pdw_auto_converter = 178,
+		mp_weapon_pdw_burn_mod_pdw = 179,
+
+		mp_weapon_r1_smg_extended_ammo = 180,
+		mp_weapon_r1_smg_iron_sights = 181,
+		mp_weapon_r1_smg_hcog = 182,
+		mp_weapon_r1_smg_holosight = 183,
+		mp_weapon_r1_smg_aog = 184,
+		mp_weapon_r1_smg_silencer = 185,
+		mp_weapon_r1_smg_auto_converter = 186,
+		mp_weapon_r1_smg_burn_mod_pdw = 187,
+
     }
 
     AddPersistenceEnum("modsCombined", modsCombined)
@@ -889,6 +912,7 @@ function InitPersistence()
 		bc_flatline_m2 = 82,
 		bc_bow_m2 = 83,
 		bc_smoke_grenade_m2 = 84,
+		bc_pdw_m2 = 85,
 
     }
 	::struct_activeBurnCardData <- {
@@ -1613,6 +1637,20 @@ function InitPersistence()
 		ch_smoke_grenade_kills = 255,
 		ch_smoke_grenade_pilot_kills = 256,
 		ch_smoke_grenade_grunt_kills = 257,
+
+	    ch_pdw_kills = 258,
+	    ch_pdw_pilot_kills = 259,
+	    ch_pdw_spectre_kills = 260,
+	    ch_pdw_grunt_kills = 261,
+	    ch_pdw_hours_used = 262,
+	    ch_pdw_headshots = 263,
+
+	    ch_r1_smg_kills = 264,
+	    ch_r1_smg_pilot_kills = 265,
+	    ch_r1_smg_spectre_kills = 266,
+	    ch_r1_smg_grunt_kills = 267,
+	    ch_r1_smg_hours_used = 268,
+	    ch_r1_smg_headshots = 269,
     }
 
     AddPersistenceEnum("challenge", challenge)
@@ -1894,6 +1932,18 @@ function InitPersistence()
 		ch_daily_smoke_grenade_kills = 226,
 		ch_daily_smoke_grenade_pilot_kills = 227,
 		ch_daily_smoke_grenade_grunt_kills = 228,
+
+		ch_daily_pdw_kills = 221,
+		ch_daily_pdw_pilot_kills = 222,
+		ch_daily_pdw_spectre_kills = 223,
+		ch_daily_pdw_grunt_kills = 224,
+		ch_daily_pdw_headshots = 225,
+
+		ch_daily_r1_smg_kills = 226,
+		ch_daily_r1_smg_pilot_kills = 227,
+		ch_daily_r1_smg_spectre_kills = 228,
+		ch_daily_r1_smg_grunt_kills = 229,
+		ch_daily_r1_smg_headshots = 230,
     }
 
     AddPersistenceEnum("dailychallenge", dailychallenge)

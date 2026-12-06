@@ -3352,10 +3352,6 @@
  	"clampVolume"       		"0"
 
 	"wave"				"weapons/smartpistol/Wpn_Pistol_1p_WpnFire_SuppressedDry_2ch_v1_01.wav"
-//	"wave"				"weapons/smartpistol/Wpn_Pistol_1p_WpnFire_SuppressedDry_2ch_v1_02.wav"
-//	"wave"				"weapons/smartpistol/Wpn_Pistol_1p_WpnFire_SuppressedDry_2ch_v1_03.wav"
-//	"wave"				"weapons/smartpistol/Wpn_Pistol_1p_WpnFire_SuppressedDry_2ch_v1_04.wav"
-//	"wave"				"weapons/smartpistol/Wpn_Pistol_1p_WpnFire_SuppressedDry_2ch_v1_05.wav"
 	}
 
 }
@@ -4540,5 +4536,799 @@
 		"falloffCurve"		"0"
 		"clampVolume"		"0"
 		"wave"				"weapons\compound_bow\Weapons_Bow_Drawfirst_Gearfoley_Pt3_V1_2ch_01.wav"
+	}
+}
+
+
+/////////////////
+// PROWLER PDW //
+/////////////////
+
+"Weapon_ProwlerPDW.Shot"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire"
+	"volumescale"		"1"
+	"flags"				"layered"
+
+	"rndwave"
+	{
+		"volume"			"4"
+		"pitch"				"100,140"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"20"
+		"falloffEnd"		"30"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+
+		"wave"				"weapons\prowler_smg\p90_01.wav"
+		"wave"				"weapons\prowler_smg\p90_02.wav"
+	}
+
+////// 3P ASSETS //////////
+
+	"rndwave"
+	{
+		"volume"			"3.5"
+		"limit"				"1"
+		"pitch"				"110,130"
+		"flags"				"spatialized"
+		"panwidth"			"45"
+		"folddownDistance"	"200"
+
+		"startDistance"     		"10"
+		"peakDistance"     		"0"
+		"startCurve"       		"0"
+		"falloffStart"      		"0"
+		"falloffEnd"        		"2000"
+		"falloffCurve"      		"6"
+		"clampVolume"       		"0"
+
+		"wave"				"weapons\prowler_smg\p90-1-distant.wav"
+	}
+
+	"rndwave"
+   	{
+	"volume"			"3.5"
+	"limit"				"1"
+	"pitch"				"100,140"
+	"flags"				"spatialized"
+	"panwidth"			"45"
+	"folddownDistance"	"200"
+
+	"startDistance"     		"20"
+ 	"peakDistance"     		"20"
+ 	"startCurve"       		"0"
+ 	"falloffStart"      		"1600"
+ 	"falloffEnd"        		"5000"
+ 	"falloffCurve"      		"0"
+ 	"clampVolume"       		"0"
+
+	"wave"				"weapons\P2011\Wpn_2011Pistol_3p_WpnFire_Shot_Dist_2ch_v1_01.wav"
+	"wave"				"weapons\P2011\Wpn_2011Pistol_3p_WpnFire_Shot_Dist_2ch_v1_02.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_CLOTH_fr01_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmUp_1frames_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmUp_1frames_2a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmUp_1frames_3a.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_CLOTH_fr08_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_BoltPull_8frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_BoltPull_8frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_BoltPull_8frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_CLOTH_fr24_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_GrabSettle_24frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_GrabSettle_24frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_GrabSettle_24frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_CLOTH_fr28_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmSettle_28frames_1b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmSettle_28frames_2b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_pullout_reload_empty_foley_ArmSettle_28frames_3b.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_MECH_fr01_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_1frames_WeapMvmnt_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_1frames_WeapMvmnt_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_1frames_WeapMvmnt_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_MECH_fr12_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_1b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_2a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_2b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_2c.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_3a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_12frames_bolt_pull_3b.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_MECH_fr22_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_1b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_2a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_2b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_3a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_22frames_bolt_release_3b.wav"
+	}
+}
+
+"wpn_prowlerpdw_first_pullout_MECH_fr32_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_32frames_handgrab_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_32frames_handgrab_2a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_32frames_handgrab_3a.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr02_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmToMag_2frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmToMag_2frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmToMag_2frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr03_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagSweet_3frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagSweet_3frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagSweet_3frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr14_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagToss_14frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagToss_14frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagToss_14frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr30_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagOut_30frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagOut_30frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmMagOut_30frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr32_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_MagOut_32frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_MagOut_32frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_MagOut_32frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr57_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmWeapSettle_57frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmWeapSettle_57frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmWeapSettle_57frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_CLOTH_fr58_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmGrabWeap_58frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmGrabWeap_58frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_foley_ArmGrabWeap_58frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_MECH_fr16_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagOut_16frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagOut_16frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagOut_16frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_MECH_fr43_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagIn_43frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagIn_43frames_3.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_MagIn_44frames_2.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_MECH_fr66_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_grab_66frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_grab_66frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_reload_grab_66frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr02_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagGrab_2frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagGrab_2frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagGrab_2frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr05_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagOutToss_5frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagOutToss_5frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagOutToss_5frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr31_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagUp_31frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagUp_31frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmMagUp_31frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr33_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_MagOut_33frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_MagOut_33frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_MagOut_33frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr63_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmBoltPull_63frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmBoltPull_63frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmBoltPull_63frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr74_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmSettle_74frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmSettle_74frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ArmSettle_74frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_CLOTH_fr79_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ClothSettle_79frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ClothSettle_79frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_empty_foley_ClothSettle_79frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr01_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_GunMvmnt_1frames_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_GunMvmnt_1frames_2a.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr13_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagOut_13frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagOut_13frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagOut_13frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr45_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagIn_45frames_1a.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagIn_45frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_MagIn_45frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr53_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_GunMvmnt_53frames_1b.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_GunMvmnt_53frames_2b.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr68_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_bolt_pull_68frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_bolt_pull_68frames_2.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr76_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_bolt_release_76frames_1.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_bolt_release_76frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_bolt_release_76frames_3.wav"
+	}
+}
+
+"wpn_prowlerpdw_reload_empty_MECH_fr85_1p"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Foley"
+	"volumescale"		"1"
+
+	"rndwave"
+	{
+		"volume"			"1"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_grab_85frames_2.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_grab_85frames_3.wav"
+		"wave"				"weapons\prowler_smg\Wpn_ProwlerPDW_1p_reload_mech_empty_grab_88frames_1.wav"
+	}
+}
+
+
+/////////////////
+// PROWLER PDW //
+/////////////////
+
+"Weapon_R1_SMG.Fire"
+{
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire"
+	"volumescale"		"1"
+	"flags"				"layered"
+
+	"rndwave"
+	{
+		"volume"			"4"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"100"
+		"falloffEnd"		"100"
+		"falloffCurve"		"0"
+		"clampVolume"		"0"
+		"wave"				"weapons\r1_smg\mp7_01.wav"
+		"wave"				"weapons\r1_smg\mp7_02.wav"
+		"wave"				"weapons\r1_smg\mp7_03.wav"
+		"wave"				"weapons\r1_smg\mp7_04.wav"
+	}
+
+	"rndwave"
+	{
+		"volume"			"4"
+		"flags"				"spatialized"
+		"panwidth"			"45"
+		"folddownDistance"	"200"
+		"startDistance"		"0"
+		"peakDistance"		"0"
+		"startCurve"		"0"
+		"falloffStart"		"10"
+		"falloffEnd"		"2500"
+		"falloffCurve"		"5"
+		"clampVolume"		"0"
+		"wave"				"weapons\r1_smg\mp7_01.wav"
+		"wave"				"weapons\r1_smg\mp7_02.wav"
+		"wave"				"weapons\r1_smg\mp7_03.wav"
+		"wave"				"weapons\r1_smg\mp7_04.wav"
 	}
 }

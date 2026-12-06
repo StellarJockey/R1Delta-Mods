@@ -2210,6 +2210,8 @@ enum eChallengeCategory
 	WEAPON_VOLT,
 	WEAPON_FLATLINE,
 	WEAPON_BOW,
+	WEAPON_PDW,
+	WEAPON_R1_SMG,
 
 	PILOT_SECONDARY,	// Only used by challenges menu
 
@@ -2725,6 +2727,8 @@ const WEAPON_VOLT_NAME = "mp_weapon_volt"
 const WEAPON_FLATLINE_NAME = "mp_weapon_flatline"
 const WEAPON_SMOKE_GRENADE = "mp_weapon_smoke_grenade"
 const WEAPON_BOW = "mp_weapon_bow"
+const WEAPON_PDW = "mp_weapon_pdw"
+const WEAPON_R1_SMG = "mp_weapon_r1_smg"
 
 enum eUIEvent
 {

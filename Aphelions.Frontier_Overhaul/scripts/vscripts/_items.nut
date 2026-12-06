@@ -10,19 +10,19 @@ const MOD_ICON_NONE = "../ui/menu/items/mod_icons/none"
 
 // Primary DESCRIPTIONS
 const smart_pistol_LONGDESC = "The Smart Pistol will automatically lock onto hostile targets within a short range. Using AI-guided 9.89mm rounds, bullets will curve mid-air to hit any and all marked targets. Aiming down sights allows the user to temporarily disable the lock-on feature."
-const rspn101_LONGDESC =      "The R-101C is a fully automatic, compact assault rifle manufactured by Lastimosa Armory. It fires 8.19mm rounds at 810 RPM. It is commonly used throughout the Frontier due to its versatility."
+const rspn101_LONGDESC =      "The R-101C is a fully automatic, compact assault rifle manufactured by Lastimosa Armory. It fires 6.19mm rounds at 810 RPM. It is commonly used throughout the Frontier due to its versatility."
 const shotgun_LONGDESC =      "The EVA-8 is a semi-automatic shotgun developed by Wonyeon Defense. Originally designed for extra-vehicular activity, it fires 12-gauge rounds and excels in close-quarters combat - even in low-gravity environments."
-const r97_LONGDESC =          "The R-97 is a compact submachine gun that dispenses 5.8x42mm rounds at 1,080 RPM. Due to its extremely high rate of fire and minimal recoil, it is ideal for rush maneuvers in tight corridors."
+const r97_LONGDESC =          "The R-97 is a compact submachine gun that dispenses 5.8x24mm rounds at 1,080 RPM. Due to its extremely high rate of fire and minimal recoil, it is ideal for rush maneuvers in tight corridors."
 const dmr_LONGDESC =          "The D-101 Longbow is a semi-automatic sniper rifle. It is a long-range variant of the R-101 platform and fires high-velocity 6.19mm rounds. This means the shooter can fire multiple shots in quick succession without having to lead their targets."
 const lmg_LONGDESC =          "The M600 Spitfire is a light machine gun made by Siwhan Industries. It fires heavy 7.62mm rounds at 540 RPM. The recoil is strong at first, but will stabilize as the weapon fires. As such, the manufacturers recommend a sustained fire."
 const hemlok_LONGDESC =       "The M1A1 Hemlok is an assault rifle that fires 7.62mm rounds in three-round bursts. Prior to being acquired by Wonyeon Defense, TW Ordnance managed to deliver one last trifecta of accuracy, damage, and fire rate."
 const car_LONGDESC =          "The C.A.R. (Combat Advanced Round) submachine gun fires heavy 6.19mm rounds at 846 RPM. What it lacks in firing rate, it more than makes up for with greater damage and accuracy at close to mid-range."
 const g2_LONGDESC =           "The G2A4 is a semi-automatic rifle that fires 6.19x51mm LEC rounds. While it was phased out in favor of the R-101C for infantry, it still remains a favorite among special forces due to its damage and precision - a testament to its high level of craftsmanship."
-const sniper_LONGDESC =       "The Kraber-AP is a bolt-action sniper that fires devastating 14.5x114mm rounds, ensuring a 'one shot, one kill' for any human-sized target. Due to the bullet's travel time, the shooter must be skilled in leading their shots."
+const sniper_LONGDESC =       "The Kraber-AP is a bolt-action sniper that fires devastating 14.5x114mm rounds, ensuring a \"one shot, one kill\" for any human-sized target. Due to the bullet's travel time, the shooter must be skilled in leading their shots."
 
 const lmg_SHORTDESC =      "Light machine gun"
 const MEGA1_SHORTDESC =    "Bolt-action sniper rifle"
-const MEGA1_LONGDESC =     "The VSR-1 'Valkyrie' is a bolt-action sniper that fires .338 Norma rounds. It is favored by veterans of the Titan Wars. Despite its age, its light weight and reliability make it more than suitable for eliminating fast-moving targets."
+const MEGA1_LONGDESC =     "The VSR-1 \"Valkyrie\" is a bolt-action sniper that fires .338 Norma rounds. It is favored by veterans of the Titan Wars. Despite its age, its light weight and reliability make it more than suitable for eliminating fast-moving targets."
 const MEGA2_SHORTDESC =    "Sawn-off shotgun"
 const MEGA2_LONGDESC =     "The TWIN-B is a 12-gauge break-action shotgun, originally used by colonists for game hunting. The barrel has been sawed down for easier concealment - making it highly illegal to own in most IMC districts."
 
@@ -34,14 +34,14 @@ const suppressor_sg_LONGDESC =  "The suppressor minimizes the weapon's firing no
 // Secondary DESCRIPTIONS
 const semipistol_LONGDESC =   "The Hammond P2011 is a semi-auto 11.43x23mm handgun. It is the standard-issue sidearm for IMC infantry. What it lacks in damage, it makes up for with accuracy and minimal recoil - a jack of all trades, master of none."
 const autopistol_LONGDESC =   "The Lastimosa Armory RE-45 is a fully automatic .45 caliber pistol that fires at 780 RPM. While it suffers at longer ranges, its high rate of fire can save your life at close range."
-const wingman_LONGDESC =      "The B3 Wingman is a high-caliber revolver that fires .45 Long Colt rounds. Due to its range and high stopping power, it is known as the 'pocket sniper' to veterans of the Frontier."
+const wingman_LONGDESC =      "The B3 Wingman is a high-caliber revolver that fires .45 Long Colt rounds. Due to its range and high stopping power, it is known as the \"pocket sniper\" to veterans of the Frontier."
 
 const MOD_EXPLOSIVE_ROUNDS_LONGDESCv2 =         "Explosive agents have been smuggled into your Wingman's rounds. Shots will deal splash damage around the point of impact, though they will deal less direct damage."
 const MOD_STARBURST_AUTOPISTOL_LONGDESCv2 = 	"Based on the Hemlok mod of the same name, this changes the RE-45's firing mode to a five-round burst. This increases the weapon's damage output, but at the cost of a higher recoil."
 const MOD_RECOIL_COMPENSATOR_LONGDESCv2 =   	"The compensator modifies the weapon's gas system to reduce muzzle climb when firing, improving shot-to-shot accuracy by 50%."
 
 // AT Weapon DESCRIPTIONS
-const rocket_launcher_LONGDESC = "The SRAM 153 'Archer' is a powerful rocket launcher made by Brockhaurd Manufacturing. Aiming the weapon will activate the targeting window and begin the lock-on. The targeting reticle must be fully locked before it can fire."
+const rocket_launcher_LONGDESC = "The SRAM 153 \"Archer\" is a powerful rocket launcher made by Brockhaurd Manufacturing. Aiming the weapon will activate the targeting window and begin the lock-on. The targeting reticle must be fully locked before it can fire."
 const smr_LONGDESC =             "The Sidewinder AT-SMR rapid-fires micro-missiles at 540 RPM. Due to its spread, it is most effective against larger targets. The missiles are tipped with shaped-charges, yielding a small area of effect on detonation."
 const mgl_LONGDESC =             "The Mag Launcher fires 40mm grenades with a strong neodymium casing. When fired, the grenades will be attracted to nearby metallic enemies, such as Titans and Spectres, and will detonate on contact."
 const defender_LONGDESC =        "The Charge Rifle fires a directed energy beam to inflict massive damage to enemy armor. It is most effective at long range. Holding down the trigger will charge the weapon, and will only fire once it is fully charged."
@@ -56,7 +56,7 @@ const mp_weapon_satchel_DESCv2 =      "Satchel Charges are an adhesive-polymer e
 
 // Tactical DESCRIPTIONS
 const mp_ability_cloak_DESCv2 =   "The Cloaking system uses a refractive mesh to bend light around the Pilot. You will become completely invisible to minions and Titans for 9 seconds. However, your general outline is still visible to other Pilots, as are your jump jets."
-const mp_ability_heal_DESCv2 =    "The SE-505 'Stim' compound is a cocktail of phenethylamines and coagulants. Upon injection, your movement speed increases by 35% and your health regeneration doubles for 5 seconds."
+const mp_ability_heal_DESCv2 =    "The SE-505 \"Stim\" compound is a cocktail of phenethylamines and coagulants. Upon injection, your movement speed increases by 35% and your health regeneration doubles for 5 seconds."
 const mp_ability_sonar_DESCv2 =   "Active Radar Pulse emits a burst of low-frequency radio waves, allowing you to see enemies through walls for 7.5 seconds. However, due to scattering latency, you will only see single frames, not full motion."
 
 // PILOT KIT DESCRIPTIONS
@@ -66,7 +66,7 @@ const POWER_CELLv2 = 	  "The Power Cell reduces the recharge time of your Pilot'
 const QUICK_RELOADv2 = 	  "The Quick Reload Kit reduces the reload time of all Pilot weapons by 30%."
 const SHIELD_BATTERYv2 =  "The Dome Shield Battery extends the duration of your Titan's Dome-Shield from 15 seconds to 25 seconds."
 const WARPFALLv2 = 		  "Using short-range jump technology, the Warpfall Transmitter accelerates your Titan's orbital drop from 6 seconds to 3 seconds."
-const ICEPICKv2 = 		  "The 'Icepick' is a firmware upgrade for your Data Knife, reducing the time to hack Spectres and turret panels down from 2.8 seconds to 0.85 seconds."
+const ICEPICKv2 = 		  "The \"Icepick\" is a firmware upgrade for your Data Knife, reducing the time to hack Spectres and turret panels down from 2.8 seconds to 0.85 seconds."
 const STEALTHv2 = 		  "The Stealth Kit makes your footsteps silent and makes your jump kit exhaust nearly invisible. When performing a rodeo on an enemy Titan, they will not be notified until you begin firing."
 const DEADMANSv2 =        "The Dead Man's Trigger auto-detonates all of your planted explosives (i.e., Arc Mines and Satchel Charges) when you are killed." 
 
@@ -136,6 +136,7 @@ const SKULL_PIERCER_LONGDESC =				"This mod upgrades your rounds with tungsten c
 const KICK_SWITCH_LONGDESC = 				"This mod gives the Flatline a rotated compensator, making its vertical muzzle climb easier to manage. However, this unconventional design greatly increases its side-to-side recoil."
 const ENHANCED_QUIVER_LONGDESC = 			"This mod adds extra arrows to your reserve, increasing the amount you can fire before running out."
 const EXPLOSIVE_ARROWS_LONGDESC =			"This mod gives the Bocek explosive-tipped arrowheads that deal splash damage around the point of impact, though they will deal less direct damage to human targets."
+const MOD_AUTO_PDW_LONGDESC =       		"This mod enables the Prowler to fire fully automatically at 798 RPM. However, this comes at the cost of a higher recoil."
 
 function main()
 {
@@ -411,6 +412,7 @@ function main()
 		InitBurncardPackLevels( 0, 5 ) // number of commons and rares to include in burn card packs
 	}
 
+	unlockLevels[ "mp_weapon_pdw" ]							<- 20
 	unlockLevels[ "mp_weapon_smoke_grenade" ]				<- 25
 	unlockLevels[ "mp_weapon_volt" ]						<- 28
 	unlockLevels[ "mp_weapon_sr_valkyrie" ]					<- 30
@@ -418,11 +420,13 @@ function main()
 	unlockLevels[ "mp_weapon_twinb_shotgun" ]				<- 35
 	unlockLevels[ "mp_titanweapon_shotgun" ]				<- 36
 	unlockLevels[ "mp_ability_hologram" ]					<- 40
+	unlockLevels[ "mp_weapon_bow" ]							<- 41
 	unlockLevels[ "mp_weapon_flatline" ]					<- 42
+	unlockLevels[ "mp_weapon_r1_smg" ]						<- 44
 	unlockLevels[ "mp_titanweapon_minigun" ]                <- 45
 	unlockLevels[ "mp_weapon_throwing_knife" ]				<- 49
 	unlockLevels[ "mp_weapon_wingman_elite" ]				<- 50
-	unlockLevels[ "mp_weapon_bow" ]							<- 41
+	
 }
 
 function InitItems()
@@ -932,7 +936,9 @@ function CreateR1DeltaItems()
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_volt", 				"../ui/menu/items/weapon_volt" )  
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_flatline", 				"../ui/menu/items/weapon_flatline" )  
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_bow", 				"../ui/menu/items/weapon_bocek" )  
-
+	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_pdw", 						"../ui/menu/items/weapon_prowler" )
+	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_r1_smg", 						"../ui/menu/items/weapon_r1_smg" )
+	
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						null, 	"mp_weapon_sr_valkyrie",		"scope_6x",		"#MOD_SCOPE_6X_NAME",		"#MOD_SCOPE_6X_DESC",		"#MOD_SCOPE_6X_LONGDESC",				"../ui/menu/items/attachment_icons/scope_6x", 			"../ui/menu/items/attachment_icons/scope_6x" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_valkyrie_grunt_kills", 	0, 		"mp_weapon_sr_valkyrie",		"aog",			"#MOD_AOG_NAME",			"#MOD_AOG_DESC",			"#MOD_AOG_LONGDESC",					"../ui/menu/items/attachment_icons/aog", 				"../ui/menu/items/attachment_icons/aog" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_valkyrie_kills", 			1, 		"mp_weapon_sr_valkyrie",		"scope_4x",		"#MOD_SCOPE_4X_NAME",		"#MOD_SCOPE_4X_DESC",		"#MOD_SCOPE_4X_LONGDESC",				"../ui/menu/items/attachment_icons/aog", 				"../ui/menu/items/attachment_icons/scope_4" )
@@ -950,6 +956,17 @@ function CreateR1DeltaItems()
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_bow_grunt_kills", 		1, 	"mp_weapon_bow",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_bow_grunt_kills", 		1, 	"mp_weapon_bow",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_bow_kills", 			1, 	"mp_weapon_bow",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
+
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						1, 	"mp_weapon_pdw",		"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_pdw_grunt_kills", 		1, 	"mp_weapon_pdw",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_pdw_grunt_kills", 		1, 	"mp_weapon_pdw",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_pdw_kills", 			1, 	"mp_weapon_pdw",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
+
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						1, 	"mp_weapon_r1_smg",		"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
+	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_kills", 			1, 	"mp_weapon_r1_smg",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
+
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_valkyrie_spectre_kills", 			0, 		"mp_weapon_sr_valkyrie",			"extended_ammo",				"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 2, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_valkyrie_kills", 					0, 		"mp_weapon_sr_valkyrie",			"silencer",						"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_LONGDESC,				-10, 0, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
@@ -987,9 +1004,17 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_spectre_kills", 	1, 		"mp_weapon_bow",			"extended_ammo",			"Enhanced Quiver",				"More arrows",						ENHANCED_QUIVER_LONGDESC,			0, 0, 0, 0, 20, 		"../ui/menu/items/mod_icons/quiver", 		"../ui/menu/items/mod_icons/quiver" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_pilot_kills", 		1, 		"mp_weapon_bow",			"stabilizer",				"#MOD_STABILIZER_NAME",			"#MOD_STABILIZER_DESC",				"#MOD_STABILIZER_LONGDESC",			0, 6, 0, 0, 0, 			"../ui/menu/items/mod_icons/stabilizer", 			"../ui/menu/items/mod_icons/stabilizer" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_pilot_kills", 		1, 		"mp_weapon_bow",			"explosive_rounds",			"Explosive Arrows",				"#MOD_EXPLOSIVE_ROUNDS_DESC",		EXPLOSIVE_ARROWS_LONGDESC,			15, 0, 0, 0, 0, 			"../ui/menu/items/mod_icons/explosive_arrows", 	"../ui/menu/items/mod_icons/explosive_arrows" )
-
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_bow",			"burn_mod_bow",				"Amped Bocek",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_spectre_kills", 	1, 		"mp_weapon_pdw",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_kills", 			1, 		"mp_weapon_pdw",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_pilot_kills", 		1, 		"mp_weapon_pdw",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,		0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_pdw",			"burn_mod_pdw",				"Amped Prowler PDW",			"Automatic fire at 1,080 RPM",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
+
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_pilot_kills", 	1, 		"mp_weapon_r1_smg",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,			0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_pdw",				"Amped Prowler PDW",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	/////////////////////
 	// FO ORDNANCE BURN CARDS
@@ -1019,7 +1044,7 @@ function CreateR1DeltaItems()
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	1, 		"mp_titanweapon_minigun",				"extended_ammo",		"#MOD_EXTENDED_MAG_NAME",			"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 40, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
 
-	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_ENABLED,	0, 	null, 	null, 	"mp_titanweapon_shotgun",	 "plasma_rifle",			"#MOD_PLASMA_RIFLE_NAME",			"#MOD_PLASMA_RIFLE_DESC",			"#MOD_PLASMA_RIFLE_LONGDESC",			0, -10, 0, 20, 9, 		"../ui/menu/items/mod_icons/plasma_rifle", 		"../ui/menu/items/mod_icons/plasma_rifle" )
+	CreateModData( itemType.TITAN_PRIMARY_MOD,	 	DEV_DISABLED,	0, 	null, 	null, 	"mp_titanweapon_shotgun",	 "plasma_rifle",			"#MOD_PLASMA_RIFLE_NAME",			"#MOD_PLASMA_RIFLE_DESC",			"#MOD_PLASMA_RIFLE_LONGDESC",			0, -10, 0, 20, 9, 		"../ui/menu/items/mod_icons/plasma_rifle", 		"../ui/menu/items/mod_icons/plasma_rifle", HideFromMenus )
 
 	CreateModData( itemType.TITAN_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_shotgun",				"burn_mod_titan_shotgun", 					"#BC_TITAN_SHOTGUN_M2",				"Fully-automatic weapon fire",				"#BC_TITAN_SHOTGUN_M2_FLYOUT_DESC",				0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
 
