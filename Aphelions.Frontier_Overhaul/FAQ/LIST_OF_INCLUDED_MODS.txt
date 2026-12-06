@@ -13,3 +13,4 @@ Mods that are currently NOT compatible with FO:
 * Yoshi's Titan Transfer Project
 * ynformal's Powder, Metal, and Bone 
 * Gearhead's Frontier Defense 2
+* Nachos' Slightly Smarter Grunts

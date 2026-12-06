@@ -1,0 +1,2 @@
+This is a collection of lore documents I've written for Titanfall 1 in PDF format. I plan for them to eventually be implemented into the FO mod in the form of an in-game codex.
+(This is NOT a game addon!)

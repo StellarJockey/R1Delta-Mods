@@ -20,7 +20,6 @@ EVA-8 SHOTGUN:
 
 R1-S BURRELL SMG:
 * Restored cut SMG version of the R101. Still experimenting with its role and numbers
-* Temporarily removed because it will actually break the game super hard if you try and use it outside the mod
 
 M-18 VOLT SMG:
 * Added the Volt SMG from Titanfall 2
@@ -30,7 +29,7 @@ HEMLOK:
 
 VALKYRIE:
 * Slight damage buff to headshots (x2 instead of x1.4)
-* Added the dark mode skin, since its base model is not very detailed or interesting. Black makes everything better >:)
+* Added the dark mode skin, since its base skin doesn't fit TF1's art style
 
 SPITFIRE:
 * Reduced ADS time from 0.7 sec to 0.5 sec
@@ -58,15 +57,13 @@ RE-45:
 * Will 5-shot Pilots at close range instead of 6
 * Starburst now has slightly reduced recoil, better fire rate, and +5 extra mag size
 
-WINGMAN:
-* Added Gunslinger mod
-
 TWIN-B:
 * Does enough damage to one-shot grunt captains (250 health) at close range 
 * Added Double Tap mod to fire both barrels (almost) at once
+* Added the dark mode skin, since its base skin doesn't fit TF1's art style
 
 WINGMAN ELITE:
-* Added Wingman Elite: a projectile version of the regular Wingman with HCOG sights
+* Added Wingman Elite from Titanfall 2
 
 ////////////////////////////////////////
 ////// PILOT ORDNANCE + TACTICAL ///////
