@@ -733,8 +733,7 @@ function InitPersistence()
 		mp_weapon_r1_smg_holosight = 183,
 		mp_weapon_r1_smg_aog = 184,
 		mp_weapon_r1_smg_silencer = 185,
-		mp_weapon_r1_smg_auto_converter = 186,
-		mp_weapon_r1_smg_burn_mod_pdw = 187,
+		mp_weapon_r1_smg_burn_mod_pdw = 186,
 
     }
 

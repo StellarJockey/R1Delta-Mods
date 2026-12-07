@@ -1013,7 +1013,6 @@ function CreateR1DeltaItems()
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_pilot_kills", 	1, 		"mp_weapon_r1_smg",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,			0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_pdw",				"Amped Prowler PDW",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	/////////////////////
