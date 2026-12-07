@@ -321,14 +321,16 @@ WeaponData
 	// Bodygroups:
 	"bodygroup1_name"	"sight_rear_on"
 	"bodygroup1_set"	"1"
-	"bodygroup2_name"	"sight_hcog"
-	"bodygroup2_set"	"0"
-	"bodygroup3_name"	"sight_holo"
+	"bodygroup2_name"	"sight_reticle"
+	"bodygroup2_set"	"1"
+	"bodygroup3_name"	"sight_hcog"
 	"bodygroup3_set"	"0"
-	"bodygroup4_name"	"sight_aog04"
+	"bodygroup4_name"	"sight_holo"
 	"bodygroup4_set"	"0"
-	"bodygroup5_name"	"suppressor_sq_med"
+	"bodygroup5_name"	"sight_aog04"
 	"bodygroup5_set"	"0"
+	"bodygroup6_name"	"suppressor_sq_med"
+	"bodygroup6_set"	"0"
 
 	"anim_alt_idleAttack"	"0"
 
@@ -348,27 +350,30 @@ WeaponData
 		"hcog"
 		{
 			"bodygroup1_set"		"0"
-			"bodygroup2_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup3_set"		"1"
 			"anim_alt_idleAttack"	"1"
 			"zoom_fov"				"45"
 		}
 		"holosight"
 		{
 			"bodygroup1_set"		"0"
-			"bodygroup3_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup4_set"		"1"
 			"anim_alt_idleAttack"	"2"
 			"zoom_fov"				"40"
 		}
 		"aog"
 		{
 			"bodygroup1_set"		"0"
-			"bodygroup4_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup5_set"		"1"
 			"anim_alt_idleAttack"	"3"
 			"zoom_fov"				"30"
 		}
 		"silencer"
 		{
-			"bodygroup5_set"					"1"
+			"bodygroup6_set"					"1"
 			
 			"viewkick_pitch_base" 							"*0.7"
 			"viewkick_pitch_random"   						"*0.7"
@@ -415,7 +420,8 @@ WeaponData
 			"crosshair_index"					"1"
 			"anim_alt_idleAttack"				"1"
 			"bodygroup1_set"					"0"
-			"bodygroup2_set"					"1"
+			"bodygroup2_set"					"0"
+			"bodygroup3_set"					"1"
 			"zoom_fov"							"45"
 			"damage_near_value"   				"100"
 			"damage_far_value"					"70"

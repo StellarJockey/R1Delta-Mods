@@ -323,20 +323,23 @@ WeaponData
 	"bodygroup1_name"	"hemlok_smg_sight_on"
 	"bodygroup1_set"	"1"
 
-	"bodygroup2_name"	"sight_aog04"
-	"bodygroup2_set"	"0"
+	"bodygroup2_name"   "sight_reticle"
+	"bodygroup2_set"    "1"
 
-	"bodygroup3_name"	"sight_hcog"
+	"bodygroup3_name"	"sight_aog04"
 	"bodygroup3_set"	"0"
 
-	"bodygroup4_name"	"sight_holo"
+	"bodygroup4_name"	"sight_hcog"
 	"bodygroup4_set"	"0"
 
-	"bodygroup5_name"	"suppressor_cyl_med"
+	"bodygroup5_name"	"sight_holo"
 	"bodygroup5_set"	"0"
 
-	"bodygroup6_name"	"suppressor_sq_med"
+	"bodygroup6_name"	"suppressor_cyl_med"
 	"bodygroup6_set"	"0"
+
+	"bodygroup7_name"	"suppressor_sq_med"
+	"bodygroup7_set"	"0"
 	"anim_alt_idleAttack"	"0"
 
 	"clip_bodygroup"						"hemlok_smg_magazine"
@@ -370,14 +373,16 @@ WeaponData
 		"hcog"
 		{
 			"bodygroup1_set"		"0"
-			"bodygroup3_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup4_set"		"1"
 			"anim_alt_idleAttack"	"1"
 			"zoom_fov"				"45"
 		}
 		"holosight"
 		{
 			"bodygroup1_set"		"0"
-			"bodygroup4_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup5_set"		"1"
 			"anim_alt_idleAttack"	"2"
 			"zoom_fov"				"40"
 		}
@@ -389,7 +394,7 @@ WeaponData
 		}
 		"silencer"
 		{
-			"bodygroup5_set"					"1"
+			"bodygroup6_set"					"1"
 			
 			"damage_near_value"   				"40"
 			"damage_far_value"					"25"
@@ -429,7 +434,8 @@ WeaponData
 			"is_burn_mod"									"1"
 
 			"bodygroup1_set"		"0"
-			"bodygroup4_set"		"1"
+			"bodygroup2_set"		"0"
+			"bodygroup5_set"		"1"
 			"anim_alt_idleAttack"	"2"
 			"zoom_fov"				"40"
 
