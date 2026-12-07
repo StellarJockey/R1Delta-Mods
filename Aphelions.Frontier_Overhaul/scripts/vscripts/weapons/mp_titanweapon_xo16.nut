@@ -1,8 +1,7 @@
-AMMO_BODYGROUP_COUNT <- 0
+AMMO_BODYGROUP_COUNT <- self.GetWeaponModSetting( "ammo_clip_size" )
 
 function OnWeaponActivate( weapon, player = null )
 {
-	AMMO_BODYGROUP_COUNT <- min( self.GetWeaponModSetting( "ammo_clip_size" ), 6 ) 
 	UpdateViewmodelAmmo() 
 
 	if (!( "burstFireCount" in self.s ) )
