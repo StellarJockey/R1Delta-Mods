@@ -19,6 +19,7 @@ primaryWeaponGroups <- [
 			"mp_weapon_rspn101",
 			"mp_weapon_hemlok",
 			"mp_weapon_g2",
+			"mp_weapon_r1_smg",
 			"mp_weapon_flatline",
 		]
 	},
@@ -29,7 +30,6 @@ primaryWeaponGroups <- [
 			"mp_weapon_pdw",
 			"mp_weapon_volt",
 			"mp_weapon_car",
-			"mp_weapon_r1_smg",
 		]
 	},
 	{

@@ -32,6 +32,7 @@ function main()
 	Globalize( Evac_SetEvacNode )
 	Globalize( Evac_SetSpaceNode )
 	Globalize( Evac_SetRoundEndSetupFunc )
+	Globalize( GetNPCPilotCountForTeam )
 
 	Globalize( Evac_SetVDUEvacNag )
 	Globalize( Evac_SetVDUPursuitNag )
@@ -1699,6 +1700,7 @@ function MonitorPlayers()
 	while( true )
 	{
 		waitthread WaitUntilPlayerHasDiedOrDisconnected()
+		wait 0.1   // let the gamestate think loop mark the player eliminated first
 		if ( EvacModeShouldEnd() )
 		{
 			if ( !Flag( "EvacEndsMatch" ) )
@@ -1724,59 +1726,62 @@ function WaitUntilPlayerHasDiedOrDisconnected()
 	WaitForever()
 }
 
+// This is so NPC Pilots keep a Victory game state from ending immediately
+function GetNPCPilotCountForTeam( team )
+{
+	local count = 0
+
+	foreach ( npc in GetNPCArrayEx( "npc_soldier", team, Vector( 0, 0, 0 ), -1 ) )
+	{
+		if ( !IsAlive( npc ) )
+			continue
+		if ( "isHologram" in npc.s )
+			continue
+		if ( IsReskinnedPilot( npc ) || IsGhostPilot( npc ) )
+			count++
+	}
+
+	foreach ( titan in GetNPCArrayEx( "npc_titan", team, Vector( 0, 0, 0 ), -1 ) )
+	{
+		if ( !IsAlive( titan ) )
+			continue
+		if ( "isFO_Titan" in titan.s || "pilotIsNPCCaptain" in titan.s )
+			count++
+	}
+
+	return count
+}
+
 function EvacModeShouldEnd()
 {
 	//First check to see if any other players are still connected
 	printt(level.evacTeam)
 	printt(GetOtherTeam(level.evacTeam))
+
 	local evacPlayers = GetPlayerArrayOfTeam( level.evacTeam )
 	local pursuitPlayers = GetPlayerArrayOfTeam( GetOtherTeam(level.evacTeam) )
+	local evacNPCs = GetNPCPilotCountForTeam( level.evacTeam )
+
 	local playlist = GetCurrentPlaylistName()
+	local players = GetPlayerArray()
 
-	if ( evacPlayers.len() == 0 )
-		{
-			// Abort the evac for everything UNLESS it's Campaign
-			if ( playlist != "campaign_carousel" )
-				return true
-		}
-
-	if ( pursuitPlayers.len() == 0 && GameRules.GetGameMode() != COOPERATIVE )
-		{
-			if ( playlist != "campaign_carousel" && playlist != "at" && playlist != "cp" && playlist != "ctf" )
-				return true
-		}
-
-	// Next check to see if players are still alive
-	if ( NoActiveEvacPlayers() ) // Players can still respawn
-		return false
-
-	// Next check to see if players are still alive
-	if ( GetNumberOfEvacPlayersAlive() == 0 )
+	if ( playlist == "campaign_carousel" )
 	{
-		// Campaign is immune to being cut off by player deaths here
-		if ( playlist == "campaign_carousel" )
-			return false
-
-		// For everything else EXCEPT Attrition and Hardpoint, end the evac immediately
-		if ( playlist != "at" && playlist != "cp" && playlist != "ctf" )
-			return true
-
-		// For Attrition, only end if the player is truly eliminated (no more respawns)
-		local players = GetPlayerArrayOfTeam( level.evacTeam )
-		local anyCanRespawn = false
-		foreach ( player in players )
-		{
-			if ( !IsPlayerEliminated( player ) )
-			{
-				anyCanRespawn = true
-				break
-			}
-		}
-
-		if ( !anyCanRespawn )
-			return true
+		// Never end the evac early in Campaign (so we can hear all the dialogue)
+		return false
 	}
-	///////////////
+
+	// Immediately end the epilogue if YOU (the solo player) are dead, no matter the team
+	if ( players.len() == 1 && !IsAlive( players[0] ) && IsPlayerEliminated( players[0] ) )
+		return true
+
+	// Are there no evacuating players/NPCs left? Then we end the epilogue
+	if ( GetNumberOfEvacPlayersAlive() == 0 && evacNPCs == 0 )
+		return true
+
+	//Next check to see if players are still alive
+	if ( NoActiveEvacPlayers() ) //Players can still respawn
+		return false
 
 	//If dropship was created and is dead. This normally doesn't get hit at all since
 	//the dropship EvacDropshipMain() terminates the epilogue when the dropship dies.

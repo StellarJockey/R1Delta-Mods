@@ -2080,8 +2080,8 @@ function ShouldRunEvac()
                 return false
         }
 
-        // Check if LOSING team is empty (happens when you win solo)
-        if ( GetPlayerArrayOfTeam( losingTeam ).len() == 0 )
+        // Check if LOSING team has no players or NPC Pilots
+        if ( GetPlayerArrayOfTeam( losingTeam ).len() == 0 && GetNPCPilotCountForTeam( losingTeam ) == 0 )
         {
             // ONLY proceed if we are in Campaign (to see the cutscenes)
             if ( playlist != "campaign_carousel" )

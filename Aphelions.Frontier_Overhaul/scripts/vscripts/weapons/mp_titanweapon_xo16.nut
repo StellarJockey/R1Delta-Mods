@@ -1,4 +1,4 @@
-AMMO_BODYGROUP_COUNT <- self.GetWeaponModSetting( "ammo_clip_size" )
+AMMO_BODYGROUP_COUNT <- min( self.GetWeaponModSetting( "ammo_clip_size" ), 6 )
 
 function OnWeaponActivate( weapon, player = null )
 {

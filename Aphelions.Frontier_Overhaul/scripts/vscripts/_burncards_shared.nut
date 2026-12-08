@@ -369,7 +369,7 @@ function CreateAllBurnCards()
 	const flatline_desc = 		"Replace Primary Weapon with a more lethal V-47 Flatline."
 	const bow_desc = 			"Replace Primary Weapon with a fully kitted Bocek Compound Bow."
 	const pdw_desc = 			"Replace Primary Weapon with a full-auto, rapid-fire Prowler PDW."
-	const r1_smg_desc = 		"Replace Primary Weapon with a more lethal R1-S5 SMG."
+	const r1_smg_desc = 		"Replace Primary Weapon with a more lethal R1-S Burrell."
 
 	const throwing_knife_desc =     "Replace Ordnance Weapon with infinite throwing knives."
 	const smoke_gren_desc =		    "Replace Ordnance Weapon with infinite, more lethal Electric Smoke Grenades."
@@ -411,7 +411,7 @@ function CreateAllBurnCards()
 	CreateBurnCardWeapon( "bc_flatline_m2",				BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_RIFLE					, "burncards/amped_flatline", 			BC_NEXTDEATH, 		"Amped Flatline"				, flatline_desc						, flatline_flavor						, venkat,					"mp_weapon_flatline", 		"burn_mod_flatline",      		"PRIMARY"		)
 	CreateBurnCardWeapon( "bc_bow_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SNIPER					, "burncards/amped_bow", 				BC_NEXTDEATH, 		"Amped Bocek"					, bow_desc							, bow_flavor							, ross,						"mp_weapon_bow", 			"burn_mod_bow",      			"PRIMARY"		)
 	CreateBurnCardWeapon( "bc_pdw_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_pdw", 				BC_NEXTDEATH, 		"Amped Prowler PDW"				, pdw_desc							, pdw_flavor							, "#BC_FLAVOR_BLISK",		"mp_weapon_pdw", 			"burn_mod_pdw",      			"PRIMARY"		)
-	CreateBurnCardWeapon( "bc_r1_smg_m2",				BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_r1_smg", 			BC_NEXTDEATH, 		"Amped R1-SM5"					, r1_smg_desc						, r1_smg_flavor							, stanton,					"mp_weapon_r1_smg", 		"burn_mod_r1_smg",      		"PRIMARY"		)
+	CreateBurnCardWeapon( "bc_r1_smg_m2",				BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_r1_smg", 			BC_NEXTDEATH, 		"Amped R1-5 Burrell"			, r1_smg_desc						, r1_smg_flavor							, stanton,					"mp_weapon_r1_smg", 		"burn_mod_r1_smg",      		"PRIMARY"		)
 
 	CreateBurnCardWeapon( "bc_thunderbolt_m2",			BURNCARD_RARE, 		BCGROUP_WEAPON, 	CT_TITAN_WPN	| CT_PRIMARY			, "burncards/amped_thunderbolt", 		BC_NEXTTITANDROP, 	"#BC_TITAN_MINIGUN_M2"			, "#BC_TITAN_MINIGUN_M2_DESC"		, "#BC_TITAN_MINIGUN_M2_FLAVOR"		, "#BC_FLAVOR_PILOT",		"mp_titanweapon_minigun",			"burn_mod_thunderbolt", 			"TITAN_PRIMARY"		)
 	CreateBurnCardWeapon( "bc_smoke_grenade_m2",		BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_FRAG				, "burncards/amped_smoke_grenade", 		BC_NEXTDEATH, 		"Fog of War"					, smoke_gren_desc					, smoke_gren_flavor					, danforth,					"mp_weapon_smoke_grenade", 			"burn_mod_smoke_grenade",      		"OFFHAND0"		)
