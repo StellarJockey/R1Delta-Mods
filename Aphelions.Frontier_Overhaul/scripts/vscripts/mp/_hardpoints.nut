@@ -1802,11 +1802,12 @@ function RedeployHardpointAttackers( guys, capturepoint, team )
 
 		if ( !hp.Enabled() )
 			continue
+		
+		// only reinforce points we don't own yet; if we own them all, extras just stay put
+		if (hp.GetTeam() == team )
+			continue
 
 		local score = GetHardpointNPCCount( hp, team ) * 10
-
-		if ( hp.GetTeam() == team )
-			score += 100	// already ours, lower priority
 
 		if ( score < bestScore )
 		{
