@@ -735,6 +735,8 @@ function InitPersistence()
 		mp_weapon_r1_smg_silencer = 185,
 		mp_weapon_r1_smg_burn_mod_pdw = 186,
 
+		mp_weapon_semipistol_slammer = 187, 
+
     }
 
     AddPersistenceEnum("modsCombined", modsCombined)

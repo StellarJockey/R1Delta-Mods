@@ -48,9 +48,6 @@ const TEAM_SURVIVAL_LAST = 31
 const TEAM_COUNT = 32
 const TEAM_EXPLODING = 23 //used on explosions to indicate hit everything. (Survival's TEAM_SURVIVAL17 is team 23 too: only the Coop nuke Titan and the suicide Spectres use this, and neither is in Survival.)
 
-const TEAM_COUNT = 5
-const TEAM_EXPLODING = 6 //used on explosions to indicate hit everything
-
 const CAMPAIGN_LEVEL_COUNT = 9
 const MATCHES_BEFORE_NEW_OPPONENTS = 3
 
