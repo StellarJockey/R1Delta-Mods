@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_SHOTGUN"
 	"shortprintname"								"#WPN_SHOTGUN_SHORT"
 	"description" 									"#WPN_SHOTGUN_DESC"
-	"longdesc"										"#WPN_SHOTGUN_LONGDESC"
+	"longdesc"										"The EVA-8 is a semi-automatic shotgun developed by Wonyeon Defense. Originally designed for extra-vehicular activity, it fires 12-gauge rounds and excels in close-quarters combat - even in low-gravity environments."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"semi-auto"

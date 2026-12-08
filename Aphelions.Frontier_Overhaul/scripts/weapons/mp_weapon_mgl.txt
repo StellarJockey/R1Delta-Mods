@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_MGL"
 	"shortprintname"								"#WPN_MGL_SHORT"
 	"description" 									"#WPN_MGL_DESC"
-	"longdesc"										"#WPN_MGL_LONGDESC"
+	"longdesc"										"The Mag Launcher fires 40mm grenades with a strong neodymium casing. When fired, the grenades will be attracted to nearby metallic enemies, such as Titans and Spectres, and will detonate on contact."
 	"weaponClass" 									"human"
 	"fire_mode"   									"semi-auto"
 	"server_vscript"  								"weapons/mp_weapon_mgl"

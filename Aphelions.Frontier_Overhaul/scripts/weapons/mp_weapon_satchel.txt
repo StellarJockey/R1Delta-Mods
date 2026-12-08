@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_SATCHEL"
 	"shortprintname"   								"#WPN_SATCHEL_SHORT"
 	"description"   								"#WPN_SATCHEL_DESC"
-	"longdesc"   									"#WPN_SATCHEL_LONGDESC"
+	"longdesc"   									"Satchel Charges are an adhesive-polymer explosive that will stick to any surface. They are detonated manually, causing massive damage to enemies, Titan armor - and you, if you aren't careful."
 	"weaponClass" 									"human"
 	"fire_mode"   									"offhand_hybrid"
 	"offhand_toss"									"1"

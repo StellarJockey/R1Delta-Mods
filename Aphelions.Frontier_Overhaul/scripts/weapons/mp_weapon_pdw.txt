@@ -408,8 +408,8 @@ WeaponData
 			"burst_fire_count"							"0"
 			"burst_fire_delay"							"0"
 
-			"viewkick_pitch_base" 						"-0.35"
-			"viewkick_pitch_random"   					"0.55"
+			"viewkick_pitch_base" 						"-0.55"
+			"viewkick_pitch_random"   					"0.75"
 		}
 		pas_run_and_gun
 		{

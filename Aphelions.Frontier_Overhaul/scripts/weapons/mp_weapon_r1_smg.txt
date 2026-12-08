@@ -1,10 +1,10 @@
 WeaponData
 {
 	// General
-	"printname"									"R1-S Burrell SMG"
-	"shortprintname"							"Burrell SMG"
-	"description"								"Rapid-fire SMG"
-	"longdesc"									"The R1-S5 is a submachine gun variant of the R-101 platform that fires .45 ACP rounds at 1,080 RPM. It was commissioned by the United Nations Colonial Navy, prior to them being acquired by the IMC."
+	"printname"									"R1-S Beringer PDR"
+	"shortprintname"							"R1-S Beringer"
+	"description"								"Personal defense rifle"
+	"longdesc"									"The R1-S Beringer is a lightweight variant of the R-101 platform that fires 5.56mm rounds at 1,080 RPM. It was commissioned by the United Nations Colonial Navy for use in deep space operations."
 
 	"weaponClass"								"human"
 	"body_type"									"battle_rifle"
@@ -17,7 +17,7 @@ WeaponData
 
 	// Menu Stats
 	"stat_damage" 								"30"
-	"stat_range"  								"26"
+	"stat_range"  								"35"
 	"stat_accuracy"   							"35"
 	"stat_rof"									"95"
 
@@ -58,8 +58,8 @@ WeaponData
 
 	// Damage - When Used by Players
 	"damage_type" 									"bullet"
-	"damage_near_distance"							"900"
-	"damage_far_distance" 							"1200"
+	"damage_near_distance"							"1150"
+	"damage_far_distance" 							"1800"
 	"damage_near_value"   							"35"
 	"damage_far_value"								"25"
 	"damage_near_value_titanarmor"					"25"
@@ -75,8 +75,8 @@ WeaponData
 	// Damage - When Used by NPCs
 	"rest_time_between_bursts_min"					"0.2"
 	"rest_time_between_bursts_max"					"1.0"
-	"npc_damage_near_distance"						"900"
-	"npc_damage_far_distance" 						"1200"
+	"npc_damage_near_distance"						"1150"
+	"npc_damage_far_distance" 						"1800"
 	"npc_damage_near_value"   						"35"
 	"npc_damage_far_value"							"25"
 	"npc_damage_near_value_titanarmor"				"25"
@@ -316,14 +316,9 @@ WeaponData
 	"red_crosshair_range"							"1200"
 
 	// Bodygroups:
-	"bodygroup1_name"	"r101_sight_front_on"
+	"bodygroup1_name"	"r101_ironsights"
 	"bodygroup1_set"	"1"
-	"bodygroup2_name"	"r101_sight_rear_on"
-	"bodygroup2_set"	"1"
-	"bodygroup3_name"	"r101_sight_front_off"
-	"bodygroup3_set"	"0"
-	"bodygroup4_name"	"r101_sight_rear_off"
-	"bodygroup4_set"	"0"
+
 	"bodygroup5_name"	"sight_aog04"
 	"bodygroup5_set"	"0"
 	"bodygroup6_name"	"sight_hcog"
@@ -375,9 +370,6 @@ WeaponData
 		{
 			"anim_alt_idleAttack"	"1"
 			"bodygroup1_set"	"0"
-			"bodygroup2_set"	"0"
-			"bodygroup3_set"	"0"
-			"bodygroup4_set"	"1"
 			"bodygroup6_set"	"1"
 			"zoom_fov"			"45"
 		}
@@ -385,12 +377,16 @@ WeaponData
 		{
 			"anim_alt_idleAttack"	"2"
 			"bodygroup1_set"	"0"
-			"bodygroup2_set"	"0"
-			"bodygroup3_set"	"1"
-			"bodygroup4_set"	"1"
 			"bodygroup9_set"	"1"
 			"zoom_fov"			"40"
 		}
+		aog
+		{
+			"bodygroup5_set"		"1"
+			"bodygroup1_set"		"0"
+			"anim_alt_idleAttack"	"3"
+			"zoom_fov"				"30"
+		}		
 		"silencer"
 		{
 			"bodygroup7_set"					"1"
@@ -409,7 +405,7 @@ WeaponData
 			"tracer_effect"   					"weapon_tracers_pistol"
 			"tracer_effect_first_person"   		"weapon_tracers_pistol"
 			"minimap_reveal_distance"			"1"
-			"fire_sound_2"						""
+			"fire_sound_2"						"Weapon_P2011_FireSuppressed"
 			"fx_muzzle_flash_view"				"wpn_muzzleflash_pistol_sup_FP"
 			"fx_muzzle_flash_world"				"wpn_muzzleflash_pistol_sup"
 			"fx_muzzle_flash_attach"			"muzzle_flash_suppressor_sq"
@@ -422,7 +418,11 @@ WeaponData
 		}
 		burn_mod_r1_smg
 		{
-			
+			"damage_near_value"   				"56"
+			"damage_far_value"					"40"
+
+			"npc_damage_near_value"   				"56"
+			"npc_damage_far_value"					"40"		
 		}
 	}
 

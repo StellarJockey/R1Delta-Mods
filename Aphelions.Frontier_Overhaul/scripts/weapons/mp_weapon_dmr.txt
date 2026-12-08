@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_DMR"
 	"shortprintname"   								"#WPN_DMR_SHORT"
 	"description" 									"#WPN_DMR_DESC"
-	"longdesc"										"#WPN_DMR_LONGDESC"
+	"longdesc"										"The D-101 Longbow is a semi-automatic sniper rifle. It is a long-range variant of the R-101 platform and fires high-velocity 6.19mm rounds. This means the shooter can fire multiple shots in quick succession without having to lead their targets."
 	"weaponClass" 									"human"
 	"body_type"										"designated_marksman"
 	"fire_mode"   									"semi-auto"

@@ -3,8 +3,8 @@ WeaponData
 	// General
 	"printname"   									"#WPN_TITAN_MINIGUN"
     "shortprintname"                              	"#WPN_TITAN_MINIGUN_SHORT"
-	"description" 									"#WPN_TITAN_MINIGUN_DESC"
-	"longdesc"										"#WPN_TITAN_MINIGUN_LONGDESC"
+	"description" 									"Titan rotary cannon"
+	"longdesc"										"The AG-8 Thunderbolt is a six-barreled autocannon that fires 30mm rounds at 900 RPM, similar what was used by old-world aircraft. Ammo will passively regenerate when not firing. If the ammo depletes fully, the gun will overheat."
 	"weaponClass" 									"titan"
 	
 	"server_vscript"  								"weapons/mp_titanweapon_minigun"

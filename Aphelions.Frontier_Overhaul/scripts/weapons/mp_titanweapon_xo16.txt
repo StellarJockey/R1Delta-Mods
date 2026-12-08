@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_TITAN_XO16"
     "shortprintname"                              	"#WPN_TITAN_XO16_SHORT"
 	"description" 									"#WPN_TITAN_XO16_DESC"
-	"longdesc"										"#WPN_TITAN_XO16_LONGDESC"
+	"longdesc"										"The XOTBR-16 Chaingun is an automatic, belt-fed machine gun that fires 35mm rounds at 600 RPM. Due to its range and precision, it is very effective against both Pilots and Titans."
 	"weaponClass" 									"titan"
 	"server_vscript"  								"weapons/mp_titanweapon_xo16"
 	"client_vscript"  								"weapons/mp_titanweapon_xo16"

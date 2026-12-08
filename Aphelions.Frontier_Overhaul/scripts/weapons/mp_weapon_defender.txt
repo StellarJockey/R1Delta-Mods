@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_CHARGE_RIFLE"
 	"shortprintname"   								"#WPN_CHARGE_RIFLE_SHORT"
 	"description" 									"#WPN_CHARGE_RIFLE_DESC"
-	"longdesc"										"#WPN_CHARGE_RIFLE_LONGDESC"
+	"longdesc"										"The Charge Rifle fires a directed energy beam to inflict massive damage to enemy armor. It is most effective at long range. Holding down the trigger will charge the weapon, and will only fire once it is fully charged."
 	"weaponClass" 									"human"
 	"fire_mode"   									"semi-auto"
 	"server_vscript"  								"weapons/mp_weapon_defender"

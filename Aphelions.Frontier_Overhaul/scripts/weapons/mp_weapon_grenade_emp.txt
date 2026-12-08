@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_GRENADE_EMP"
 	"shortprintname"								"#WPN_GRENADE_EMP_SHORT"
 	"description" 									"#WPN_GRENADE_EMP_DESC"
-	"longdesc" 										"#WPN_GRENADE_EMP_LONGDESC"
+	"longdesc" 										"Arc Grenades release an electrostatic discharge that will temporarily scramble the vision of Pilots and Titans. While they inflict less kinetic damage than a Frag Grenade, they will wreak havoc on Titan shields."
 	"weaponClass" 									"human"
 	"fire_mode"   									"offhand"
 	"offhand_toss"									"1"

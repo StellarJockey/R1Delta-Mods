@@ -4,8 +4,8 @@ WeaponData
 	// General
 	"printname"   									"#WPN_TITAN_CHARGE_CANNON"
 	"shortprintname"								"#WPN_TITAN_CHARGE_CANNON_SHORT"
-	"description" 									"#WPN_TITAN_CHARGE_CANNON_DESC"
-	"longdesc"										"#WPN_TITAN_CHARGE_CANNON_LONGDESC"
+	"description" 									"Fires a directed energy beam"
+	"longdesc"										"The Charge Cannon is a shoulder-mounted laser that deals high damage. Unlike other tactical abilities, this one is built for pure offense. The damage output will increase the longer you charge the weapon."
 	"weaponClass" 									"titan"
 	"fire_mode"   									"offhand"
 	"alwaysShow"									"true"

@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_HEMLOK"
 	"shortprintname"								"#WPN_HEMLOK_SHORT"
 	"description" 									"#WPN_HEMLOK_DESC"
-	"longdesc"										"#WPN_HEMLOK_LONGDESC"
+	"longdesc"										"The M1A1 Hemlok is an assault rifle that fires 7.62mm rounds in three-round bursts. Prior to being acquired by Wonyeon Defense, TW Ordnance managed to deliver one last trifecta of accuracy, damage, and fire rate."
 	"weaponClass" 									"human"
 	"body_type"										"battle_rifle"
 	"server_vscript"  								"weapons/mp_weapon_hemlok"

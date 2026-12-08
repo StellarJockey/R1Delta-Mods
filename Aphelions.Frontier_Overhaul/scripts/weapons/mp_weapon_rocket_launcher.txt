@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_ROCKET_LAUNCHER"
 	"shortprintname"								"#WPN_ROCKET_LAUNCHER_SHORT"
 	"description" 									"#WPN_ROCKET_LAUNCHER_DESC"
-	"longdesc"										"#WPN_ROCKET_LAUNCHER_LONGDESC"
+	"longdesc"										"The SRAM 153 \"Archer\" is a powerful rocket launcher made by Brockhaurd Manufacturing. Aiming the weapon will activate the targeting window and begin the lock-on. The targeting reticle must be fully locked before it can fire."
 	"weaponClass" 									"human"
 	"server_vscript"  								"weapons/mp_weapon_rocket_launcher"
 	"client_vscript"  								"weapons/mp_weapon_rocket_launcher"

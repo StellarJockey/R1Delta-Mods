@@ -3,8 +3,8 @@ WeaponData
 	// General
 	"printname"   									"#WPN_TWINB_SHOTGUN"
 	"shortprintname"								"#WPN_TWINB_SHOTGUN_SHORT"
-	"description" 									"#WPN_TWINB_SHOTGUN_DESC"
-	"longdesc" 										"#WPN_TWINB_SHOTGUN_LONGDESC"
+	"description" 									"Sawn-off shotgun"
+	"longdesc" 										"The TWIN-B is a 12-gauge break-action shotgun, originally used by colonists for game hunting. The barrel has been sawed down for easier concealment - making it highly illegal to own in most IMC districts."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"semi-auto"

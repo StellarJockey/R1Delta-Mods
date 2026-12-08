@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_RSPN101"
 	"shortprintname"								"#WPN_RSPN101_SHORT"
 	"description" 									"#WPN_RSPN101_DESC"
-	"longdesc"										"#WPN_RSPN101_LONGDESC"
+	"longdesc"										"The R-101C is a fully automatic, compact assault rifle manufactured by Lastimosa Armory. It fires 6.19mm rounds at 810 RPM. It is commonly used throughout the Frontier due to its versatility."
 	"weaponClass" 									"human"
 	"body_type"										"battle_rifle"
 	"fire_mode"   									"auto"

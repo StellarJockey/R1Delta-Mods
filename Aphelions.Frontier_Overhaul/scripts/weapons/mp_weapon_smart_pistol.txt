@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_SMART_PISTOL"
 	"shortprintname"								"#WPN_SMART_PISTOL_SHORT"
 	"description" 									"#WPN_SMART_PISTOL_DESC"
-	"longdesc"										"#WPN_SMART_PISTOL_LONGDESC"
+	"longdesc"										"The Smart Pistol will automatically lock onto hostile targets within a short range. Using AI-guided 9.89mm rounds, bullets will curve mid-air to hit any and all marked targets. Aiming down sights allows the user to temporarily disable the lock-on feature."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"semi-auto"
@@ -267,7 +267,7 @@ WeaponData
 	"npc_min_range_secondary" 						"0"
 	"npc_max_range_secondary" 						"2500"
 	"npc_min_burst"   								"2"
-	"npc_max_burst"   								"4"
+	"npc_max_burst"   								"5"
 	"rest_time_between_bursts_min"					"0.2"
 	"rest_time_between_bursts_max"					"1.0"
 	"npc_vortex_block"								"1"
@@ -287,13 +287,12 @@ WeaponData
 	"smart_ammo_targeting_time_min"					"0.37"
 	"smart_ammo_targeting_time_max"					"0.65"
 	
-	"smart_ammo_targeting_time_min_npc"				"0.2" // "0.1"
-	"smart_ammo_targeting_time_max_npc"				"0.4" // "0.2"
-	"smart_ammo_target_max_locks_soldier"			"2" // "1"
-	"smart_ammo_target_max_locks_spectre"			"4" // "2"
-	"smart_ammo_target_max_locks_player"			"3"
-
+	"smart_ammo_targeting_time_min_npc"				"0.1"
+	"smart_ammo_targeting_time_max_npc"				"0.2"
 	"smart_ammo_targeting_time_modifier_projectile_owner"	"0.35"
+	"smart_ammo_target_max_locks_player"			"3"
+	"smart_ammo_target_max_locks_spectre"			"2"
+	"smart_ammo_target_max_locks_soldier"			"1"
 	"smart_ammo_new_target_delay"					"0.1"
 	"smart_ammo_draw_acquisition_lines"				"1"
 	"smart_ammo_hud_lock_style"						"pilot_pistol"
@@ -343,16 +342,13 @@ WeaponData
 			"minimap_reveal_distance"			"1"
 			"smart_ammo_targeting_time_min"					"0.45"
 			"smart_ammo_targeting_time_max"					"0.8"
-			"smart_ammo_targeting_time_min_npc"				"0.2" // "0.1"
-			"smart_ammo_targeting_time_max_npc"				"0.45" // "0.25"
+			"smart_ammo_targeting_time_min_npc"				"0.1"
+			"smart_ammo_targeting_time_max_npc"				"0.25"
 			"smart_ammo_new_target_delay"					"0.22"
 
 			"fx_muzzle_flash_view"				"wpn_muzzleflash_pistol_sup_FP"
 			"fx_muzzle_flash_world"				"wpn_muzzleflash_pistol_sup"
 			"fx_muzzle_flash_attach"			"muzzle_flash_suppressor_cyl"
-
-			"rest_time_between_bursts_min"					"0.4"
-			"rest_time_between_bursts_max"					"1.2"
 		}
 		recoil_compensator
 		{
@@ -377,8 +373,8 @@ WeaponData
 			"smart_ammo_search_angle" 				"36"
 			"smart_ammo_targeting_time_min"			"0.34"
 			"smart_ammo_targeting_time_max"			"0.59"
-			"smart_ammo_targeting_time_min_npc"		"0.15" // "0.1"
-			"smart_ammo_targeting_time_max_npc"		"0.3" // "0.15"
+			"smart_ammo_targeting_time_min_npc"		"0.1"
+			"smart_ammo_targeting_time_max_npc"		"0.15"
 			"smart_ammo_new_target_delay"			"0.0"
 
 			"damage_near_distance"							"1250" // match to search distance and red crosshair range

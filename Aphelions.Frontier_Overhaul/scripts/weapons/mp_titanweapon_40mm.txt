@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_TITAN_40MM"
 	"shortprintname"								"#WPN_TITAN_40MM_SHORT"
 	"description" 									"#WPN_TITAN_40MM_DESC"
-	"longdesc"										"#WPN_TITAN_40MM_LONGDESC"
+	"longdesc"										"The 40mm Cannon is a semi-automatic weapon that fires highly explosive rounds of depleted uranium. Originally used by APCs, Brockhaurd Manufacturing has repurposed it for Titan combat."
 	"weaponClass" 									"titan"
 	"fire_mode"   									"semi-auto"
 	"server_vscript"  								"weapons/mp_titanweapon_40mm"

@@ -3,8 +3,8 @@ WeaponData
 	// General
 	"printname"   									"#WPN_LMG"
 	"shortprintname"								"#WPN_LMG_SHORT"
-	"description" 									"#WPN_LMG_DESC"
-	"longdesc"										"#WPN_LMG_LONGDESC"
+	"description" 									"Light machine gun"
+	"longdesc"										"The M600 Spitfire is a light machine gun made by Siwhan Industries. It fires heavy 7.62mm rounds at 540 RPM. The recoil is strong at first, but will stabilize as the weapon fires. As such, the manufacturers recommend a sustained fire."
 	"weaponClass" 									"human"
 	"body_type"										"battle_rifle"
 	"server_vscript"  								"weapons/mp_weapon_lmg"

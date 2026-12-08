@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_R97"
 	"shortprintname"								"#WPN_R97_SHORT"
 	"description" 									"#WPN_R97_DESC"
-	"longdesc"										"#WPN_R97_LONGDESC"
+	"longdesc"										"The R-97 is a compact submachine gun that dispenses 5.8x24mm rounds at 1,080 RPM. Due to its extremely high rate of fire and minimal recoil, it is ideal for rush maneuvers in tight corridors."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"auto"

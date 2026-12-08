@@ -4,7 +4,7 @@ WeaponData
     "printname"                                       "#WPN_TITAN_SHOTGUN"
     "shortprintname"                                  "#WPN_TITAN_SHOTGUN_SHORT"
     "description"                                     "#WPN_TITAN_SHOTGUN_DESC"
-    "longdesc"                                        "#WPN_TITAN_SHOTGUN_LONGDESC"
+    "longdesc"                                        "The WYS-0404 Shotgun is the predecessor to the Plasma Railgun, making it one of the earliest known Titan weapons. It fires in three-round bursts for devastating CQB firepower."
     "weaponClass"                                     "titan"
     "fire_mode"                                       "burst"
     "server_vscript"                                  "weapons/mp_titanweapon_shotgun"

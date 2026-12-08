@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_SMR"
 	"shortprintname"								"#WPN_SMR_SHORT"
 	"description" 									"#WPN_SMR_DESC"
-	"longdesc"										"#WPN_SMR_LONGDESC"
+	"longdesc"										"The Sidewinder AT-SMR rapid-fires micro-missiles at 540 RPM. Due to its spread, it is most effective against larger targets. The missiles are tipped with shaped-charges, yielding a small area of effect on detonation."
 	"weaponClass" 									"human"
 	"server_vscript"  								"weapons/mp_weapon_smr"
 	"client_vscript"  								"weapons/mp_weapon_smr"

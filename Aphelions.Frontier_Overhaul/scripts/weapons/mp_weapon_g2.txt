@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_G2"
 	"shortprintname"								"#WPN_G2_SHORT"
 	"description" 									"#WPN_G2_DESC"
-	"longdesc"										"#WPN_G2_LONGDESC"
+	"longdesc"										"The G2A4 is a semi-automatic rifle that fires 6.19x51mm LEC rounds. While it was phased out in favor of the R-101C for infantry, it still remains a favorite among special forces due to its damage and precision - a testament to its high level of craftsmanship."
 	"weaponClass" 									"human"
 	"body_type"										"designated_marksman"
 	"fire_mode"   									"semi-auto"

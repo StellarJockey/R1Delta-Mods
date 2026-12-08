@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_P2011"
 	"shortprintname"								"#WPN_P2011_SHORT"
 	"description" 									"#WPN_P2011_DESC"
-	"longdesc" 										"#WPN_P2011_LONGDESC"
+	"longdesc" 										"The Hammond P2011 is a semi-auto 11.43x23mm handgun. It is the standard-issue sidearm for IMC infantry. What it lacks in damage, it makes up for with accuracy and minimal recoil - a jack of all trades, master of none."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"semi-auto"
@@ -342,7 +342,9 @@ WeaponData
 		}
 		slammer
 		{
-			"damage_rodeo" 									"*1.5"
+			"damage_rodeo" 						"*1.5"
+			"bodygroup2_set"					"1"
+			"fx_muzzle_flash_attach"			"muzzle_flash_suppressor_sq"
 		}
 		match_trigger
 		{

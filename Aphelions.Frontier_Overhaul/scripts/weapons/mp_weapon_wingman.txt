@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_WINGMAN"
 	"shortprintname"								"#WPN_WINGMAN_SHORT"
 	"description" 									"#WPN_WINGMAN_DESC"
-	"longdesc" 										"#WPN_WINGMAN_LONGDESC"
+	"longdesc" 										"The B3 Wingman is a high-caliber revolver that fires .45 Long Colt rounds. Due to its range and high stopping power, it is known as the \"pocket sniper\" to veterans of the Frontier."
 	"weaponClass" 									"human"
 	"fire_mode"   									"semi-auto"
 	"server_vscript"  								"weapons/mp_weapon_wingman"

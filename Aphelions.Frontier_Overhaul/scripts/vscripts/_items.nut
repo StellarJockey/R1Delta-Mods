@@ -8,56 +8,21 @@ const MOD_ICON_NONE = "../ui/menu/items/mod_icons/none"
 
 ////////////////////// CUSTOM DESCRIPTIONS //////////////////////////
 
-// Primary DESCRIPTIONS
-const smart_pistol_LONGDESC = "The Smart Pistol will automatically lock onto hostile targets within a short range. Using AI-guided 9.89mm rounds, bullets will curve mid-air to hit any and all marked targets. Aiming down sights allows the user to temporarily disable the lock-on feature."
-const rspn101_LONGDESC =      "The R-101C is a fully automatic, compact assault rifle manufactured by Lastimosa Armory. It fires 6.19mm rounds at 810 RPM. It is commonly used throughout the Frontier due to its versatility."
-const shotgun_LONGDESC =      "The EVA-8 is a semi-automatic shotgun developed by Wonyeon Defense. Originally designed for extra-vehicular activity, it fires 12-gauge rounds and excels in close-quarters combat - even in low-gravity environments."
-const r97_LONGDESC =          "The R-97 is a compact submachine gun that dispenses 5.8x24mm rounds at 1,080 RPM. Due to its extremely high rate of fire and minimal recoil, it is ideal for rush maneuvers in tight corridors."
-const dmr_LONGDESC =          "The D-101 Longbow is a semi-automatic sniper rifle. It is a long-range variant of the R-101 platform and fires high-velocity 6.19mm rounds. This means the shooter can fire multiple shots in quick succession without having to lead their targets."
-const lmg_LONGDESC =          "The M600 Spitfire is a light machine gun made by Siwhan Industries. It fires heavy 7.62mm rounds at 540 RPM. The recoil is strong at first, but will stabilize as the weapon fires. As such, the manufacturers recommend a sustained fire."
-const hemlok_LONGDESC =       "The M1A1 Hemlok is an assault rifle that fires 7.62mm rounds in three-round bursts. Prior to being acquired by Wonyeon Defense, TW Ordnance managed to deliver one last trifecta of accuracy, damage, and fire rate."
-const car_LONGDESC =          "The C.A.R. (Combat Advanced Round) submachine gun fires heavy 6.19mm rounds at 846 RPM. What it lacks in firing rate, it more than makes up for with greater damage and accuracy at close to mid-range."
-const g2_LONGDESC =           "The G2A4 is a semi-automatic rifle that fires 6.19x51mm LEC rounds. While it was phased out in favor of the R-101C for infantry, it still remains a favorite among special forces due to its damage and precision - a testament to its high level of craftsmanship."
-const sniper_LONGDESC =       "The Kraber-AP is a bolt-action sniper that fires devastating 14.5x114mm rounds, ensuring a \"one shot, one kill\" for any human-sized target. Due to the bullet's travel time, the shooter must be skilled in leading their shots."
-
-const lmg_SHORTDESC =      "Light machine gun"
-const MEGA1_SHORTDESC =    "Bolt-action sniper rifle"
-const MEGA1_LONGDESC =     "The VSR-1 \"Valkyrie\" is a bolt-action sniper that fires .338 Norma rounds. It is favored by veterans of the Titan Wars. Despite its age, its light weight and reliability make it more than suitable for eliminating fast-moving targets."
-const MEGA2_SHORTDESC =    "Sawn-off shotgun"
-const MEGA2_LONGDESC =     "The TWIN-B is a 12-gauge break-action shotgun, originally used by colonists for game hunting. The barrel has been sawed down for easier concealment - making it highly illegal to own in most IMC districts."
-
-const r97_SCATTER_LONGDESC =  "This mod increases the R-97's rate of fire even further to 1,260 RPM, tightens the hipfire spread, and grants a small boost to rodeo damage. However, this also comes with a 25% increase to the weapon's recoil."
-const slammer_LONGDESCv2 =    "This mod upgrades the Spitfire with high-powered anti-Titan rounds, giving it a 50% increase in rodeo damage against enemy Titans."
-const suppressor_LONGDESC =   "The suppressor minimizes the weapon's firing noise and muzzle flash, ensuring that enemies will not detect you on their minimap when you fire. However, due to also using subsonic rounds, your damage and range are slightly reduced."
+// PRIMARY MOD DESCRIPTIONS
+const r97_SCATTER_LONGDESC =  	"This mod increases the R-97's rate of fire even further to 1,260 RPM, tightens the hipfire spread, and grants a small boost to rodeo damage. However, this also comes with a 25% increase to the weapon's recoil."
+const slammer_LONGDESCv2 =    	"This mod chambers the Spitfire with a powerful anti-Titan caliber, giving it a 50% increase to rodeo damage against enemy Titans."
+const P2011_SLAMMER_LONGDESC =  "This mod chambers the P2011 with a powerful anti-Titan caliber, giving it a 50% increase to rodeo damage against enemy Titans." 
+const suppressor_LONGDESC =   	"The suppressor minimizes the weapon's firing noise and muzzle flash, ensuring that enemies will not detect you on their minimap when you fire. However, due to also using subsonic rounds, your damage and range are slightly reduced."
 const suppressor_sg_LONGDESC =  "The suppressor minimizes the weapon's firing noise and muzzle flash, ensuring that enemies will not detect you on their minimap when you fire. While your damage and range are slightly lower, this also reduces the weapon's base recoil by 30%."
 
-// Secondary DESCRIPTIONS
-const semipistol_LONGDESC =   "The Hammond P2011 is a semi-auto 11.43x23mm handgun. It is the standard-issue sidearm for IMC infantry. What it lacks in damage, it makes up for with accuracy and minimal recoil - a jack of all trades, master of none."
-const autopistol_LONGDESC =   "The Lastimosa Armory RE-45 is a fully automatic .45 caliber pistol that fires at 780 RPM. While it suffers at longer ranges, its high rate of fire can save your life at close range."
-const wingman_LONGDESC =      "The B3 Wingman is a high-caliber revolver that fires .45 Long Colt rounds. Due to its range and high stopping power, it is known as the \"pocket sniper\" to veterans of the Frontier."
 
-const MOD_EXPLOSIVE_ROUNDS_LONGDESCv2 =         "Explosive agents have been smuggled into your Wingman's rounds. Shots will deal splash damage around the point of impact, though they will deal less direct damage."
-const MOD_STARBURST_AUTOPISTOL_LONGDESCv2 = 	"Based on the Hemlok mod of the same name, this changes the RE-45's firing mode to a five-round burst. This increases the weapon's damage output, but at the cost of a higher recoil."
-const MOD_RECOIL_COMPENSATOR_LONGDESCv2 =   	"The compensator modifies the weapon's gas system to reduce muzzle climb when firing, improving shot-to-shot accuracy by 50%."
-
-// AT Weapon DESCRIPTIONS
-const rocket_launcher_LONGDESC = "The SRAM 153 \"Archer\" is a powerful rocket launcher made by Brockhaurd Manufacturing. Aiming the weapon will activate the targeting window and begin the lock-on. The targeting reticle must be fully locked before it can fire."
-const smr_LONGDESC =             "The Sidewinder AT-SMR rapid-fires micro-missiles at 540 RPM. Due to its spread, it is most effective against larger targets. The missiles are tipped with shaped-charges, yielding a small area of effect on detonation."
-const mgl_LONGDESC =             "The Mag Launcher fires 40mm grenades with a strong neodymium casing. When fired, the grenades will be attracted to nearby metallic enemies, such as Titans and Spectres, and will detonate on contact."
-const defender_LONGDESC =        "The Charge Rifle fires a directed energy beam to inflict massive damage to enemy armor. It is most effective at long range. Holding down the trigger will charge the weapon, and will only fire once it is fully charged."
-
-const MOD_LONG_FUSE_DESCv2 =                "This mod increases the grenades' fuse timer from 2.5 to 5 seconds, allowing more time for enemies to get close and trigger the explosion."
-const MOD_TANK_BUSTER_DESCv2 =              "This mod delivers slow firing, slightly weaker missiles that will burrow into the impact site at 420 RPM. After a short delay, they will explode, inflicting massive damage to enemy armor."
-const MOD_STABILIZED_WARHEAD_DESCv2 =       "This mod allows micro-missiles to fire with increased precision, but at the cost of a slower rate of fire at 390 RPM."
-
-// Ordnance DESCRIPTIONS
-const mp_weapon_grenade_emp_DESCv2 =  "Arc Grenades release an electrostatic discharge that will temporarily scramble the vision of Pilots and Titans. While they inflict less kinetic damage than a Frag Grenade, they will wreak havoc on Titan shields."
-const mp_weapon_satchel_DESCv2 =      "Satchel Charges are an adhesive-polymer explosive that will stick to any surface. They are detonated manually, causing massive damage to enemies, Titan armor - and you, if you aren't careful."
-
-// Tactical DESCRIPTIONS
-const mp_ability_cloak_DESCv2 =   "The Cloaking system uses a refractive mesh to bend light around the Pilot. You will become completely invisible to minions and Titans for 9 seconds. However, your general outline is still visible to other Pilots, as are your jump jets."
-const mp_ability_heal_DESCv2 =    "The SE-505 \"Stim\" compound is a cocktail of phenethylamines and coagulants. Upon injection, your movement speed increases by 35% and your health regeneration doubles for 5 seconds."
-const mp_ability_sonar_DESCv2 =   "Active Radar Pulse emits a burst of low-frequency radio waves, allowing you to see enemies through walls for 7.5 seconds. However, due to scattering latency, you will only see single frames, not full motion."
+// SECONDARY MOD DESCRIPTIONS
+const MOD_EXPLOSIVE_ROUNDS_LONGDESCv2 =       "Explosive agents have been smuggled into your Wingman's rounds. Shots will deal splash damage around the point of impact, though they will deal less direct damage."
+const MOD_STARBURST_AUTOPISTOL_LONGDESCv2 =   "Based on the Hemlok mod of the same name, this changes the RE-45's firing mode to a five-round burst. This increases the weapon's damage output, but at the cost of a higher recoil."
+const MOD_RECOIL_COMPENSATOR_LONGDESCv2 =     "The compensator modifies the weapon's gas system to reduce muzzle climb when firing, improving shot-to-shot accuracy by 50%."
+const MOD_LONG_FUSE_DESCv2 =                  "This mod increases the grenades' fuse timer from 2.5 to 5 seconds, allowing more time for enemies to get close and trigger the explosion."
+const MOD_TANK_BUSTER_DESCv2 =                "This mod delivers slow firing, slightly weaker missiles that will burrow into the impact site at 420 RPM. After a short delay, they will explode, inflicting massive damage to enemy armor."
+const MOD_STABILIZED_WARHEAD_DESCv2 =         "This mod allows micro-missiles to fire with increased precision, but at the cost of a slower rate of fire at 390 RPM."
 
 // PILOT KIT DESCRIPTIONS
 const ENH_PARKOURv2 =	  "The Enhanced Parkour Kit doubles your max wallrun time from 1.75 to 3.5 seconds and your max wallhang from 11 to 22 seconds. You also take 50% less damage while doing any kind of parkour or ziplining."
@@ -74,14 +39,15 @@ const GEAR_RUNGUN_KIT_DESCv2 = 		"Pistols, SMGs, and shotguns can be fired while
 const GEAR_RUNGUN_KIT_LONGDESCv2 =  "The Run N Gun Kit allows you to fire small arms such as pistols, SMGs, and shotguns while sprinting."
 
 
-// TITANS
-const ATLAS_DESC = "The Atlas is the original Titan chassis produced by Hammond Robotics. It offers a balance of speed and durability."
+// TITAN DESCRIPTIONS
+const ATLAS_DESC =   "The Atlas is the original Titan chassis produced by Hammond Robotics. It offers a balance of speed and durability."
 const STRYDER_DESC = "The Stryder is the lightest, most agile Titan chassis. It is optimized for superior speed at the expense of durability."
-const OGRE_DESC = "The Ogre chassis is a walking tank. Although it is slow moving, it can absorb more damage than any other Titan frame."
+const OGRE_DESC =    "The Ogre chassis is a walking tank. Although it is slow moving, it can absorb more damage than any other Titan frame."
 
-const DMG_CORE_DESC = "All forms of damage output are increased by 40% while active."
-const DASH_CORE_DESC = "Grants unlimited dash capacity while active."
+const DMG_CORE_DESC =    "All forms of damage output are increased by 40% while active."
+const DASH_CORE_DESC =   "Grants unlimited dash capacity while active."
 const SHIELD_CORE_DESC = "Shield is fully replenished upon activation. All incoming damage is then reduced by 50% while active."
+
 
 // TITAN KIT DESCRIPTIONS
 const BIG_PUNCHv2 = 				"Your Titan's melee power is significantly increased and knocks enemies back 25% further.\nSTRYDER: 80% Damage increase\nATLAS: 78% Damage Increase\nOGRE: 23% Damage Increase"
@@ -93,26 +59,12 @@ const SURVIVORv2 = 					"Your Titan's doomed state health is tripled, allowing y
 const TACTICAL_REACTOR_LONGDESCv2 = "The Tactical Reactor reduces the cooldown time of your Titan's Tactical Ability by 25%."
 const FAST_AUTOLOADER_LONGDESCv2 =	"The Fast Autoloader reduces the cooldown time of your Titan Ordnance by 20%."
 
-// TITAN WEAPON DESCRIPTIONS
-const titan_40mm_LONGDESC =      "The 40mm Cannon is a semi-automatic weapon that fires highly explosive rounds of depleted uranium. Originally used by APCs, Brockhaurd Manufacturing has repurposed it for Titan combat."
-const xo16_LONGDESC =            "The XOTBR-16 Chaingun is an automatic, belt-fed machine gun that fires 35mm rounds at 600 RPM. Due to its range and precision, it is very effective against both Pilots and Titans."
-const quad_rocket_LONGDESC =     "The Quad Rocket launches a tight cluster of four 60mm rockets at once. When zoomed in, the rockets will fire in a slow-moving spiral that expands outward, denying territory to the enemy."
-const arc_cannon_LONGDESC =      "The Arc Cannon fires a bolt of electricity at up to 5 terajoules that will arc across nearby targets. It can be fired instantly, or it can be charged over time for an increase in firepower."
-const titan_shotgun_LONGDESC =   "The WYS-0404 Shotgun is the predecessor to the Plasma Railgun, making it one of the earliest known Titan weapons. It fires in three-round bursts for devastating CQB firepower."
-const titan_sniper_LONGDESC =    "The PR-01 Plasma Railgun is a sniper weapon that fires hypersonic tungsten. When zoomed, the weapon's power will charge up over several stages. The weapon may be fired at any stage, even zero."
-
-const MEGA3_SHORTDESC =    "Titan rotary cannon"
-const MEGA3_LONGDESC =     "The AG-8 Thunderbolt is a six-barreled autocannon that fires 30mm rounds at 900 RPM, similar what was used by old-world aircraft. Ammo will passively regenerate when not firing. If the ammo depletes fully, the gun will overheat."
-
-const vortex_LONGDESC =    "The Vortex Shield captures incoming projectiles and fires them back at the enemy upon release. It can only reflect ballistics and projectile weapons, though it will still protect you against most forms of damage."
-const mega4_Desc_v2 = 		"Fires a directed energy beam"
-const mega4_LONGDESC =     "The Charge Cannon is a shoulder-mounted laser that deals high damage. Unlike other tactical abilities, this one is built for pure offense. The damage output will increase the longer you charge the weapon."
-
 const MOD_RAPID_FIRE_MISSILES_DESCv2 =      "This mod converts the weapon into a fully-automatic, singular rocket launcher that fires at 312 RPM. However, this comes at the expense of reduced damage per rocket."
 const MOD_AFTERBURNERS_LONGDESCv2 =         "This mods enables rockets to travel twice as fast when zoomed in. However, they will consume twice as much ammo."
 const MOD_BURST_LONGBURST_LONGDESCv2 =      "This mod makes the weapon fire in eight-round bursts, allowing for more controlled and precise damage output."
 const MOD_HYDRAULIC_LAUNCHER_LONGDESC =     "This mod allows you to launch grenades further by holding down the trigger before release."
 const MOD_ACCELERATOR_LONGDESC_V2 = 		"The accelerator slowly ramps up the weapon's rate of fire as you shoot. The firing rate starts at 300 RPM, but after five seconds of sustained fire, it will reach a maximum of 1,020 RPM."
+
 
 ////////////////////////////////////////
 /// FRONTIER OVERHAUL EXCLUSIVE MODS ///
@@ -912,8 +864,9 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_autopistol_headshots", 			1, 		"mp_weapon_autopistol",		"recoil_compensator",			"#MOD_RECOIL_COMPENSATOR_NAME",	"#MOD_RECOIL_COMPENSATOR_DESC",		MOD_RECOIL_COMPENSATOR_LONGDESCv2,		0, 10, 0, 0, 0, 			"../ui/menu/items/mod_icons/recoil_compensator_v2",	"../ui/menu/items/mod_icons/recoil_compensator_v2" )
 
 	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_semipistol_spectre_kills", 		1, 		"mp_weapon_semipistol",		"extended_ammo",				"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 3, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
-	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_semipistol_kills", 				1, 		"mp_weapon_semipistol",		"silencer",						"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_LONGDESC,				-5, 0, -2, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_semipistol_kills", 				1, 		"mp_weapon_semipistol",		"silencer",						"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_LONGDESC,					-5, 0, -2, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
 	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_semipistol_pilot_kills", 		1, 		"mp_weapon_semipistol",		"match_trigger",				"#MOD_MATCH_TRIGGER_NAME",		"#MOD_MATCH_TRIGGER_DESC",			"#MOD_MATCH_TRIGGER_LONGDESC",			0, -8, 0, 10, 0, 		"../ui/menu/items/mod_icons/match_trigger", 		"../ui/menu/items/mod_icons/match_trigger" )
+	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_semipistol_grunt_kills", 		1, 		"mp_weapon_semipistol",		"slammer",						"#MOD_SLAMMER_NAME",			"#MOD_SLAMMER_DESC",				P2011_SLAMMER_LONGDESC,					10, 0, 0, 0, 0, 		"../ui/menu/items/mod_icons/slammer", 				"../ui/menu/items/mod_icons/slammer" )
 
 	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_wingman_kills", 				1, 		"mp_weapon_wingman",		"silencer",						"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_LONGDESC,				-10, 0, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
 	CreateModData( itemType.PILOT_SIDEARM_MOD,		DEV_ENABLED,	0, 	"ch_wingman_pilot_kills", 			1, 		"mp_weapon_wingman",		"explosive_rounds",				"#MOD_EXPLOSIVE_ROUNDS_NAME",	"#MOD_EXPLOSIVE_ROUNDS_DESC",		MOD_EXPLOSIVE_ROUNDS_LONGDESCv2,			15, 0, 0, -2, 0, 		"../ui/menu/items/mod_icons/explosive_rounds", 	"../ui/menu/items/mod_icons/explosive_rounds" )
@@ -965,7 +918,7 @@ function CreateR1DeltaItems()
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						1, 	"mp_weapon_r1_smg",		"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
-	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_kills", 			1, 	"mp_weapon_r1_smg",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
+	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_kills", 			1, 	"mp_weapon_r1_smg",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
 
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_valkyrie_spectre_kills", 			0, 		"mp_weapon_sr_valkyrie",			"extended_ammo",				"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 2, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
@@ -1013,7 +966,7 @@ function CreateR1DeltaItems()
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_pdw",				"Amped Prowler PDW",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_r1_smg",			"Amped R1-S Burrell",			"Increased damage",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	/////////////////////
 	// FO ORDNANCE BURN CARDS
@@ -1050,59 +1003,6 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.TITAN_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_minigun",			"burn_mod_thunderbolt", 			"#BC_TITAN_MINIGUN_M2",			"#BC_TITAN_MINIGUN_M2_FLYOUT_DESC",			"#BC_TITAN_MINIGUN_M2_FLYOUT_DESC",			0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp", HideFromMenus )
 
 	CreateModData( itemType.TITAN_SPECIAL_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_titanweapon_charge_cannon",			"burn_mod_charge_cannon", 			"#BC_TITAN_CHARGE_CANNON_M2",			"#BC_TITAN_CHARGE_CANNON_M2_FLYOUT_DESC",			"#BC_TITAN_CHARGE_CANNON_M2_FLYOUT_DESC",			0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
-	
-	// Edited these in-game TFO weapon descriptions to be more complete
-	// Valkyrie Edits
-	itemData["mp_weapon_sr_valkyrie"].desc = MEGA1_SHORTDESC
-	itemData["mp_weapon_sr_valkyrie"].longdesc = MEGA1_LONGDESC
-
-	// Twin-B Edits
-	itemData["mp_weapon_twinb_shotgun"].desc = MEGA2_SHORTDESC
-	itemData["mp_weapon_twinb_shotgun"].longdesc = MEGA2_LONGDESC
-
-	// Titan Minigun Edits
-	itemData["mp_titanweapon_minigun"].desc = MEGA3_SHORTDESC
-	itemData["mp_titanweapon_minigun"].longdesc = MEGA3_LONGDESC
-
-	// CUSTOM R1 DESCRIPTIONS
-	itemData["mp_weapon_smart_pistol"].longdesc = smart_pistol_LONGDESC
-	itemData["mp_weapon_rspn101"].longdesc = rspn101_LONGDESC
-	itemData["mp_weapon_shotgun"].longdesc = shotgun_LONGDESC
-	itemData["mp_weapon_r97"].longdesc = r97_LONGDESC
-	itemData["mp_weapon_dmr"].longdesc = dmr_LONGDESC
-	itemData["mp_weapon_lmg"].desc = lmg_SHORTDESC
-	itemData["mp_weapon_lmg"].longdesc = lmg_LONGDESC
-	itemData["mp_weapon_hemlok"].longdesc = hemlok_LONGDESC
-	itemData["mp_weapon_car"].longdesc = car_LONGDESC
-	itemData["mp_weapon_g2"].longdesc = g2_LONGDESC
-	itemData["mp_weapon_sniper"].longdesc = sniper_LONGDESC
-
-	itemData["mp_weapon_semipistol"].longdesc = semipistol_LONGDESC
-	itemData["mp_weapon_autopistol"].longdesc = autopistol_LONGDESC
-	itemData["mp_weapon_wingman"].longdesc = wingman_LONGDESC
-
-	itemData["mp_weapon_rocket_launcher"].longdesc = rocket_launcher_LONGDESC
-	itemData["mp_weapon_smr"].longdesc =      smr_LONGDESC
-	itemData["mp_weapon_mgl"].longdesc =      mgl_LONGDESC
-	itemData["mp_weapon_defender"].longdesc = defender_LONGDESC
-
-	itemData["mp_weapon_grenade_emp"].longdesc = mp_weapon_grenade_emp_DESCv2
-	itemData["mp_weapon_satchel"].longdesc =     mp_weapon_satchel_DESCv2
-
-	itemData["mp_ability_cloak"].longdesc =  mp_ability_cloak_DESCv2
-	itemData["mp_ability_heal"].longdesc =   mp_ability_heal_DESCv2
-	itemData["mp_ability_sonar"].longdesc =  mp_ability_sonar_DESCv2
-
-	itemData["mp_titanweapon_xo16"].longdesc =             xo16_LONGDESC
-	itemData["mp_titanweapon_40mm"].longdesc =             titan_40mm_LONGDESC
-	itemData["mp_titanweapon_rocket_launcher"].longdesc =  quad_rocket_LONGDESC
-	itemData["mp_titanweapon_sniper"].longdesc =           titan_sniper_LONGDESC
-	itemData["mp_titanweapon_shotgun"].longdesc =          titan_shotgun_LONGDESC
-	itemData["mp_titanweapon_arc_cannon"].longdesc =       arc_cannon_LONGDESC
-
-	itemData["mp_titanweapon_vortex_shield"].longdesc =  vortex_LONGDESC
-	itemData["mp_titanweapon_charge_cannon"].desc =  mega4_Desc_v2
-	itemData["mp_titanweapon_charge_cannon"].longdesc =  mega4_LONGDESC
 	
 }
 

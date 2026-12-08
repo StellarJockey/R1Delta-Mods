@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_TITAN_ROCKET_LAUNCHER"
 	"shortprintname"								"#WPN_TITAN_ROCKET_LAUNCHER_SHORT"
 	"description" 									"#WPN_TITAN_ROCKET_LAUNCHER_DESC"
-	"longdesc"										"#WPN_TITAN_ROCKET_LAUNCHER_LONGDESC"
+	"longdesc"										"The Quad Rocket launches a tight cluster of four 60mm rockets at once. When zoomed in, the rockets will fire in a slow-moving spiral that expands outward, denying territory to the enemy."
 	"weaponClass" 									"titan"
 	"fire_mode"   									"auto"
 	"server_vscript"  								"weapons/mp_titanweapon_rocket_launcher"

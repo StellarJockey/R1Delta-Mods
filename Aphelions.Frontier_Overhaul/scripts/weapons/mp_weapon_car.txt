@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_CAR"
 	"shortprintname"   								"#WPN_CAR_SHORT"
 	"description" 									"#WPN_CAR_DESC"
-	"longdesc"										"#WPN_CAR_LONGDESC"
+	"longdesc"										"The C.A.R. (Combat Advanced Round) submachine gun fires heavy 6.19mm rounds at 846 RPM. What it lacks in firing rate, it more than makes up for with greater damage and accuracy at close to mid-range."
 	"weaponClass" 									"human"
 	"body_type"										"battle_rifle"
 	"fire_mode"   									"auto"

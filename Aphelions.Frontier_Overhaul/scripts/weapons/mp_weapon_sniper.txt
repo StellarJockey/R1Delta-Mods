@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_SNIPER"
 	"shortprintname"								"#WPN_SNIPER_SHORT"
 	"description" 									"#WPN_SNIPER_DESC"
-	"longdesc"										"#WPN_SNIPER_LONGDESC"
+	"longdesc"										"The Kraber-AP is a bolt-action sniper that fires devastating 14.5x114mm rounds, ensuring a \"one shot, one kill\" for any human-sized target. Due to the bullet's travel time, the shooter must be skilled in leading their shots."
 	"weaponClass" 									"human"
 	"body_type"										"designated_marksman"
 	"fire_mode"   									"semi-auto"

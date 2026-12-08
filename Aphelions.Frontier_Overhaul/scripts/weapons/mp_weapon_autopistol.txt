@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"#WPN_RE45_AUTOPISTOL"
 	"shortprintname"   								"#WPN_RE45_AUTOPISTOL_SHORT"
 	"description" 									"#WPN_RE45_AUTOPISTOL_DESC"
-	"longdesc" 										"#WPN_RE45_AUTOPISTOL_LONGDESC"
+	"longdesc" 										"The Lastimosa Armory RE-45 is a fully automatic .45 caliber pistol that fires at 780 RPM. While it suffers at longer ranges, its high rate of fire can save your life at close range."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"auto"
