@@ -537,6 +537,11 @@ function MeleeThread_TitanRipsPilot( e, actions, action, attacker, target )
 
 				if ( IsAlive( e.target ) )
 					MeleePinkMist( null, e )
+				
+				// The Stryder execution can be interrupted by the attacker's death
+				// before the pink_mist event fires. Clear the flag here too, so a
+				// target killed by the interrupt cannot stay invulnerable.
+				target.ClearInvulnerable()
 			}
 
 			if ( IsValid( e.attackerViewBody ) )
