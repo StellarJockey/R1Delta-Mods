@@ -29,6 +29,7 @@ Weapon Features:
 Frequently Asked Questions
 -
 *How can I customize the settings? How do the new enemies work? What do I do if my game is having problems? Why are the suicide spectres so tanky?*
+
 `Aphelions.Frontier_Overhaul\FAQ` has you covered.
 
 **A note on other mods:** FO is essentially a total conversion mod that rewrites many of the base game's files, and so there are several mods that will break the game shoud you attempt to use them with FO (see `Aphelions.Frontier_Overhaul\FAQ\LIST\_OF\_INCLUDED\_MODS.txt`). If your game is having issues, remove all other mods before attempting to report it as an issue with FO.
