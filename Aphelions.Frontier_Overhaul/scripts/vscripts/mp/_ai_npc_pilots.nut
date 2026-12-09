@@ -140,16 +140,20 @@ function GetRandomPilotWeaponMods( weapon )
 	local mods = []
 	switch ( weapon )
 	{
+		// iron sight mod doesn't exist for these
 		case "mp_weapon_shotgun":
 		case "mp_weapon_smart_pistol":
+		case "mp_weapon_wingman_elite":
 			break
 
+		// iron sight mod doesn't exist for snipers, either
 		case "mp_weapon_dmr":
 		case "mp_weapon_sniper":
 		case "mp_weapon_sr_valkyrie":
 			mods.append( "scope_6x" )
 			break
-
+		
+		// every other weapon has the iron sights mod
 		default:
 			mods.append( "iron_sights" )
 			break
@@ -171,7 +175,7 @@ function GetRandomPilotWeaponMods( weapon )
 		mp_weapon_flatline     = [ null, "extended_ammo", "silencer", "kick_switch", "burn_mod_flatline", ],
 		mp_weapon_bow          = [ null, "extended_ammo", "stabilizer", "explosive_rounds", "burn_mod_bow", ],
 		mp_weapon_pdw		   = [ null, "extended_ammo", "silencer", "auto_converter", "burn_mod_pdw", ],
-		mp_weapon_r1_smg	   = [ null, "extended_ammo", "silencer", "burn_mod_r1_smg", ],
+		mp_weapon_r1_smg	   = [ null, "extended_ammo", "silencer", "spread_increase_sg", "burn_mod_r1_smg", ],
 	}
 
 	if ( weapon in pilotWeaponModPools )
