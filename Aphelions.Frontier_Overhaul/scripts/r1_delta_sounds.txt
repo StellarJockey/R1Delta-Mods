@@ -5293,36 +5293,108 @@
 
 "Weapon_R1_SMG.Fire"
 {
-	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire"
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire,SFX_Weapons_Pilot_1P_Gunfire_Shotgun"
 	"volumescale"		"1"
+	"pitch"				"95,105"
 	"flags"				"layered"
 
 	"rndwave"
-	{
-		"volume"			"1"
-		"startDistance"		"0"
-		"peakDistance"		"0"
-		"startCurve"		"0"
-		"falloffStart"		"100"
-		"falloffEnd"		"100"
-		"falloffCurve"		"0"
-		"clampVolume"		"0"
-		"wave"				"weapons\r1_smg\xm1014-1.wav"
+   	{
+		"ducks"				"SFX_Weapons_AI,0.7a:0,2000,0,0"
+		"ducks"				"SFX_AMB,0.7a:0,2000,0,0"
+		"ducks"				"Music,0.5a:0,2000,0,0"
+		//"ducks"				"DIAL_AI,0.5a:0,2000,0,0"
+	"limit"				"1"
+
+	"startDistance"     		"0"
+ 	"peakDistance"     			"0"
+ 	"startCurve"       			"0"
+ 	"falloffStart"      		"20"
+ 	"falloffEnd"        		"3000"
+ 	"falloffCurve"      		"0"
+ 	"clampVolume"       		"0"
+
+	"wave"				"null.wav"
+
 	}
 
 	"rndwave"
 	{
-		"volume"			"1"
-		"flags"				"spatialized"
-		"panwidth"			"45"
-		"folddownDistance"	"200"
-		"startDistance"		"0"
-		"peakDistance"		"0"
-		"startCurve"		"0"
-		"falloffStart"		"10"
-		"falloffEnd"		"2500"
-		"falloffCurve"		"5"
-		"clampVolume"		"0"
-		"wave"				"weapons\r1_smg\xm1014-1.wav"
+	"volume"			"3.0"
+	"limit"				"1"
+	"startDistance"     "0"
+    "peakDistance"      "0"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "30"
+    "falloffCurve"      "0"
+    "clampVolume"       "0"
+
+	"wave"				"weapons\r1_smg\xm1014-1.wav"
+	}
+
+
+/// 3P ASSETS ///////
+
+
+	"rndwave"
+	{
+	"ducks"				"SFX,0.3a"
+	"ducks"				"Music,0.3a"
+	"volume"			"1.3"
+	"pitch"				"90,110"
+	"limit"				"1"
+
+	"delay"				"40"
+	"startDistance"     "20"
+    "peakDistance"      "20"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "2000"
+    "falloffCurve"      "5"
+    "clampVolume"       "0"
+
+	"wave"				"null.wav"
+
+	}
+
+	"rndwave"
+	{
+	"volume"			"5.5"
+	"pitch"				"90,110"
+	"limit"				"1"
+	"flags"				"spatialized"
+	"panWidth"			"45"
+	"folddownDistance"	"200"
+	"delay"				"0"
+	"startDistance"     "20"
+    "peakDistance"      "20"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "2000"
+    "falloffCurve"      "0"
+    "clampVolume"       "0"
+
+	"wave"				"weapons\r1_smg\xm1014-1.wav"
+	}
+
+	"rndwave"
+	{
+	"volume"			"5.5"
+	"pitch"				"80,120"
+	"limit"				"1"
+	"flags"				"spatialized"
+	"panwidth"			"45"
+	"folddownDistance"	"200"
+	"startDistance"     "20"
+    "peakDistance"      "20"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "5000"
+    "falloffCurve"      "0"
+    "clampVolume"       "0"
+
+	"wave"				"weapons/r1_smg/xm1014-1-distant.wav"
+
 	}
 }
