@@ -19,7 +19,6 @@ primaryWeaponGroups <- [
 			"mp_weapon_rspn101",
 			"mp_weapon_hemlok",
 			"mp_weapon_g2",
-			"mp_weapon_r1_smg",
 			"mp_weapon_flatline",
 		]
 	},
@@ -42,6 +41,7 @@ primaryWeaponGroups <- [
 		title = "SHOTGUNS >>",
 		refs = [
 			"mp_weapon_shotgun",
+			"mp_weapon_r1_smg",
 		]
 	},
 	{

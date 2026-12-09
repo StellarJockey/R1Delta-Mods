@@ -395,6 +395,7 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 			"mp_weapon_flatline",
 			"mp_weapon_bow",
 			"mp_weapon_pdw",
+			"mp_weapon_r1_smg",
 		]
 		local pilotWeapon = Random( pilotWeapons )
 		pilot.TakeActiveWeapon()

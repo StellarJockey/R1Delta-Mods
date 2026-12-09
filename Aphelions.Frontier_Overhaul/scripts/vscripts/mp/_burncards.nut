@@ -564,6 +564,7 @@ function ChangeOnDeckBurnCardToActive( player )
         AddPlayerScore( player, "UsedBurnCard_Common" )
 
     Stats_IncrementStat( player, "misc_stats", "burnCardsSpent", 1 )
+    Achievements_OnBurnCardUsed( player, cardRef )
 
     player.SetActiveBurnCardIndex( idx )
     player.SetPersistentVar( "activeBCID", cardIndex )
@@ -866,8 +867,7 @@ function RunSpawnBurnCard( player, cardRef )
 			else
 				pilotSettings = "pilot_spectre"
 
-            player.SetPlayerSettings( pilotSettings )
-            player.SetPlayerPilotSettings( pilotSettings )
+            SetPlayerSetFile( player, pilotSettings )
             break
         case "bc_auto_sonar":
             thread BCAutoSonarLoop( player )

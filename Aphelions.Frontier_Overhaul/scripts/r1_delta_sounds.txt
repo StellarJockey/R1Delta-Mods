@@ -5288,7 +5288,7 @@
 
 
 /////////////////
-// PROWLER PDW //
+// R1-S //
 /////////////////
 
 "Weapon_R1_SMG.Fire"
@@ -5299,7 +5299,7 @@
 
 	"rndwave"
 	{
-		"volume"			"4"
+		"volume"			"1"
 		"startDistance"		"0"
 		"peakDistance"		"0"
 		"startCurve"		"0"
@@ -5307,15 +5307,12 @@
 		"falloffEnd"		"100"
 		"falloffCurve"		"0"
 		"clampVolume"		"0"
-		"wave"				"weapons\r1_smg\mp7_01.wav"
-		"wave"				"weapons\r1_smg\mp7_02.wav"
-		"wave"				"weapons\r1_smg\mp7_03.wav"
-		"wave"				"weapons\r1_smg\mp7_04.wav"
+		"wave"				"weapons\r1_smg\xm1014-1.wav"
 	}
 
 	"rndwave"
 	{
-		"volume"			"4"
+		"volume"			"1"
 		"flags"				"spatialized"
 		"panwidth"			"45"
 		"folddownDistance"	"200"
@@ -5326,9 +5323,6 @@
 		"falloffEnd"		"2500"
 		"falloffCurve"		"5"
 		"clampVolume"		"0"
-		"wave"				"weapons\r1_smg\mp7_01.wav"
-		"wave"				"weapons\r1_smg\mp7_02.wav"
-		"wave"				"weapons\r1_smg\mp7_03.wav"
-		"wave"				"weapons\r1_smg\mp7_04.wav"
+		"wave"				"weapons\r1_smg\xm1014-1.wav"
 	}
 }

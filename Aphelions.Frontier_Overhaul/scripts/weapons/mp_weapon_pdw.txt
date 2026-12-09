@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"Prowler PDW"
 	"shortprintname"   								"Prowler PDW"
 	"description" 									"Personal defense weapon"
-	"longdesc"										"The PF-50 Prowler is a bullpup PDW made by Lastimosa Armory that fires 5.7x28mm rounds in five-round bursts. While not typically seen among infantry, it is often issued to support units, such as vehicle crews and medics."
+	"longdesc"										"The FS-71 Prowler is a bullpup PDW made by Lastimosa Armory that fires 5.7x28mm rounds in five-round bursts. While not typically seen among infantry, it is often issued to support units, such as vehicle crews and medics."
 	"weaponClass" 									"human"
 	"body_type"										"close_quarters"
 	"fire_mode"   									"semi-auto"

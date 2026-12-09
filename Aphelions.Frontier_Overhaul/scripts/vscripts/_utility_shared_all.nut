@@ -306,10 +306,16 @@ function IsLobby()
 
 function GetEnemyTeam( team )
 {
-	Assert( team == TEAM_IMC || team == TEAM_MILITIA )
+	Assert( team == TEAM_IMC || team == TEAM_MILITIA || ( team >= TEAM_SPECTRE && team < TEAM_COUNT ) )
 
 	//if ( IsFFABased() )
 	//	return team
+
+	// Survival, as in Titanfall Online: TEAM_SPECTRE -> TEAM_SURVIVAL0 -> ... -> TEAM_SURVIVAL_LAST -> TEAM_SPECTRE
+	if ( team >= TEAM_SPECTRE && team < TEAM_SURVIVAL_LAST )
+		return team + 1
+	if ( team == TEAM_SURVIVAL_LAST )
+		return TEAM_SPECTRE
 
 	if ( team == TEAM_IMC )
 		return TEAM_MILITIA
@@ -876,72 +882,14 @@ function GetCampaignLevelIndex( mapName )
 	return null
 }
 
-if ( IsClient() )
-{
-	function PlayerPlayingRanked( player )
-	{
-		if ( !level.rankedPlayEnabled )
-			return false
-
-		if ( player.IsBot() )
-			return true
-
-		// return true
-		return player.IsPlayingRanked()
-	}
-}
-
-if ( IsServer() )
-{
-	function PlayerPlayingRanked( player )
-	{
-		if ( !level.rankedPlayEnabled )
-			return false
-
-		if ( player.IsBot() )
-			return true
-
-		return player.GetPersistentVar( "ranked.isPlayingRanked" )
-	}
-}
-
-if ( IsUI() )
-{
-	function PlayerPlayingRanked( player = null )
-	{
-		return GetPersistentVar( "ranked.isPlayingRanked" )
-	}
-}
-
+// Server and client: whether the player plays this match with the Rank Chip on, as the server decided (mp/_ranked.nut).
+// UI: whether the player has the Rank Chip turned on.
 function PlayerPlayingRanked( player = null )
 {
-	if ( IsServer() )
-	{
-		if ( !level.rankedPlayEnabled )
-			return false
-
-		if ( player.IsBot() )
-			return true
-
-		return player.GetPersistentVar( "ranked.isPlayingRanked" )
-	}
-
-	if ( IsClient() )
-	{
-		if ( !level.rankedPlayEnabled )
-			return false
-
-		if ( player.IsBot() )
-			return true
-		// return true
-		// return player.GetPersistentVar( "ranked.isPlayingRanked" )
-		return player.IsPlayingRanked()
-	}
-
 	if ( IsUI() )
-	{
 		return GetPersistentVar( "ranked.isPlayingRanked" )
-	}
+
+	return level.rankedPlayEnabled && player.IsPlayingRanked()
 }
 
 function SkillToString( val )

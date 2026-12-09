@@ -292,6 +292,14 @@ function main()
 	unlockLevels[ "pilot_custom_loadout_17"]			<- null
 	unlockLevels[ "pilot_custom_loadout_18"]			<- null
 	unlockLevels[ "pilot_custom_loadout_19"]			<- null
+	unlockLevels[ "pilot_custom_loadout_20"]			<- null
+	unlockLevels[ "pilot_custom_loadout_21"]			<- null
+	unlockLevels[ "pilot_custom_loadout_22"]			<- null
+	unlockLevels[ "pilot_custom_loadout_23"]			<- null
+	unlockLevels[ "pilot_custom_loadout_24"]			<- null
+	unlockLevels[ "pilot_custom_loadout_25"]			<- null
+	unlockLevels[ "pilot_custom_loadout_26"]			<- null
+	unlockLevels[ "pilot_custom_loadout_27"]			<- null
 
 	unlockLevels[ "edit_titans"]						<- 10
 	unlockLevels[ "titan_custom_loadout_1"]				<- 10
@@ -314,6 +322,14 @@ function main()
 	unlockLevels[ "titan_custom_loadout_17"]			<- null
 	unlockLevels[ "titan_custom_loadout_18"]			<- null
 	unlockLevels[ "titan_custom_loadout_19"]			<- null
+	unlockLevels[ "titan_custom_loadout_20"]			<- null
+	unlockLevels[ "titan_custom_loadout_21"]			<- null
+	unlockLevels[ "titan_custom_loadout_22"]			<- null
+	unlockLevels[ "titan_custom_loadout_23"]			<- null
+	unlockLevels[ "titan_custom_loadout_24"]			<- null
+	unlockLevels[ "titan_custom_loadout_25"]			<- null
+	unlockLevels[ "titan_custom_loadout_26"]			<- null
+	unlockLevels[ "titan_custom_loadout_27"]			<- null
 
 	unlockLevels[ "burn_card_slot_1"]					<- 7 // burn cards unlock
 	unlockLevels[ "burn_card_slot_2"]					<- 9 // second slot
@@ -950,23 +966,24 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 							null,		"mp_weapon_volt",			"burn_mod_volt", 			"Amped M-18 Volt",			"Fires electric bullets",			"Temp",			0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_flatline_spectre_kills", 	1, 		"mp_weapon_flatline",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 6, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_flatline_kills", 			1, 		"mp_weapon_flatline",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_flatline_pilot_kills", 		1, 		"mp_weapon_flatline",			"kick_switch",				"Kick Switch",					"Horizontal Recoil",							KICK_SWITCH_LONGDESC,			0, 10, 0, 0, 0, 		"../ui/menu/items/mod_icons/kick_switch", 		"../ui/menu/items/mod_icons/kick_switch" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 							null, 	"mp_weapon_flatline",			"burn_mod_flatline",		"Amped Flatline",				"Increased damage",					"Temp",			0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_flatline_kills", 			1, 		"mp_weapon_flatline",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,					-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_flatline_pilot_kills", 		1, 		"mp_weapon_flatline",			"kick_switch",				"Kick Switch",					"Horizontal Recoil",							KICK_SWITCH_LONGDESC,		0, 10, 0, 0, 0, 		"../ui/menu/items/mod_icons/kick_switch", 		"../ui/menu/items/mod_icons/kick_switch" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 							null, 	"mp_weapon_flatline",			"burn_mod_flatline",		"Amped Flatline",				"Increased damage",					"Temp",			0, 0, 0, 0, 0,	 		"../ui/temp",	"../ui/temp",	HideFromMenus )
 	
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_spectre_kills", 	1, 		"mp_weapon_bow",			"extended_ammo",			"Enhanced Quiver",				"More arrows",						ENHANCED_QUIVER_LONGDESC,			0, 0, 0, 0, 20, 		"../ui/menu/items/mod_icons/quiver", 		"../ui/menu/items/mod_icons/quiver" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_pilot_kills", 		1, 		"mp_weapon_bow",			"stabilizer",				"#MOD_STABILIZER_NAME",			"#MOD_STABILIZER_DESC",				"#MOD_STABILIZER_LONGDESC",			0, 6, 0, 0, 0, 			"../ui/menu/items/mod_icons/stabilizer", 			"../ui/menu/items/mod_icons/stabilizer" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_bow_pilot_kills", 		1, 		"mp_weapon_bow",			"explosive_rounds",			"Explosive Arrows",				"#MOD_EXPLOSIVE_ROUNDS_DESC",		EXPLOSIVE_ARROWS_LONGDESC,			15, 0, 0, 0, 0, 			"../ui/menu/items/mod_icons/explosive_arrows", 	"../ui/menu/items/mod_icons/explosive_arrows" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_bow",			"burn_mod_bow",				"Amped Bocek",			"All mods equipped",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_spectre_kills", 	1, 		"mp_weapon_pdw",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_kills", 			1, 		"mp_weapon_pdw",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_pilot_kills", 		1, 		"mp_weapon_pdw",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,		0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_pdw",			"burn_mod_pdw",				"Amped Prowler PDW",			"Automatic fire at 1,080 RPM",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_spectre_kills", 	1, 		"mp_weapon_pdw",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",	0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_kills", 			1, 		"mp_weapon_pdw",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_LONGDESC,			-5, 0, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_pilot_kills", 		1, 		"mp_weapon_pdw",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,			0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_pdw",			"burn_mod_pdw",				"Amped Prowler PDW",			"Automatic fire at 1,080 RPM",				"Temp",					0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 10, 		"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,				-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_r1_smg",			"Amped R1-S Burrell",			"Increased damage",				"Temp",				0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 4, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,					-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_pilot_kills", 	1, 		"mp_weapon_r1_smg",			"spread_increase_sg",		"#MOD_SPREAD_INCREASE_SG_NAME",	"#MOD_SPREAD_INCREASE_SG_DESC",		"#MOD_SPREAD_INCREASE_SG_LONGDESC",		-10, 10, 0, 0, 0, 		"../ui/menu/items/mod_icons/leadwall", 				"../ui/menu/items/mod_icons/leadwall" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_r1_smg",			"Amped R1-S Burrell",			"Increased damage",					"Temp",									0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	/////////////////////
 	// FO ORDNANCE BURN CARDS
@@ -2006,6 +2023,14 @@ function IsItemLocked( ref, childRef = null, player = null )
 		case "pilot_custom_loadout_17":
 		case "pilot_custom_loadout_18":
 		case "pilot_custom_loadout_19":
+		case "pilot_custom_loadout_20":
+		case "pilot_custom_loadout_21":
+		case "pilot_custom_loadout_22":
+		case "pilot_custom_loadout_23":
+		case "pilot_custom_loadout_24":
+		case "pilot_custom_loadout_25":
+		case "pilot_custom_loadout_26":
+		case "pilot_custom_loadout_27":
 			if ( IsItemLocked( "edit_pilots", null, player ) )
 				return true
 
@@ -2023,6 +2048,14 @@ function IsItemLocked( ref, childRef = null, player = null )
 		case "titan_custom_loadout_17":
 		case "titan_custom_loadout_18":
 		case "titan_custom_loadout_19":
+		case "titan_custom_loadout_20":
+		case "titan_custom_loadout_21":
+		case "titan_custom_loadout_22":
+		case "titan_custom_loadout_23":
+		case "titan_custom_loadout_24":
+		case "titan_custom_loadout_25":
+		case "titan_custom_loadout_26":
+		case "titan_custom_loadout_27":
 			if ( IsItemLocked( "edit_titans", null, player ) )
 				return true
 	}
@@ -2084,6 +2117,38 @@ function IsItemLocked( ref, childRef = null, player = null )
 		case "pilot_custom_loadout_19":
 		case "titan_custom_loadout_19":
 			return gameModesPlayed["coop"] < UNLOCK_GAMEMODE_SLOT_2_VALUE
+
+		case "pilot_custom_loadout_20":
+		case "titan_custom_loadout_20":
+			return gameModesPlayed["wlts"] < UNLOCK_GAMEMODE_SLOT_1_VALUE
+
+		case "pilot_custom_loadout_21":
+		case "titan_custom_loadout_21":
+			return gameModesPlayed["wlts"] < UNLOCK_GAMEMODE_SLOT_2_VALUE
+
+		case "pilot_custom_loadout_22":
+		case "titan_custom_loadout_22":
+			return gameModesPlayed["mfdp"] < UNLOCK_GAMEMODE_SLOT_1_VALUE
+
+		case "pilot_custom_loadout_23":
+		case "titan_custom_loadout_23":
+			return gameModesPlayed["mfdp"] < UNLOCK_GAMEMODE_SLOT_2_VALUE
+
+		case "pilot_custom_loadout_24":
+		case "titan_custom_loadout_24":
+			return gameModesPlayed["ps"] < UNLOCK_GAMEMODE_SLOT_1_VALUE
+
+		case "pilot_custom_loadout_25":
+		case "titan_custom_loadout_25":
+			return gameModesPlayed["ps"] < UNLOCK_GAMEMODE_SLOT_2_VALUE
+
+		case "pilot_custom_loadout_26":
+		case "titan_custom_loadout_26":
+			return gameModesPlayed["scv"] < UNLOCK_GAMEMODE_SLOT_1_VALUE
+
+		case "pilot_custom_loadout_27":
+		case "titan_custom_loadout_27":
+			return gameModesPlayed["scv"] < UNLOCK_GAMEMODE_SLOT_2_VALUE
 
 	}
 

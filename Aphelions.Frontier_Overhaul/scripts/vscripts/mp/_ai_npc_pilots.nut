@@ -105,6 +105,8 @@ function ChoosePilotModelForWeapon( team, weapon )
         case "mp_weapon_r97":
         case "mp_weapon_smart_pistol":
 		case "mp_weapon_volt":
+		case "mp_weapon_pdw":
+		case "mp_weapon_r1_smg":
             modelIndex = 1 // cq
             break
 
@@ -169,6 +171,7 @@ function GetRandomPilotWeaponMods( weapon )
 		mp_weapon_flatline     = [ null, "extended_ammo", "silencer", "kick_switch", "burn_mod_flatline", ],
 		mp_weapon_bow          = [ null, "extended_ammo", "stabilizer", "explosive_rounds", "burn_mod_bow", ],
 		mp_weapon_pdw		   = [ null, "extended_ammo", "silencer", "auto_converter", "burn_mod_pdw", ],
+		mp_weapon_r1_smg	   = [ null, "extended_ammo", "silencer", "burn_mod_r1_smg", ],
 	}
 
 	if ( weapon in pilotWeaponModPools )
@@ -200,6 +203,7 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
 		"mp_weapon_flatline",
 		"mp_weapon_bow",
 		"mp_weapon_pdw",
+		"mp_weapon_r1_smg",
 	]
 
     if ( weapon == null )
@@ -276,6 +280,7 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
 		"mp_weapon_volt",
 		"mp_weapon_flatline",
 		"mp_weapon_pdw",
+		"mp_weapon_r1_smg",
     ]
 
     local chosenWeapon = Random( pilotWeapons )
