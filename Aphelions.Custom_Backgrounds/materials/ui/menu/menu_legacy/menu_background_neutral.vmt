@@ -1,0 +1,8 @@
+Basic
+{
+	$basetexture		"ui/menu/menu_legacy/menu_background_neutral"
+	$translucent		1
+	$vertexcolor		1
+	$vertexalpha		1
+	$ignorez		1
+}
