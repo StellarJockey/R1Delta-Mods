@@ -1,10 +1,10 @@
 WeaponData
 {
 	// General
-	"printname"									"TS-6 Beringer"
-	"shortprintname"							"TS-6 Beringer"
+	"printname"									"SM-12 Beringer"
+	"shortprintname"							"SM-12 Beringer"
 	"description"								"Compact shotgun"
-	"longdesc"									"The TS-6 Beringer is a short-barrel shotgun made by Lastimosa Armory. It fires 12-gauge rounds in rapid succession using a carbine reciever. It was commissioned by the United Nations Colonial Navy for use in deep space operations."
+	"longdesc"									"The SM-12 Beringer is a short-barrel shotgun made by Lastimosa Armory. Using a carbine reciever, it fires 12-gauge rounds in rapid succession. It was commissioned by the United Nations Colonial Navy for use in deep space operations."
 
 	"weaponClass"								"human"
 	"body_type"									"close_quarters"
@@ -389,6 +389,8 @@ WeaponData
 			"damage_far_value"								"20"
 			"damage_near_distance"							"*0.9"
 			"damage_far_distance"							"*0.9"
+
+			"fire_sound_2"									"SG_Twin_B.Fire_Suppressed"
 
 			//"rumble"  									"4"
 			//"tracer_effect"   							"weapon_tracers_pistol"
