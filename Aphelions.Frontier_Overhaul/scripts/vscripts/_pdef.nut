@@ -808,7 +808,7 @@ function InitPersistence()
 	    ["burn_card_pack_4"] = 52,
 	    ["burn_card_pack_5"] = 53,
 
-    challenges = 54,
+		challenges = 54,
 
 	    ["pilot_custom_loadout_20"] = 55,
 	    ["pilot_custom_loadout_21"] = 56,
@@ -1310,6 +1310,7 @@ function InitPersistence()
     AddPersistenceKey("ranked.matchValid", "eMatchValid")
     AddPersistenceArray("ranked.contributionPoints", 8)
     AddPersistenceKey("ranked.contributionPoints", "int")
+    AddPersistenceKey("ranked.matchGameMode", "string") // the game mode of contributionPoints: ffa and gg have no gameModes index
     AddPersistenceKey("ranked.lastSponsorshipDate", "int")
     AddPersistenceKey("ranked.sponsorshipsRemaining", "int")
     AddPersistenceKey("ranked.mySponsorXuid", "string")

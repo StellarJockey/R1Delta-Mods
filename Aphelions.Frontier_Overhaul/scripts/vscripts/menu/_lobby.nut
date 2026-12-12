@@ -434,6 +434,7 @@ function ControlMatchmakingServerLobbyLogic()
 
 			prev_shouldDoLobbyLogic = shouldDoLobbyLogic
 		}
+
 		Lobby_UpdateMultiTeams()
 
 		wait 0
@@ -459,8 +460,9 @@ function Lobby_GetMultiTeamMode()
 // var overrides (Lobby_StoreMultiTeamPicks), from which the match (MultiTeam_OnClientConnected) and the next lobby put
 // each player back on his team.
 // Called every frame: a player who is not on one of the selected mode's teams, or is one too many on his team, goes to the
-// team he picked before if it has room, else to the first team with room (the smallest when all are full). When the lobby
-// has no such mode selected, a player still on one of those teams goes to the smaller of the IMC and the Militia.
+// team he picked before if it has room, else to the team PickMultiTeam gives (Fireteam spreads the players, Wingman FFA
+// fills one team after the other). When the lobby has no such mode selected, a player still on one of those teams goes to
+// the smaller of the IMC and the Militia.
 function Lobby_UpdateMultiTeams()
 {
 	local modeName = Lobby_GetMultiTeamMode()
@@ -509,20 +511,7 @@ function Lobby_UpdateMultiTeams()
 
 		local newTeam = GetMultiTeamLobbyPick( player )
 		if ( newTeam == null || !( newTeam in counts ) || counts[ newTeam ] >= teamSize )
-		{
-			newTeam = teams[ 0 ]
-			foreach ( team in teams )
-			{
-				if ( counts[ team ] < teamSize )
-				{
-					newTeam = team
-					break
-				}
-
-				if ( counts[ team ] < counts[ newTeam ] )
-					newTeam = team
-			}
-		}
+			newTeam = PickMultiTeam( counts, modeName )
 
 		counts[ newTeam ]++
 		player.SetTeam( newTeam )
@@ -1082,14 +1071,14 @@ function UpdateTeamReadyStatus()
 
 			if ( IsPrivateMatch() )
 			{
-				local totalPlayers = GetTeamPlayerCount( TEAM_IMC ) + GetTeamPlayerCount( TEAM_MILITIA )
-
 				if ( IsAnyPlayerMMDebug() || GetConVarBool( "developer" ) )
 					file.teamReady[team] = true
-				else if ( totalPlayers >= 1 && playerCount <= file.maxTeamSize )
-					file.teamReady[team] = true      // any split (2v0, 1v1, 0v2) is fine
-				else
+				else if ( (playerCount > file.maxTeamSize) || (playerCount < 1) || ((GetTeamPlayerCount( TEAM_IMC ) + GetTeamPlayerCount( TEAM_MILITIA )) < minPlayers) )
+					// Be able to start the private match solo for now (probably forever)
 					file.teamReady[team] = false
+				else
+					file.teamReady[team] = true
+				file.teamReady[team] = true
 			}
 			else
 			{
@@ -1629,8 +1618,10 @@ function PlayCampaignLobbyScene( player )
 {
 	Assert( IsValid( player ) )
 	Assert( IsPlayer( player ) )
+
 	player.EndSignal( "Disconnected" )
-	for ( ;; )
+
+	while( 1 )
 	{
 		FlagWait( "CountDownTimerStarted" )
 		
