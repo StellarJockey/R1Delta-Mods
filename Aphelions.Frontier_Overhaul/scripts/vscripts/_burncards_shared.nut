@@ -1,3 +1,4 @@
+// FO
 const BURNCARD_ICON_KILLSWITCH 		= "burncards/burncard_icon_kill_switch"
 const GROUP_ICONS_ENABLED = 1
 const TITAN_BURN_CARD_CONSUMED_ON_ROUND_END = false
@@ -369,7 +370,7 @@ function CreateAllBurnCards()
 	const flatline_desc = 		"Replace Primary Weapon with a more lethal V-47 Flatline."
 	const bow_desc = 			"Replace Primary Weapon with a fully kitted Bocek Compound Bow."
 	const pdw_desc = 			"Replace Primary Weapon with a full-auto, rapid-fire Prowler PDW."
-	const r1_smg_desc = 		"Replace Primary Weapon with a more lethal R1-S Burrell."
+	const sm12_desc = 		"Replace Primary Weapon with a more lethal Beringer SM-12."
 
 	const throwing_knife_desc =     "Replace Ordnance Weapon with infinite throwing knives."
 	const smoke_gren_desc =		    "Replace Ordnance Weapon with infinite, more lethal Electric Smoke Grenades."
@@ -384,7 +385,7 @@ function CreateAllBurnCards()
 	const flatline_flavor =  "\"I promised you a solution that would work. I did not say it would be aesthetically pleasing.\""
 	const bow_flavor = 		 "\"Poaching is typically unethical.\""
 	const pdw_flavor =		 "\"Say hello to my little friend.\""
-	const r1_smg_flavor =	 "\"Yes, I believe that will do.\""
+	const sm12_flavor =	 "\"Yes, I believe that will do.\""
 
 	const chargecannon_flavor =		"\"To avoid long-term eye damage, do not look directly into the beam.\""
 	const minigun_flavor = 			"\"A threat in that direction? Solid copy. Removing that direction.\""
@@ -411,15 +412,14 @@ function CreateAllBurnCards()
 	CreateBurnCardWeapon( "bc_flatline_m2",				BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_RIFLE					, "burncards/amped_flatline", 			BC_NEXTDEATH, 		"Amped Flatline"				, flatline_desc						, flatline_flavor						, venkat,					"mp_weapon_flatline", 		"burn_mod_flatline",      		"PRIMARY"		)
 	CreateBurnCardWeapon( "bc_bow_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SNIPER					, "burncards/amped_bow", 				BC_NEXTDEATH, 		"Amped Bocek"					, bow_desc							, bow_flavor							, ross,						"mp_weapon_bow", 			"burn_mod_bow",      			"PRIMARY"		)
 	CreateBurnCardWeapon( "bc_pdw_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_pdw", 				BC_NEXTDEATH, 		"Amped Prowler PDW"				, pdw_desc							, pdw_flavor							, "#BC_FLAVOR_BLISK",		"mp_weapon_pdw", 			"burn_mod_pdw",      			"PRIMARY"		)
-	CreateBurnCardWeapon( "bc_r1_smg_m2",				BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_r1_smg", 			BC_NEXTDEATH, 		"Amped R1-5 Burrell"			, r1_smg_desc						, r1_smg_flavor							, stanton,					"mp_weapon_r1_smg", 		"burn_mod_r1_smg",      		"PRIMARY"		)
+	CreateBurnCardWeapon( "bc_smoke_grenade_m2",		BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_FRAG					, "burncards/amped_smoke_grenade", 		BC_NEXTDEATH, 		"Fog of War"					, smoke_gren_desc					, smoke_gren_flavor						, danforth,					"mp_weapon_smoke_grenade", 	"burn_mod_smoke_grenade",      	"OFFHAND0"		)
+	CreateBurnCardWeapon( "bc_sm12_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_SMG					, "burncards/amped_sm12", 				BC_NEXTDEATH, 		"Amped SM-12"					, sm12_desc							, sm12_flavor							, stanton,					"mp_weapon_sm12", 			"burn_mod_sm12",      			"PRIMARY"		)
 
-	CreateBurnCardWeapon( "bc_thunderbolt_m2",			BURNCARD_RARE, 		BCGROUP_WEAPON, 	CT_TITAN_WPN	| CT_PRIMARY			, "burncards/amped_thunderbolt", 		BC_NEXTTITANDROP, 	"#BC_TITAN_MINIGUN_M2"			, "#BC_TITAN_MINIGUN_M2_DESC"		, "#BC_TITAN_MINIGUN_M2_FLAVOR"		, "#BC_FLAVOR_PILOT",		"mp_titanweapon_minigun",			"burn_mod_thunderbolt", 			"TITAN_PRIMARY"		)
-	CreateBurnCardWeapon( "bc_smoke_grenade_m2",		BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_FRAG				, "burncards/amped_smoke_grenade", 		BC_NEXTDEATH, 		"Fog of War"					, smoke_gren_desc					, smoke_gren_flavor					, danforth,					"mp_weapon_smoke_grenade", 			"burn_mod_smoke_grenade",      		"OFFHAND0"		)
-
-	// CreateBurnCardWeapon( "bc_titan_charge_cannon_m2",		BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_TITAN_WPN	| CT_TACTICAL			, "burncards/amped_charge_cannon", 		BC_NEXTTITANDROP, 	"#BC_TITAN_CHARGE_CANNON_M2"	, "#BC_TITAN_CHARGE_CANNON_M2_DESC"	, chargecannon_flavor				, warninglabel,				"mp_titanweapon_charge_cannon",		"burn_mod_titan_charge_cannon",		"TITAN_OFFHAND1"	)
-	// CreateBurnCardWeapon( "bc_throwing_knife_m2",			BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_FRAG				, "burncards/amped_throwing_knife",		BC_NEXTDEATH, 		"Raining Knives"				, throwing_knife_desc				, throwing_knife_flavor				, "#BC_FLAVOR_BISH",		"mp_weapon_throwing_knife",			"burn_mod_throwing_knife",      	"OFFHAND0"		)
-	// CreateBurnCardWeapon( "bc_deployable_cover_m2",			BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_SPECIAL								, "burncards/amped_deployable_cover", 	BC_NEXTDEATH, 		"Pilot Dome"					, deployable_cover_desc				, deployable_cover_flavor			, "#BC_FLAVOR_BISH",		"mp_ability_deployable_cover",		null,      							"OFFHAND0"		)
-	// CreateBurnCardWeapon( "bc_hologram_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_SPECIAL								, "burncards/amped_hologram", 			BC_NEXTDEATH, 		"Digital Warfare"				, hologram_desc						, hologram_flavor					, "#BC_FLAVOR_SPYGLASS",	"mp_ability_hologram", 				null,      		"OFFHAND0"		)
+	// CreateBurnCardWeapon( "bc_thunderbolt_m2",			BURNCARD_RARE, 		BCGROUP_WEAPON, 	CT_TITAN_WPN	| CT_PRIMARY				, "burncards/amped_thunderbolt", 		BC_NEXTTITANDROP, 	"#BC_TITAN_MINIGUN_M2"			, "#BC_TITAN_MINIGUN_M2_DESC"		, "#BC_TITAN_MINIGUN_M2_FLAVOR"		, "#BC_FLAVOR_PILOT",		"mp_titanweapon_minigun",			"burn_mod_thunderbolt", 			"TITAN_PRIMARY"		)
+	// CreateBurnCardWeapon( "bc_titan_charge_cannon_m2",		BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_TITAN_WPN	| CT_TACTICAL		, "burncards/amped_charge_cannon", 		BC_NEXTTITANDROP, 	"#BC_TITAN_CHARGE_CANNON_M2"	, "#BC_TITAN_CHARGE_CANNON_M2_DESC"	, chargecannon_flavor				, warninglabel,				"mp_titanweapon_charge_cannon",		"burn_mod_titan_charge_cannon",		"TITAN_OFFHAND1"	)
+	// CreateBurnCardWeapon( "bc_throwing_knife_m2",			BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_WEAPON		| CT_FRAG			, "burncards/amped_throwing_knife",		BC_NEXTDEATH, 		"Raining Knives"				, throwing_knife_desc				, throwing_knife_flavor				, "#BC_FLAVOR_BISH",		"mp_weapon_throwing_knife",			"burn_mod_throwing_knife",      	"OFFHAND0"		)
+	// CreateBurnCardWeapon( "bc_deployable_cover_m2",			BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_SPECIAL							, "burncards/amped_deployable_cover", 	BC_NEXTDEATH, 		"Pilot Dome"					, deployable_cover_desc				, deployable_cover_flavor			, "#BC_FLAVOR_BISH",		"mp_ability_deployable_cover",		null,      							"OFFHAND0"		)
+	// CreateBurnCardWeapon( "bc_hologram_m2",					BURNCARD_COMMON, 	BCGROUP_WEAPON, 	CT_SPECIAL							, "burncards/amped_hologram", 			BC_NEXTDEATH, 		"Digital Warfare"				, hologram_desc						, hologram_flavor					, "#BC_FLAVOR_SPYGLASS",	"mp_ability_hologram", 				null,      		"OFFHAND0"		)
 
 	if ( IsServer() )
 	{

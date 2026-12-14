@@ -41,7 +41,7 @@ primaryWeaponGroups <- [
 		title = "SHOTGUNS >>",
 		refs = [
 			"mp_weapon_shotgun",
-			"mp_weapon_r1_smg",
+			"mp_weapon_sm12",
 		]
 	},
 	{

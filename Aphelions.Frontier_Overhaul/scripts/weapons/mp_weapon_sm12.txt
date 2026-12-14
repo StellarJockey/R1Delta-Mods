@@ -1,16 +1,16 @@
 WeaponData
 {
 	// General
-	"printname"									"SM-12 Beringer"
-	"shortprintname"							"SM-12 Beringer"
+	"printname"									"Beringer SM-12"
+	"shortprintname"							"Beringer SM-12"
 	"description"								"Compact shotgun"
-	"longdesc"									"The SM-12 Beringer is a short-barrel shotgun made by Lastimosa Armory. Using a carbine reciever, it fires 12-gauge rounds in rapid succession. It was commissioned by the United Nations Colonial Navy for use in deep space operations."
+	"longdesc"									"The Beringer SM-12 is a short-barrel shotgun made by Paradinha Arsenal. Using a carbine reciever, it fires 12-gauge rounds in rapid succession. It was commissioned by the United Nations Colonial Navy for shipbound defense."
 
 	"weaponClass"								"human"
 	"body_type"									"close_quarters"
 	"fire_mode"									"semi-auto"
-	"server_vscript"							"weapons/mp_weapon_r1_smg"
-	"client_vscript"							"weapons/mp_weapon_r1_smg"
+	"server_vscript"							"weapons/mp_weapon_sm12"
+	"client_vscript"							"weapons/mp_weapon_sm12"
 	"pickup_hold_prompt"						"Hold [USE] [WEAPONNAME]"
 	"pickup_press_prompt"						"[USE] [WEAPONNAME]"
 	"minimap_reveal_distance"					"32000"
@@ -64,7 +64,7 @@ WeaponData
 	"damage_near_value_titanarmor"					"90"
 	"damage_far_value_titanarmor" 					"10"
 	"explosion_damage"								"0"
-	"damage_rodeo" 									"350"
+	"damage_rodeo" 									"500"
 
 	"damage_headshot_scale"							"1.4"
 	"damage_torso_scale"							"1.0"
@@ -81,19 +81,18 @@ WeaponData
 	"npc_damage_near_value_titanarmor"				"90"
 	"npc_damage_far_value_titanarmor" 				"10"
 
-	"impulse_force"   								"500"
+	"impulse_force"   								"600"
 
-	"explosionradius" 								"0"
 	"critical_hit_damage_scale"						"1.5"
 	"critical_hit"									"1"
 
 	// Ammo
-	"ammo_clip_size"   					"6"
-	"ammo_default_total"				"96"
-	"ammo_stockpile_max"				"96"
+	"ammo_stockpile_max"							"70"
+	"ammo_clip_size"   								"6"
+	"ammo_default_total"							"70"
 
 	// Behavior
-	"fire_rate"   									"2.5"
+	"fire_rate"   									"2.7"
 	"zoom_time_in"									"0.3"
 	"zoom_time_out"   								"0.28"
 	"zoom_fov"										"50"
@@ -419,13 +418,16 @@ WeaponData
 			"damage_near_value"   							"/1.1"
 			"damage_far_value"								"/1.1"
 		}
-		burn_mod_r1_smg
+		burn_mod_sm12
 		{
-			"damage_near_value"   				"56"
+			"crosshair_index"				"1"
+			"is_burn_mod"					"1"
+
+			"damage_near_value"   				"200"
 			"damage_far_value"					"40"
 
-			"npc_damage_near_value"   				"56"
-			"npc_damage_far_value"					"40"		
+			"npc_damage_near_value"   				"200"
+			"npc_damage_far_value"					"40"
 		}
 	}
 

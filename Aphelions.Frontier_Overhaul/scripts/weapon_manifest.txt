@@ -24,5 +24,5 @@ weaponscripts
 	"file"  "mp_weapon_smoke_grenade"
 	"file"  "mp_weapon_bow"
 	"file"	"mp_weapon_pdw"
-	"file"	"mp_weapon_r1_smg"
+	"file"	"mp_weapon_sm12"
 }

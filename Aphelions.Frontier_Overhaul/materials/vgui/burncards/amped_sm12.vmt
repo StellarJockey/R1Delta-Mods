@@ -7,7 +7,7 @@
 	"$vertexalpha" "1"
 
 	"$surfaceprop" "default"
-	"$basetexture" "vgui\burncards\amped_r1_smg"
+	"$basetexture" "vgui\burncards\amped_sm12"
 	"$translucent" "1"
 	//Start of freehand input from reVaMpT//
 

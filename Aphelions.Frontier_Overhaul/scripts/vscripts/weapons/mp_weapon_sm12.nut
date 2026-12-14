@@ -3,12 +3,16 @@ function OnWeaponPrimaryAttack( attackParams )
 {
 	self.EmitWeaponNpcSound( LOUD_WEAPON_AI_SOUND_RADIUS_MP, 0.2 )
 	ShotgunBlast( attackParams.pos, attackParams.dir, 8, damageTypes.LargeCaliber | DF_SPECTRE_GIB | DF_SHOTGUN )
+
+	return 1
 }
 
 function OnWeaponNpcPrimaryAttack( attackParams )
 {
 	self.EmitWeaponNpcSound( LOUD_WEAPON_AI_SOUND_RADIUS_MP, 0.2 )
 	ShotgunBlast( attackParams.pos, attackParams.dir, 8, damageTypes.LargeCaliber )
+	
+	return 1
 }
 
 function OnWeaponBulletHit( hitParams )

@@ -361,7 +361,7 @@ function UpdateCategoryButtons( category )
 											eChallengeCategory.WEAPON_FLATLINE,
 											eChallengeCategory.WEAPON_BOW,
 											eChallengeCategory.WEAPON_PDW,
-											eChallengeCategory.WEAPON_R1_SMG,
+											eChallengeCategory.WEAPON_SM12,
 										 ] )
 			break
 

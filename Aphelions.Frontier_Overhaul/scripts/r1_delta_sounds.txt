@@ -3163,7 +3163,7 @@
  	"falloffCurve"      		"6"
  	"clampVolume"       		"0"
 
-	"wave"				"weapons\Wingman\revolver-1_distant.wav"
+	"wave"				"weapons\wingman_elite\revolver-1_distant.wav"
 	}
 
 
@@ -5427,5 +5427,57 @@
 
 	"wave"				"weapons/r1_smg/xm1014-1-distant.wav"
 
+	}
+}
+
+"Weapon_R1SG_FirstDraw"
+
+{
+	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Handling"
+	"volume"			"2"
+	"pitch"				"90,110"
+	"radius"			"400"
+	"rndwave"
+	{
+	"wave"				"weapons\r1_smg\ak47_boltpull_01.wav"
+	}
+}
+
+"Weapon_R1SG_Reload_MagPull"
+
+{
+	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Reloads,SFX_Weapons_Pilot_1P_Reloads_R101"
+	"volume"			"2"
+	"pitch"				"100"
+	"radius"			"400"
+	"rndwave"
+	{
+	"wave"				"weapons\r1_smg\mag7_clipout.wav"
+
+	}
+}
+
+
+"Weapon_R1SG_EmptyReload_BoltBack"
+{
+	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Reloads,SFX_Weapons_Pilot_1P_Reloads_R101"
+	"volume"			"2"
+	"pitch"				"100"
+	"radius"			"400"
+	"rndwave"
+	{
+	"wave"				"weapons\r1_smg\m4a1_silencer_boltback.wav"
+	}
+}
+
+"Weapon_R1SG_EmptyReload_BoltForward"
+{
+	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Reloads,SFX_Weapons_Pilot_1P_Reloads_R101"
+	"volume"			"2"
+	"pitch"				"100"
+	"radius"			"400"
+	"rndwave"
+	{
+	"wave"				"weapons\r1_smg\galil_boltforward.wav"
 	}
 }

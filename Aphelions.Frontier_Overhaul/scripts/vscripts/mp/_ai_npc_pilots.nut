@@ -106,7 +106,7 @@ function ChoosePilotModelForWeapon( team, weapon )
         case "mp_weapon_smart_pistol":
 		case "mp_weapon_volt":
 		case "mp_weapon_pdw":
-		case "mp_weapon_r1_smg":
+		case "mp_weapon_sm12":
             modelIndex = 1 // cq
             break
 
@@ -142,6 +142,7 @@ function GetRandomPilotWeaponMods( weapon )
 	{
 		// iron sight mod doesn't exist for these
 		case "mp_weapon_shotgun":
+		case "mp_weapon_sm12":
 		case "mp_weapon_smart_pistol":
 		case "mp_weapon_wingman_elite":
 			break
@@ -175,7 +176,7 @@ function GetRandomPilotWeaponMods( weapon )
 		mp_weapon_flatline     = [ null, "extended_ammo", "silencer", "kick_switch", "burn_mod_flatline", ],
 		mp_weapon_bow          = [ null, "extended_ammo", "stabilizer", "explosive_rounds", "burn_mod_bow", ],
 		mp_weapon_pdw		   = [ null, "extended_ammo", "silencer", "auto_converter", "burn_mod_pdw", ],
-		mp_weapon_r1_smg	   = [ null, "extended_ammo", "silencer", "spread_increase_sg", "burn_mod_r1_smg", ],
+		mp_weapon_sm12	   = [ null, "extended_ammo", "silencer", "spread_increase_sg", "burn_mod_sm12", ],
 	}
 
 	if ( weapon in pilotWeaponModPools )
@@ -207,7 +208,7 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
 		"mp_weapon_flatline",
 		"mp_weapon_bow",
 		"mp_weapon_pdw",
-		"mp_weapon_r1_smg",
+		"mp_weapon_sm12",
 	]
 
     if ( weapon == null )
@@ -284,7 +285,7 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
 		"mp_weapon_volt",
 		"mp_weapon_flatline",
 		"mp_weapon_pdw",
-		"mp_weapon_r1_smg",
+		"mp_weapon_sm12",
     ]
 
     local chosenWeapon = Random( pilotWeapons )
@@ -315,6 +316,7 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
         case "mp_weapon_smart_pistol":
         case "mp_weapon_wingman":
         case "mp_weapon_wingman_elite":
+		case "mp_weapon_sm12":
             sightMod = ""
             break
 
@@ -338,7 +340,7 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
     ghostPilot.kv.health = 300
     ghostPilot.kv.max_health = 300
     ghostPilot.s.useRPGPreference = RPG_USE_ALWAYS
-    ghostPilot.SetAISettings( "fireteam_pilot" )
+    ghostPilot.SetAISettings( "ghost_pilot" )
     CommonInit( ghostPilot )
     SetupSoldierForRPGs( ghostPilot, ghostPilot.GetTeam() )
 
