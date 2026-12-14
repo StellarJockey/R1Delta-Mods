@@ -926,6 +926,7 @@ function TeamDeathmatchSpawnNPCsThink()
 			thread SuicideSpectreWaveThink( TEAM_IMC )
 			thread CloakDroneWaveThink( TEAM_IMC )
 			thread SniperSpectreWaveThink( TEAM_IMC )
+			thread NPCPilotWaveThink( TEAM_IMC )
 			thread GhostPilotWaveThink( TEAM_IMC )
 			thread GunshipWaveThink( TEAM_IMC )
 			thread CombatDroneWaveThink( TEAM_IMC )
@@ -935,6 +936,7 @@ function TeamDeathmatchSpawnNPCsThink()
 			thread SuicideSpectreWaveThink( TEAM_MILITIA )
 			thread CloakDroneWaveThink( TEAM_MILITIA )
 			thread SniperSpectreWaveThink( TEAM_MILITIA )
+			thread NPCPilotWaveThink( TEAM_MILITIA )
 			thread GhostPilotWaveThink( TEAM_MILITIA )
 			thread GunshipWaveThink( TEAM_MILITIA )
 			thread CombatDroneWaveThink( TEAM_MILITIA )
@@ -1327,6 +1329,44 @@ function SniperSpectreWaveThink( team )
                 
                 // Add a tiny stagger so the drop pods don't clip into each other
                 wait RandomFloat( 0.5, 1.5 ) 
+            }
+        }
+    }
+}
+
+function NPCPilotWaveThink( team )
+{
+	if ( !ShouldUseNPCPilots() )
+		return
+
+    while ( IsNPCSpawningEnabled() )
+    {
+        // Wait a set interval before rolling for the next potential wave
+       wait RandomFloat( 60.0, 120.0 )
+
+        // 45% chance to spawn a pilot pod
+        if ( RandomFloat( 0.0, 1.0 ) > 0.45 )
+            continue
+
+        // Find valid spawn points for the wave
+        local spawnPoints = SpawnPoints_GetDropPod()
+        
+        // Define how many pods you want in the wave
+        local podsToSpawn = 1
+        local squadSize = 4
+      
+        local squadName = MakeSquadName( team, GetIndexSmallestSquad( team ) )
+
+        for ( local i = 0; i < podsToSpawn; i++ )
+        {
+            if ( spawnPoints.len() > i )
+            {
+				local sp = spawnPoints[i]
+
+                Spawn_TrackedDropPodSquad( "npc_soldier", team, squadSize, sp, squadName, true, SpawnPilotInfantry )
+                
+                // Add a tiny stagger so the drop pods don't clip into each other
+                wait RandomFloat( 0.5, 1.5 )
             }
         }
     }

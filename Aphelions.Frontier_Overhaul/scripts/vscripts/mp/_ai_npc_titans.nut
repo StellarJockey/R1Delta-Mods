@@ -395,15 +395,27 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 			"mp_weapon_flatline",
 			"mp_weapon_bow",
 			"mp_weapon_pdw",
-			"mp_weapon_r1_smg",
+			"mp_weapon_sm12",
 		]
 		local pilotWeapon = Random( pilotWeapons )
+		pilot.kv.additionalequipment = pilotWeapon
 		pilot.TakeActiveWeapon()
 		pilot.GiveWeapon( pilotWeapon, GetRandomPilotWeaponMods( pilotWeapon ) )
 
 		DispatchSpawn( pilot )
 
-		
+		pilot.SetAISettings( "fireteam_pilot" )
+		SetupSoldierForRPGs( pilot, team )
+		CommonInit( pilot )
+		pilot.s.useRPGPreference = RPG_USE_ALWAYS
+		pilot.SetMoveSpeedScale( 1.20 )
+		pilot.PreferSprint( true )
+		pilot.SetHearingSensitivity( 10 )
+		pilot.AllowHandSignals( true )
+		pilot.Minimap_SetDefaultMaterial( "vgui/hud/threathud_runner_friendly" )
+		pilot.Minimap_SetEnemyMaterial( "vgui/hud/threathud_runner_enemy" )
+		pilot.Minimap_SetFriendlyMaterial( "vgui/hud/threathud_runner_friendly" )
+
 		pilot.SetMaxHealth( 200 )
 		pilot.SetHealth( 200 )
 		pilot.DisableBehavior( "Assault" )
@@ -1710,35 +1722,17 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 		ejectDuration = 1.6
 	wait 0.15 + ( ejectDuration - 0.4 )
 
-	// recreate the pilot from the stashed values (mirrors CreateTitanForTeam)
-	local pilot = CreateEntity( "npc_soldier" )
-	pilot.SetOrigin( titanOrigin + Vector( 0, 0, 120 ) )  // roughly cockpit height
-	pilot.SetAngles( Vector( 0, titanAngles.y, 0 ) )
-	pilot.SetTeam( team )
-	pilot.kv.squadname = "npc_pilot_squad_" + file.pilotSquadCount++
+	local squadName = "npc_pilot_squad_" + file.pilotSquadCount++
+	local pilot = SpawnPilotInfantry( team, squadName, titanOrigin + Vector( 0, 0, 120 ), Vector( 0, titanAngles.y, 0 ), false, info.weapon )
 
-	if ( "s" in pilot && "IsSoldier" in pilot.s )
-		pilot.s.IsSoldier <- false
-	pilot.s.isPilot <- true
-
-	GiveMinionWeapon( pilot, info.weapon )
-	pilot.TakeActiveWeapon()
-	pilot.GiveWeapon( info.weapon, GetRandomPilotWeaponMods( info.weapon ) )
-
-	DispatchSpawn( pilot )
-
+	// keep the identity the Titan's pilot was created with
 	pilot.SetModel( info.model )
 	pilot.SetTitle( info.name )
 	pilot.SetName( info.name )
 	pilot.s.pilotName <- info.name
+	pilot.s.pilotEjecting <- true
 
-	pilot.SetMaxHealth( 200 )
-	pilot.SetHealth( 200 )
-	pilot.AllowFlee( false )
-
-	AssignNPCPilotTacAbility( pilot )
-
-	// ---- launch: same math as TitanEjectPlayer ----
+	// ---- launch: same math as TitanEjectPlayer (unchanged) ----
 	local ejectAngles = titanAngles
 	ejectAngles.x = 270
 
@@ -1750,7 +1744,6 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 
 	local velocity = ejectAngles.AnglesToForward() * speed
 
-	// don't get caught on the Titan / its eject explosion on the way out
 	pilot.DisableBehavior( "Assault" )
 	pilot.DisableBehavior( "Follow" )
 	pilot.Anim_Stop()
@@ -1759,6 +1752,7 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 	pilot.SetVelocity( velocity )
 
 	thread FakeEject_NPC_PilotLanding( pilot )
+	thread ClearGooser( pilot )
 }
 
 function FakeEject_NPC_PilotLanding( pilot )
@@ -1775,5 +1769,22 @@ function FakeEject_NPC_PilotLanding( pilot )
 	wait 1.0
 	pilot.EnableBehavior( "Assault" )
 	pilot.EnableBehavior( "Follow" )
-	thread NPCPilotRoamThink( pilot )
+}
+
+function ClearGooser( pilot )
+{
+	if ( !IsValid( pilot ) )
+		return
+
+	pilot.EndSignal( "OnDestroy" )
+	pilot.EndSignal( "OnDeath" ) // dying mid-air leaves the flag set so the kill still counts as an ejecting kill
+
+	// let the launch velocity lift it off the ground first
+	wait 0.3
+
+	while ( IsValid( pilot ) && !pilot.IsOnGround() )
+		wait 0.1
+
+	if ( IsValid( pilot ) && "pilotEjecting" in pilot.s )
+		pilot.s.pilotEjecting <- false
 }

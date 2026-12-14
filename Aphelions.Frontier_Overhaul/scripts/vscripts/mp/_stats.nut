@@ -762,7 +762,7 @@ function HandleKillStats( victim, attacker, damageInfo ) {
             Stats_IncrementStat( attacker, "kills_stats", "grunts", 1 )
         if ( victim.IsMarvin() )
             Stats_IncrementStat( attacker, "kills_stats", "marvins", 1 )
-        if ( victim.IsTitan() )
+        if ( IsStatsTitan( victim ) )
         {
             Stats_IncrementStat( attacker , "kills_stats", "titans", 1 )
             Stats_IncrementStat( attacker, "kills_stats", "totalTitans", 1 )
@@ -791,8 +791,12 @@ function HandleKillStats( victim, attacker, damageInfo ) {
             Stats_IncrementStat( attacker, "kills_stats", "exportTrapKills", 1.0 )
     }
 
-    local victimIsPilot = IsPilot( victim )
-    local victimIsTitan = victim.IsTitan()
+    local victimIsRealPilot = IsPilot( victim )
+    local victimIsNPCPilot = IsReskinnedPilot( victim ) || IsGhostPilot( victim )
+    local victimIsPilot = victimIsRealPilot || victimIsNPCPilot
+    // real pilots keep pilotEjecting on the entity, NPC pilots keep it in .s
+    local victimIsEjecting = ( victimIsRealPilot && victim.pilotEjecting ) || ( victimIsNPCPilot && "pilotEjecting" in victim.s && victim.s.pilotEjecting )
+    local victimIsTitan = IsStatsTitan( victim )
 
 
     if(attacker.IsTitan())
@@ -805,7 +809,7 @@ function HandleKillStats( victim, attacker, damageInfo ) {
         local titanName = StringReplaceAll( titanSettings, "titan_", "" )
         Stats_IncrementStat( attacker, "kills_stats", "asTitan_" +titanName, 1.0 )
     }
-    if(victim.IsTitan()) {
+    if(IsStatsTitan( victim )) {
         printt("victim is titan")
         local flags = damageInfo.GetCustomDamageType()
 	    if(flags & DF_RODEO) {
@@ -813,7 +817,7 @@ function HandleKillStats( victim, attacker, damageInfo ) {
         }
     }
     	// ejectingPilots
-	if ( victimIsPilot && victim.pilotEjecting )
+	if ( victimIsEjecting )
 		Stats_IncrementStat( player, "kills_stats", "ejectingPilots", 1.0 )
 
 	// whileEjecting
@@ -829,7 +833,7 @@ function HandleKillStats( victim, attacker, damageInfo ) {
 		Stats_IncrementStat( player, "kills_stats", "whileCloaked", 1.0 )
 
 	// wallrunningPilots
-	if ( victimIsPilot && victim.IsWallRunning() )
+	if ( victimIsRealPilot && victim.IsWallRunning() )
 		Stats_IncrementStat( player, "kills_stats", "wallrunningPilots",  1.0 )
 
 	// whileWallrunning
@@ -837,7 +841,7 @@ function HandleKillStats( victim, attacker, damageInfo ) {
 		Stats_IncrementStat( player, "kills_stats", "whileWallrunning", 1.0 )
 
 	// wallhangingPilots
-	if ( victimIsPilot && victim.IsWallHanging() )
+	if ( victimIsRealPilot && victim.IsWallHanging() )
 		Stats_IncrementStat( player, "kills_stats", "wallhangingPilots", 1.0 )
 
 	// whileWallhanging
@@ -889,6 +893,15 @@ function HandleKillStats( victim, attacker, damageInfo ) {
 	// titanKillsAsTitan
 	if ( victimIsTitan && attacker.IsTitan() )
 		Stats_IncrementStat( player, "kills_stats", "titanKillsAsTitan",  1.0 )
+}
+
+// player Titans, NPC Titans and FO Titans (tagged isFO_Titan) all count as Titan victims for kill stats
+function IsStatsTitan( ent )
+{
+    if ( !IsValid( ent ) )
+        return false
+
+    return ent.IsTitan() || ( "isFO_Titan" in ent.s )
 }
 
 function HandleDeathStats( victim, attacker, damageInfo ) {
@@ -956,7 +969,7 @@ function HandleWeaponKillStats( victim, attacker, damageInfo ) {
             local source = GetNameFromDamageSourceID(damageInfo.GetDamageSourceIdentifier())
             if(source == "human_execution") {
                 Stats_IncrementStat(attacker,"kills_stats","pilotExecution",1.0)
-                if(IsPilot(victim)) {
+                if(IsPilot(victim) || IsReskinnedPilot(victim) || IsGhostPilot(victim)) {
                     Stats_IncrementStat(attacker,"kills_stats","pilotExecutePilot",1.0)
                 }
                 return
@@ -975,10 +988,10 @@ function HandleWeaponKillStats( victim, attacker, damageInfo ) {
             if ( victim.IsMarvin() )
                 Stats_IncrementStat( attacker, "weapon_kill_stats", "marvins", 1.0,source )
 
-            if (IsPilot(victim) && victim.pilotEjecting )
+            if ( ( IsPilot(victim) && victim.pilotEjecting ) || ( ( IsReskinnedPilot(victim) || IsGhostPilot(victim) ) && "pilotEjecting" in victim.s && victim.s.pilotEjecting ) )
 		        Stats_IncrementStat( attacker, "weapon_kill_stats", "ejecting_pilots", 1.0,source )
 
-            if ( victim.IsTitan() )
+            if ( IsStatsTitan( victim ) )
             {
                 local titanDataTable = GetPlayerClassDataTable( attacker, "titan" )
            	    local titanSettings = titanDataTable.playerSetFile

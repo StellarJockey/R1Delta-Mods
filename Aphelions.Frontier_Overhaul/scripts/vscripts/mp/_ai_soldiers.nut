@@ -1165,6 +1165,7 @@ function EnemyChangedSwitchWeapon( soldier )
 		else
 			soldier.kv.delayFirstShot = false
 		soldier.TakeActiveWeapon()
+		soldier.TakeWeapon( atWeapon )
 		soldier.GiveWeapon( atWeapon )
 		if ( atWeapon == "mp_weapon_rocket_launcher" )
 			GiveLaserSight( soldier )
@@ -1176,6 +1177,7 @@ function EnemyChangedSwitchWeapon( soldier )
 	{
 		soldier.kv.delayFirstShot = false
 		soldier.TakeActiveWeapon()
+		soldier.TakeWeapon( startWeapon )
 		soldier.GiveWeapon( startWeapon )
 	}
 
@@ -1322,8 +1324,8 @@ function __SpawnFuncWrapper( count, index, spawnFunc, team, squadName, origin, a
 	Assert( type( spawnFunc ) == "function" )
 	local guy
 
-	// 15% Chance for an NPC Pilot inside Grunt Pods, but only when bots aren't present
-	if ( spawnFunc.getinfos().name == "SpawnGrunt" && ShouldUseNPCPilots() && RandomFloat( 0.0, 1.0 ) <= 0.15 )
+	// 10% Chance for an NPC Pilot inside Grunt Pods, but only when bots aren't present
+	if ( spawnFunc.getinfos().name == "SpawnGrunt" && ShouldUseNPCPilots() && RandomFloat( 0.0, 1.0 ) <= 0.10 )
 	{
 		guy = SpawnPilotInfantry( team, squadName, origin, angles )
 	}

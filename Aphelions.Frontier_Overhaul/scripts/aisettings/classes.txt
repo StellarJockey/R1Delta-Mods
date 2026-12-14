@@ -19,4 +19,5 @@ classes
 	import	turret_shoulder.txt
 	import  gunship.txt
 	import  fireteam_captain.txt
+	import  ghost_pilot.txt
 }

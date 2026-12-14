@@ -1,0 +1,56 @@
+ghost_pilot
+{
+	DefaultModelName		"models/humans/imc_pilot/male_br/imc_pilot_male_br.mdl"
+	DefaultWeapon			"mp_weapon_rspn101"
+
+	FOV_Vert_Offset			10
+	FOV_Near_Dist			800
+	FOV_Far_Dist			3500
+
+	FOV_Idle_Near_Horz		360		// 170
+	FOV_Idle_Near_Vert		360		// 180
+	FOV_Idle_Far_Horz		360		// 110
+	FOV_Idle_Far_Vert		360		// 90
+
+	FOV_Alert_Near_Horz		360		// 160
+	FOV_Alert_Near_Vert		360		// 180
+	FOV_Alert_Far_Horz		360		// 120
+	FOV_Alert_Far_Vert		360		// 90
+
+	FOV_Combat_Near_Horz	360		// 160
+	FOV_Combat_Near_Vert	360		// 180
+	FOV_Combat_Far_Horz		360		// 130
+	FOV_Combat_Far_Vert		360		// 100
+
+	YawSpeed				40
+	MoveYawSpeed			35
+	AimAngularSpeed			40
+
+	MeleeDamageMin			400
+	MeleeDamageMax			400
+	MeleeDamageRadius		32
+
+	HeavyDamageThresholdAmt		99999
+	PainOnRepeatDamageThreshold	99999
+	PainOnSurpriseHit		0
+	PainWhileRunning		0
+
+	MinStartMoveDist		100
+	MaxArrivalDist			150
+	MinForceWalkDist		0 // 150
+
+	showFriendlyIcon		1
+
+	AimAngleBackwardEnd		-120
+	AimAngleForwardStart	-60
+	AimAngleForwardEnd		60
+	AimAngleBackwardStart	120
+
+	AIClass					human
+	BodyType				human
+	ArmorType				normal
+
+	aiEnemy_usePriorityDist	1500
+	aiEnemy_priority		10
+
+}
