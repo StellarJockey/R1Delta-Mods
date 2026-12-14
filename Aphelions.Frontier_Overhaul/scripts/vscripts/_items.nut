@@ -390,7 +390,7 @@ function main()
 	unlockLevels[ "mp_ability_hologram" ]					<- 40
 	unlockLevels[ "mp_weapon_bow" ]							<- 41
 	unlockLevels[ "mp_weapon_flatline" ]					<- 42
-	unlockLevels[ "mp_weapon_r1_smg" ]						<- 44
+	unlockLevels[ "mp_weapon_sm12" ]						<- 44
 	unlockLevels[ "mp_titanweapon_minigun" ]                <- 45
 	unlockLevels[ "mp_weapon_throwing_knife" ]				<- 49
 	unlockLevels[ "mp_weapon_wingman_elite" ]				<- 50
@@ -457,6 +457,7 @@ function InitItems()
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_dmr_kills",				1, 		"mp_weapon_dmr",		"scope_4x",		"#MOD_SCOPE_4X_NAME",		"#MOD_SCOPE_4X_DESC",		"#MOD_SCOPE_4X_LONGDESC",				"../ui/menu/items/attachment_icons/aog", 				"../ui/menu/items/attachment_icons/scope_4" )
 	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_dmr_pilot_kills",		2, 		"mp_weapon_dmr",		"scope_10x",	"#MOD_SCOPE_10X_NAME",		"#MOD_SCOPE_10X_DESC",		"#MOD_SCOPE_10X_LONGDESC",				"../ui/menu/items/attachment_icons/scope_10x", 			"../ui/menu/items/attachment_icons/scope_10x" )
 	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_dmr_kills", 			2, 		"mp_weapon_dmr",		"scope_12x",	"#MOD_SCOPE_12X_NAME",		"#MOD_SCOPE_12X_DESC",		"#MOD_SCOPE_12X_LONGDESC",				"../ui/menu/items/attachment_icons/scope_12x", 			"../ui/menu/items/attachment_icons/scope_12x" )
+
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						null, 	"mp_weapon_g2",			"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_g2_grunt_kills", 		2, 		"mp_weapon_g2",			"hcog",			"#MOD_HCOG_NAME",			"#MOD_HCOG_DESC",			"#MOD_HCOG_LONGDESC",					"../ui/menu/items/attachment_icons/hcog", 				"../ui/menu/items/attachment_icons/hcog" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_g2_grunt_kills", 		1,		"mp_weapon_g2",			"holosight",	"#MOD_HOLOSIGHT_NAME",		"#MOD_HOLOSIGHT_DESC",		"#MOD_HOLOSIGHT_LONGDESC",				"../ui/menu/items/attachment_icons/holosight", 			"../ui/menu/items/attachment_icons/holosight" )
@@ -831,11 +832,15 @@ function InitItems()
 		PrecacheWeapon( "mp_turretweapon_rockets" )
 		PrecacheWeapon( "mp_weapon_yh803_bullet" )
 
-		// Survival: the abilities of a player on the Spectre team. The mode gives them, they are not loadout items.
+		// Survival: the abilities of a player on the Spectre team, and the anti-Titan weapons in a regular weapon slot
+		// (SurvivalLoot_WeaponClass). The mode gives them, they are not loadout items.
 		if ( GameRules.GetGameMode() == SURVIVAL )
 		{
 			PrecacheWeapon( "mp_ability_transfer" )
 			PrecacheWeapon( "mp_ability_teleport" )
+			PrecacheWeapon( "mp_weapon_survival_mgl" )
+			PrecacheWeapon( "mp_weapon_survival_smr" )
+			PrecacheWeapon( "mp_weapon_survival_defender" )
 		}
 
 		// Weapons in progress
@@ -906,7 +911,7 @@ function CreateR1DeltaItems()
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_flatline", 				"../ui/menu/items/weapon_flatline" )  
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_bow", 				"../ui/menu/items/weapon_bocek" )  
 	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_pdw", 						"../ui/menu/items/weapon_prowler" )
-	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_r1_smg", 						"../ui/menu/items/weapon_r1_smg" )
+	CreateWeaponData( itemType.PILOT_PRIMARY, 		DEV_ENABLED,	0, 		null, 	null, "mp_weapon_sm12", 						"../ui/menu/items/weapon_sm12" )
 	
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						null, 	"mp_weapon_sr_valkyrie",		"scope_6x",		"#MOD_SCOPE_6X_NAME",		"#MOD_SCOPE_6X_DESC",		"#MOD_SCOPE_6X_LONGDESC",				"../ui/menu/items/attachment_icons/scope_6x", 			"../ui/menu/items/attachment_icons/scope_6x" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_valkyrie_grunt_kills", 	0, 		"mp_weapon_sr_valkyrie",		"aog",			"#MOD_AOG_NAME",			"#MOD_AOG_DESC",			"#MOD_AOG_LONGDESC",					"../ui/menu/items/attachment_icons/aog", 				"../ui/menu/items/attachment_icons/aog" )
@@ -931,10 +936,10 @@ function CreateR1DeltaItems()
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_pdw_grunt_kills", 		1, 	"mp_weapon_pdw",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
 	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_pdw_kills", 			1, 	"mp_weapon_pdw",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
 
-	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						1, 	"mp_weapon_r1_smg",		"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
-	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
-	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_grunt_kills", 	1, 	"mp_weapon_r1_smg",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
-	CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_r1_smg_kills", 			1, 	"mp_weapon_r1_smg",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
+	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		null, 						1, 	"mp_weapon_sm12",		"iron_sights",	"#MOD_IRON_SIGHTS_NAME",	"#MOD_IRON_SIGHTS_DESC",	"#MOD_IRON_SIGHTS_LONGDESC",			"../ui/menu/items/attachment_icons/iron_sights", 		"../ui/menu/items/attachment_icons/iron_sights" )
+	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_sm12_grunt_kills", 	1, 	"mp_weapon_sm12",		"hcog",	"#MOD_HCOG_NAME",	"#MOD_HCOG_DESC",	"#MOD_HCOG_LONGDESC",			"../ui/menu/items/attachment_icons/hcog", 		"../ui/menu/items/attachment_icons/hcog" )
+	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_sm12_grunt_kills", 	1, 	"mp_weapon_sm12",		"holosight",	"#MOD_HOLOSIGHT_NAME",	"#MOD_HOLOSIGHT_DESC",	"#MOD_HOLOSIGHT_LONGDESC",			"../ui/menu/items/attachment_icons/holosight", 		"../ui/menu/items/attachment_icons/holosight" )
+	// CreateAttachmentData( itemType.PILOT_PRIMARY_ATTACHMENT,	DEV_ENABLED,	0, 		"ch_sm12_kills", 			1, 	"mp_weapon_sm12",		"aog",	"#MOD_AOG_NAME",	"#MOD_AOG_DESC",	"#MOD_AOG_LONGDESC",			"../ui/menu/items/attachment_icons/aog", 		"../ui/menu/items/attachment_icons/aog" )
 
 
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_valkyrie_spectre_kills", 			0, 		"mp_weapon_sr_valkyrie",			"extended_ammo",				"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 2, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
@@ -980,10 +985,10 @@ function CreateR1DeltaItems()
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_pdw_pilot_kills", 		1, 		"mp_weapon_pdw",			"auto_converter",			"Auto Converter",				"Fully-automatic weapon fire",		MOD_AUTO_PDW_LONGDESC,			0, -10, 0, 15, 0, 		"../ui/menu/items/mod_icons/auto_converter",	 		"../ui/menu/items/mod_icons/auto_converter" )
 	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_pdw",			"burn_mod_pdw",				"Amped Prowler PDW",			"Automatic fire at 1,080 RPM",				"Temp",					0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_spectre_kills", 	1, 		"mp_weapon_r1_smg",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 4, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_kills", 			1, 		"mp_weapon_r1_smg",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,					-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_r1_smg_pilot_kills", 	1, 		"mp_weapon_r1_smg",			"spread_increase_sg",		"#MOD_SPREAD_INCREASE_SG_NAME",	"#MOD_SPREAD_INCREASE_SG_DESC",		"#MOD_SPREAD_INCREASE_SG_LONGDESC",		-10, 10, 0, 0, 0, 		"../ui/menu/items/mod_icons/leadwall", 				"../ui/menu/items/mod_icons/leadwall" )
-	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_r1_smg",			"burn_mod_r1_smg",			"Amped R1-S Burrell",			"Increased damage",					"Temp",									0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_sm12_spectre_kills", 	1, 		"mp_weapon_sm12",			"extended_ammo",			"#MOD_EXTENDED_MAG_NAME",		"#MOD_EXTENDED_MAG_DESC",			"#MOD_EXTENDED_MAG_LONGDESC",			0, 0, 0, 0, 4, 			"../ui/menu/items/mod_icons/extended_ammo", 		"../ui/menu/items/mod_icons/extended_ammo" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_sm12_kills", 			1, 		"mp_weapon_sm12",			"silencer",					"#MOD_SILENCER_NAME",			"#MOD_SILENCER_DESC",				suppressor_sg_LONGDESC,					-5, 5, -5, 0, 0, 		"../ui/menu/items/mod_icons/silencer", 				"../ui/menu/items/mod_icons/silencer" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_ENABLED,	0, 	"ch_sm12_pilot_kills", 	1, 		"mp_weapon_sm12",			"spread_increase_sg",		"#MOD_SPREAD_INCREASE_SG_NAME",	"#MOD_SPREAD_INCREASE_SG_DESC",		"#MOD_SPREAD_INCREASE_SG_LONGDESC",		-10, 10, 0, 0, 0, 		"../ui/menu/items/mod_icons/leadwall", 				"../ui/menu/items/mod_icons/leadwall" )
+	CreateModData( itemType.PILOT_PRIMARY_MOD,		DEV_DISABLED,	0, 	null, 						null, 	"mp_weapon_sm12",			"burn_mod_sm12",			"Amped SM-12 Beringer",			"Increased damage",					"Temp",									0, 0, 0, 0, 0, 			"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 	/////////////////////
 	// FO ORDNANCE BURN CARDS

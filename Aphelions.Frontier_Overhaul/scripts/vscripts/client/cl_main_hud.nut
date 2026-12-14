@@ -43,6 +43,7 @@ function main()
 
 	Globalize( MainHud_AddPlayer )
 	Globalize( MainHud_AddClient )
+	Globalize( ServerCallback_RankedPlayEnabled )
 	Globalize( HideFriendlyIndicatorAndCrosshairNames )
 	Globalize( ShowFriendlyIndicatorAndCrosshairNames )
 	Globalize( Create_PilotHud )
@@ -239,6 +240,7 @@ function PilotMainHud( cockpit, player )
 	MainHud_InitXPBar( cockpit, player )
 	//MainHud_InitAnnouncement( mainVGUI, player )
 	MainHud_InitMinimap( mainVGUI, player )
+	MinimapRing_InitCockpit( cockpit, mainVGUI )
 	MainHUD_InitLockedOntoWarning( mainVGUI, player )
 
 	local antiTitanHint = panel.HudElement( "AntiTitanHint" )
@@ -419,6 +421,7 @@ function TitanMainHud( cockpit, player )
 	TitanHud_InitEjectHint( cockpit, player )
 	//MainHud_InitAnnouncement( mainVGUI, player )
 	MainHud_InitMinimap( mainVGUI, player )
+	MinimapRing_InitCockpit( cockpit, mainVGUI )
 	MainHUD_InitLockedOntoWarning( mainVGUI, player )
 
 	local _vguiElem
@@ -2071,11 +2074,45 @@ function MainHud_UpdateWeapons( cockpit, player )
 	if ( player.IsTitan() )
 		return
 
+	// The slot under the weapon's name: the anti-titan weapon and the key that takes it out. A Pilot without one (a
+	// survivor of Survival) has the weapon he does not hold there instead, with its key: weaponSelectPrimary0 and
+	// weaponSelectPrimary1 take out the first and the second main weapon.
 	local weapon = player.GetOrdnanceWeapon()
+	local hint = "%weaponSelectOrdnance%"
 
-	if ( weapon && weapon.GetWeaponInfoFileKeyField( "hud_icon" ) )
+	if ( !weapon )
 	{
-		SetDpadIcon( player, BUTTON_DPAD_LEFT, weapon.GetWeaponInfoFileKeyField( "hud_icon" ) )
+		local mainWeapons = player.GetMainWeapons()
+
+		// while an offhand weapon is the active one, the weapon held before it still is the one held
+		local activeWeapon = player.GetActiveWeapon()
+		if ( ArrayContains( mainWeapons, activeWeapon ) )
+			cockpit.s.heldMainWeapon <- activeWeapon
+
+		if ( mainWeapons.len() > 1 && "heldMainWeapon" in cockpit.s )
+		{
+			foreach ( index, mainWeapon in mainWeapons )
+			{
+				if ( mainWeapon == cockpit.s.heldMainWeapon || index > 1 )
+					continue
+
+				weapon = mainWeapon
+				hint = "%weaponSelectPrimary" + index + "%"
+				break
+			}
+		}
+	}
+
+	local icon = weapon ? GetWeaponDpadIcon( weapon ) : null
+	if ( icon )
+	{
+		if ( !( "dpadLeftHint" in cockpit.s ) || cockpit.s.dpadLeftHint != hint )
+		{
+			cockpit.s.dpadLeftHint <- hint
+			cockpit.s.dpadHints[BUTTON_DPAD_LEFT].SetText( hint )
+		}
+
+		SetDpadIcon( player, BUTTON_DPAD_LEFT, icon )
 		SetDpadTitle( player, BUTTON_DPAD_LEFT, "" )
 		SetDpadDesc( player, BUTTON_DPAD_LEFT, weapon.GetWeaponPrintName() )
 
@@ -2085,6 +2122,27 @@ function MainHud_UpdateWeapons( cockpit, player )
 	{
 		HideDpadIcon( player, BUTTON_DPAD_LEFT )
 	}
+}
+
+// A weapon's picture for the slot: its own (hud_icon: the anti-titan weapons have one), or else the silhouette made of
+// its picture in the menus, which the Pilot primary weapons and sidearms have (materials/vgui/hud/dpad_weapon_*, made by
+// tools/port-work/survival/weapon_silhouettes.py). null for a weapon without either.
+function GetWeaponDpadIcon( weapon )
+{
+	local icon = weapon.GetWeaponInfoFileKeyField( "hud_icon" )
+	if ( icon )
+		return icon
+
+	local classname = weapon.GetClassname()
+	if ( !ItemDefined( classname ) )
+		return null
+
+	local weaponType = GetItemType( classname )
+	if ( weaponType != itemType.PILOT_PRIMARY && weaponType != itemType.PILOT_SIDEARM )
+		return null
+
+	local image = split( GetItemImage( classname ), "/" )
+	return "HUD/dpad_" + image[ image.len() - 1 ]
 }
 
 function ServerCallback_UpdateBurnCardTitle()
@@ -2640,6 +2698,7 @@ function ShouldUsePlayerStatusCount()
 		case MARKED_FOR_DEATH_PRO:
 		case CAPTURE_THE_FLAG_PRO:
 		case TITAN_MFD_PRO:
+		case BIG_BROTHER:
 			return true
 
 		default:
@@ -3332,8 +3391,12 @@ function RoundScoreThink( vgui, player )
 			scoreboardProgressBars.Enemy_Number.SetAutoText( "", HATT_ENEMY_TEAM_ROUND_SCORE, 0 )
 		}
 
-		scoreboardProgressBars.ScoresFriendly.SetBarProgressRemap( 0, level.scoreLimit[friendlyTeam], 0.011, 0.96 )
-		scoreboardProgressBars.ScoresEnemy.SetBarProgressRemap( 0, level.scoreLimit[enemyTeam], 0.011, 0.96 )
+		// a mode that fills the bars with something else keeps its own range for them (Survival: cl_gamemode_survival_hud.nut)
+		if ( !( "scoreBarsScripted" in vgui.s ) )
+		{
+			scoreboardProgressBars.ScoresFriendly.SetBarProgressRemap( 0, level.scoreLimit[friendlyTeam], 0.011, 0.96 )
+			scoreboardProgressBars.ScoresEnemy.SetBarProgressRemap( 0, level.scoreLimit[enemyTeam], 0.011, 0.96 )
+		}
 		wait 1.0
 	}
 }
@@ -3668,6 +3731,7 @@ function InitCrosshair()
 	file.crosshairPriorityOrder.append( crosshairPriorityLevel.MENU )
 	file.crosshairPriorityOrder.append( crosshairPriorityLevel.PREMATCH )
 	file.crosshairPriorityOrder.append( crosshairPriorityLevel.TITANHUD )
+	file.crosshairPriorityOrder.append( crosshairPriorityLevel.FREECAM )
 	file.crosshairPriorityOrder.append( crosshairPriorityLevel.DEFAULT )
 
 	foreach ( priority in file.crosshairPriorityOrder )
@@ -3868,6 +3932,13 @@ function ServerCallback_GameModeAnnouncement()
 	local player = GetLocalClientPlayer()
 	local gameMode = GameRules.GetGameMode()
 
+	// Defuse announces every round, see cl_big_brother.nut
+	if ( gameMode == BIG_BROTHER )
+	{
+		BB_GameModeAnnouncement()
+		return
+	}
+
 	local team = player.GetTeam()
 
 	local totalDuration = 0.0
@@ -3911,22 +3982,6 @@ function ServerCallback_GameModeAnnouncement()
 
 	switch ( gameMode )
 	{
-		case BIG_BROTHER:
-			local msg
-
-			// this mode needs an additional announcement
-			if ( team == level.nv.attackingTeam )
-				msg = "#GAMEMODE_BIG_BROTHER_ATTACK"
-			else
-				msg = "#GAMEMODE_BIG_BROTHER_DEFEND"
-
-			announcement = CAnnouncement( msg )
-			announcementDuration = 5.0
-		 	announcement.SetDuration( announcementDuration )
-		 	totalDuration += announcementDuration
-		 	AnnouncementFromClass( player, announcement ) // TODO: team specific goals
-			break
-
 		case HEIST:
 			local msg
 
@@ -4290,6 +4345,36 @@ function ClientHudInit( player )
 
 	UpdateClientHudVisibility( player )
 }
+
+// The server turned the Rank Chip on for the local player (mp/_ranked.nut). A HUD made before that has no ranked
+// panel yet; one made after it has it already.
+function ServerCallback_RankedPlayEnabled()
+{
+	local player = GetLocalClientPlayer()
+	if ( !IsValid( player ) || !PlayerPlayingRanked( player ) || player.cv == null || !( "clientHud" in player.cv ) )
+		return
+
+	local mainVGUI = player.cv.clientHud.s.mainVGUI
+	if ( ( "scoreboardProgressBars" in mainVGUI.s ) && !( "name" in mainVGUI.s.scoreboardProgressBars ) )
+	{
+		local rankedHud = HudElement( "RankedHud", player.cv.clientHud )
+		InitRankedPanel( mainVGUI.s.scoreboardProgressBars, HudElementGroup( "scoreboardProgress" ), rankedHud )
+		UpdateClientHudVisibility( player )
+	}
+
+	local cockpit = player.GetCockpit()
+	if ( !IsValid( cockpit ) || IsWatchingKillReplay() )
+		return
+
+	local cockpitVGUI = cockpit.GetMainVGUI()
+	if ( !cockpitVGUI || !( "scoreboardProgressBars" in cockpitVGUI.s ) || ( "name" in cockpitVGUI.s.scoreboardProgressBars ) )
+		return
+
+	local scoreGroup = HudElementGroup( "scoreboardProgress" )
+	local rankedPanel = scoreGroup.CreateElement( "RankedHud", cockpitVGUI.s.panel )
+	InitRankedPanel( cockpitVGUI.s.scoreboardProgressBars, scoreGroup, rankedPanel, cockpit )
+}
+
 
 function CinematicEventFlagChanged( player )
 {

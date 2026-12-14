@@ -180,7 +180,7 @@ function InitPersistence()
 		mp_weapon_smoke_grenade = 53
 		mp_weapon_bow = 54
 		mp_weapon_pdw = 55
-		mp_weapon_r1_smg = 56
+		mp_weapon_sm12 = 56
     }
 
     AddPersistenceEnum("loadoutItems", loadoutItems)
@@ -261,7 +261,7 @@ function InitPersistence()
 		combat_drone_dmg = 72
 		burn_mod_bow = 73
 		burn_mod_pdw = 74
-		burn_mod_r1_smg = 75
+		burn_mod_sm12 = 75
 
     }
 
@@ -731,14 +731,14 @@ function InitPersistence()
 		mp_weapon_pdw_auto_converter = 178,
 		mp_weapon_pdw_burn_mod_pdw = 179,
 
-		mp_weapon_r1_smg_extended_ammo = 180,
-		mp_weapon_r1_smg_iron_sights = 181,
-		mp_weapon_r1_smg_hcog = 182,
-		mp_weapon_r1_smg_holosight = 183,
-		mp_weapon_r1_smg_aog = 184,
-		mp_weapon_r1_smg_silencer = 185,
-		mp_weapon_r1_smg_burn_mod_r1_smg = 186,
-		mp_weapon_r1_smg_spread_increase_sg = 187,
+		mp_weapon_sm12_extended_ammo = 180,
+		mp_weapon_sm12_iron_sights = 181,
+		mp_weapon_sm12_hcog = 182,
+		mp_weapon_sm12_holosight = 183,
+		mp_weapon_sm12_aog = 184,
+		mp_weapon_sm12_silencer = 185,
+		mp_weapon_sm12_burn_mod_sm12 = 186,
+		mp_weapon_sm12_spread_increase_sg = 187,
 
 		mp_weapon_semipistol_slammer = 188, 
 
@@ -937,7 +937,7 @@ function InitPersistence()
 		bc_bow_m2 = 83,
 		bc_smoke_grenade_m2 = 84,
 		bc_pdw_m2 = 85,
-
+		bc_sm12_m2 = 86,
     }
 	::struct_activeBurnCardData <- {
 		cardRef = null,
@@ -1674,12 +1674,12 @@ function InitPersistence()
 	    ch_pdw_hours_used = 262,
 	    ch_pdw_headshots = 263,
 
-	    ch_r1_smg_kills = 264,
-	    ch_r1_smg_pilot_kills = 265,
-	    ch_r1_smg_spectre_kills = 266,
-	    ch_r1_smg_grunt_kills = 267,
-	    ch_r1_smg_hours_used = 268,
-	    ch_r1_smg_headshots = 269,
+	    ch_sm12_kills = 264,
+	    ch_sm12_pilot_kills = 265,
+	    ch_sm12_spectre_kills = 266,
+	    ch_sm12_grunt_kills = 267,
+	    ch_sm12_hours_used = 268,
+	    ch_sm12_headshots = 269,
     }
 
     AddPersistenceEnum("challenge", challenge)
@@ -1968,11 +1968,11 @@ function InitPersistence()
 		ch_daily_pdw_grunt_kills = 224,
 		ch_daily_pdw_headshots = 225,
 
-		ch_daily_r1_smg_kills = 226,
-		ch_daily_r1_smg_pilot_kills = 227,
-		ch_daily_r1_smg_spectre_kills = 228,
-		ch_daily_r1_smg_grunt_kills = 229,
-		ch_daily_r1_smg_headshots = 230,
+		ch_daily_sm12_kills = 226,
+		ch_daily_sm12_pilot_kills = 227,
+		ch_daily_sm12_spectre_kills = 228,
+		ch_daily_sm12_grunt_kills = 229,
+		ch_daily_sm12_headshots = 230,
     }
 
     AddPersistenceEnum("dailychallenge", dailychallenge)

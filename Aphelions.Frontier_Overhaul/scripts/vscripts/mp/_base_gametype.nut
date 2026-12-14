@@ -69,6 +69,7 @@ function main()
  		AddClientCommandCallback( "CC_RespawnPlayer", ClientCommand_RespawnPlayer ) //
 
 		AddClientCommandCallback( "PrivateMatchEndMatch", ClientCommand_PrivateMatchEndMatch )
+
 		AddClientCommandCallback( "SwitchMe", ClientCommand_SwitchMe )
 		AddClientCommandCallback( "switchme", ClientCommand_SwitchMe )
 		
@@ -1004,8 +1005,8 @@ function PostDeathThread( player, damageInfo )
 
 	local beforeTime = GetKillReplayBeforeTime( player, methodOfDeath )
 
-	// killreplay kill replay / 빅브라더패널 폭파로 인한 사망시 리플레이 안함.
-	if ( !player.s.wantsRespawn )
+	// no kill replay of a death in the bomb's explosion (Defuse)
+	if ( !player.s.wantsRespawn && damageSource != eDamageSourceId.bbpanel_explosion )
 	{
 		if ( Replay_IsEnabled() && shouldDoReplay )
 		{
@@ -2848,30 +2849,12 @@ function AutoBalancePlayer( player, manualSwitch = false, forceSwitch = false )
 
 			local modelFieldName = "bodymodel_imc"
 			if ( newTeam == TEAM_MILITIA )
-			{
 				modelFieldName = "bodymodel_militia"
-			}
-			else // Assume IMC or other default
-			{
-				modelFieldName = "bodymodel_imc"
-			}
 
 			local correctModelName = GetPlayerSettingsFieldForClassName( classSettings, modelFieldName )
 			if ( correctModelName != null && correctModelName != "" )
 			{
 				printt( "Autobalance: Setting model for player " + player + " (New Team: " + newTeam + ") using " + modelFieldName + " from " + classSettings + " -> " + correctModelName )
-				player.SetModel( correctModelName )
-
-				local skin = 0
-				if ( classSettings.find("female") != null || isTitan )
-					skin = newTeam == TEAM_MILITIA ? 1 : 0
-				else
-					skin = 0 // Assuming non-female models use skin 0 regardless of team, adjust if needed
-
-				player.SetSkin( skin )
-				printt("Autobalance: SET SKIN " + skin)
-
-				RandomizeHead( player )
 
 				ChangeWeaponSkin( player, newTeam )
 				if ( isTitan && IsValid( playerSoul ) )
@@ -2880,7 +2863,7 @@ function AutoBalancePlayer( player, manualSwitch = false, forceSwitch = false )
 						playerSoul.chargeCannon.model.SetTeam( newTeam )
 				}
 			}
-			
+
 			// Fix rodeo viewmodel not changing skin
 			local viewModel = player.GetFirstPersonProxy()
 			if ( viewModel )

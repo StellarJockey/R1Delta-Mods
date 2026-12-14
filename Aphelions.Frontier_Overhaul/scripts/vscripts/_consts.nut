@@ -95,6 +95,7 @@ const TITAN_TAG = "tt"
 const SCAVENGER = "scv"
 const TITAN_ESCORT = "te"
 const VARIETY_PACK = "all"
+const DEADLY_GROUND = "lava"
 const DEVTEST = "devtest"
 const FFA = "ffa"
 const TITAN_BRAWL = "ttdm"
@@ -111,7 +112,7 @@ const SURVIVAL_TRIOS = "survival_trios"	// the playlist of Survival in teams of 
 const FIRETEAM = "fireteam"		// four teams of three (TEAM_SURVIVAL0 to TEAM_SURVIVAL3) play Attrition against each other and a neutral AI force (TEAM_SPECTRE)
 const WINGMAN_FFA = "wffa"		// Free For All in teams of two (TEAM_SURVIVAL0 to TEAM_SURVIVAL7)
 
-const SURVIVAL_ITEM_ENABLE_DELAY = 12 // Survival: seconds an item crate stays hidden after it is created
+const SURVIVAL_ITEM_ENABLE_DELAY = 12 // Survival: seconds the loot of a spawn point stays hidden after it is created
 
 const MAX_TRACKED_CHALLENGES = 3
 
@@ -227,6 +228,7 @@ enum crosshairPriorityLevel
 	MENU,
 	PREMATCH,
 	TITANHUD,
+	FREECAM,	// Defuse: everyone watches the bomb go off from outside
 	DEFAULT
 }
 
@@ -1116,6 +1118,8 @@ enum eRankedContributionType
 	MarkedTargetKilled
 	MarkedEscort
 	LTS_PILOT_KILL
+	BombPlanted
+	BombDefused
 	TOTAL
 }
 
@@ -1721,7 +1725,8 @@ enum ePrivateMatchModes
 	survival,
 	fireteam,
 	wffa,
-	survival_trios	// the playlist SURVIVAL_TRIOS, game mode SURVIVAL (GetGameModeOfPrivateMatchMode)
+	survival_trios,	// the playlist SURVIVAL_TRIOS, game mode SURVIVAL (GetGameModeOfPrivateMatchMode)
+	bb				// Defuse (BIG_BROTHER)
 }
 
 
@@ -1886,6 +1891,8 @@ const SCOREBOARD_MATERIAL_FLAG_RETURN = "../ui/menu/scoreboard/sb_icon_flag_retu
 const SCOREBOARD_MATERIAL_FLAG_CAPTURE = "../ui/menu/scoreboard/sb_icon_flag_capture"
 const SCOREBOARD_MATERIAL_MARKED_FOR_DEATH_TARGET_KILLS = "../ui/menu/scoreboard/sb_icon_marked_for_death"
 const SCOREBOARD_MATERIAL_VICTORY_CONTRIBUTION = "../ui/menu/scoreboard/sb_icon_victory_contribution"
+const SCOREBOARD_MATERIAL_BOMB_PLANTED = "../ui/menu/scoreboard/sb_icon_bomb_planted"
+const SCOREBOARD_MATERIAL_BOMB_DEFUSED = "../ui/menu/scoreboard/sb_icon_bomb_defused"
 
 const SCOREBOARD_MATERIAL_PROMO = "../ui/menu/rank_icons/promo"
 
@@ -2207,7 +2214,7 @@ enum eChallengeCategory
 	WEAPON_FLATLINE,
 	WEAPON_BOW,
 	WEAPON_PDW,
-	WEAPON_R1_SMG,
+	WEAPON_SM12,
 
 	PILOT_SECONDARY,	// Only used by challenges menu
 
@@ -2321,6 +2328,16 @@ pmSettingsMap["pm_score_limit"]["wlts"] <- [
 	9,
 ]
 pmSettingsMap["pm_score_limit"]["lf"] <- [
+	2,
+	3,
+	4,
+	5,
+	6,
+	7,
+	8,
+	9,
+]
+pmSettingsMap["pm_score_limit"]["bb"] <- [
 	2,
 	3,
 	4,
@@ -2736,7 +2753,7 @@ const WEAPON_FLATLINE_NAME = "mp_weapon_flatline"
 const WEAPON_SMOKE_GRENADE = "mp_weapon_smoke_grenade"
 const WEAPON_BOW = "mp_weapon_bow"
 const WEAPON_PDW = "mp_weapon_pdw"
-const WEAPON_R1_SMG = "mp_weapon_r1_smg"
+const WEAPON_SM12 = "mp_weapon_sm12"
 
 enum eUIEvent
 {
