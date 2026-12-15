@@ -3,12 +3,12 @@ WeaponData
 	// General
 	"printname"									"Beringer SM-12"
 	"shortprintname"							"Beringer SM-12"
-	"description"								"Compact shotgun"
-	"longdesc"									"The Beringer SM-12 is a short-barrel shotgun made by Paradinha Arsenal. Using a carbine reciever, it fires 12-gauge rounds in rapid succession. It was commissioned by the United Nations Colonial Navy for shipbound defense."
+	"description"								"Compact full-auto shotgun"
+	"longdesc"									"The Beringer SM-12 is a short-barrel shotgun made by Paradinha Arsenal. Using a carbine reciever, it fires 12-gauge rounds at 162 RPM. It was commissioned by the United Nations Colonial Navy for shipbound defense."
 
 	"weaponClass"								"human"
 	"body_type"									"close_quarters"
-	"fire_mode"									"semi-auto"
+	"fire_mode"									"auto"
 	"server_vscript"							"weapons/mp_weapon_sm12"
 	"client_vscript"							"weapons/mp_weapon_sm12"
 	"pickup_hold_prompt"						"Hold [USE] [WEAPONNAME]"
@@ -50,7 +50,7 @@ WeaponData
 	"sound_trigger_release"							"shotgun_dryfire"
 	"fire_sound_1_player_1p"						"Weapon_shellCasings.Bounce"
 	"fire_sound_1_player_3p"						"Weapon_shellCasings.Bounce"
-	"fire_sound_2"									"Weapon_R1_SMG.Fire"
+	"fire_sound_2"									"Weapon_R1SG.Fire"
 
 	// Network
 	"net_optimize"		                            "1"
@@ -92,17 +92,17 @@ WeaponData
 	"ammo_default_total"							"70"
 
 	// Behavior
-	"fire_rate"   									"2.7"
+	"fire_rate"   									"3.0"
 	"zoom_time_in"									"0.3"
 	"zoom_time_out"   								"0.28"
-	"zoom_fov"										"50"
+	"zoom_fov"										"55"
 	"reload_time" 									"1.9"
 	"reload_time_late1"								"0.82"
 	"reloadempty_time"								"2.53"
 	"reloadempty_time_late1"						"1.46"
 	"reloadempty_time_late2"						"0.79"
 	"holster_time"									"0.5"
-	"deploy_time" 									"1"
+	"deploy_time" 									"0.66"
 	"lower_time"  									"0.25"
 	"raise_time"  									"0.3"
 	"vortex_refire_behavior"  						"bullet"
@@ -389,7 +389,7 @@ WeaponData
 			"damage_near_distance"							"*0.9"
 			"damage_far_distance"							"*0.9"
 
-			"fire_sound_2"									"SG_Twin_B.Fire_Suppressed"
+			"fire_sound_2"									"Weapon_R1SG.Fire_Suppressed"
 
 			//"rumble"  									"4"
 			//"tracer_effect"   							"weapon_tracers_pistol"

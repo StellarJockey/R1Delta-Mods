@@ -1200,13 +1200,6 @@
     "falloffCurve"      "0"
     "clampVolume"       "0"
 
-	/*
-	"wave"				"weapons/shotgun/Wpn_Shotgun_1p_WpnFire_Reduced_6ch_01.wav"
-	"wave"				"weapons/shotgun/Wpn_Shotgun_1p_WpnFire_Reduced_6ch_02.wav"
-	"wave"				"weapons/shotgun/Wpn_Shotgun_1p_WpnFire_Reduced_6ch_03.wav"
-	"wave"				"weapons/shotgun/Wpn_Shotgun_1p_WpnFire_Reduced_6ch_04.wav"
-	"wave"				"weapons/shotgun/Wpn_Shotgun_1p_WpnFire_Reduced_6ch_05.wav"
-	*/
 	"wave"				"weapons/twinb/sawedoff_1.wav"
 	}
 
@@ -5318,15 +5311,15 @@
 }
 
 
-/////////////////
-// R1-S //
-/////////////////
+////////////////////
+// Beringer SM-12 //
+////////////////////
 
-"Weapon_R1_SMG.Fire"
+"Weapon_R1SG.Fire"
 {
 	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire,SFX_Weapons_Pilot_1P_Gunfire_Shotgun"
 	"volumescale"		"1"
-	"pitch"				"95,105"
+	"pitch"				"90,110"
 	"flags"				"layered"
 
 	"rndwave"
@@ -5351,7 +5344,7 @@
 
 	"rndwave"
 	{
-	"volume"			"3.0"
+	"volume"			"5.0"
 	"limit"				"1"
 	"startDistance"     "0"
     "peakDistance"      "0"
@@ -5361,7 +5354,8 @@
     "falloffCurve"      "0"
     "clampVolume"       "0"
 
-	"wave"				"weapons\r1_smg\xm1014-1.wav"
+	"wave"				"weapons\sm12\sm12_1.wav"
+	"wave"				"weapons\sm12\sm12_2.wav"
 	}
 
 
@@ -5406,8 +5400,9 @@
     "falloffCurve"      "0"
     "clampVolume"       "0"
 
-	"wave"				"weapons\r1_smg\xm1014-1.wav"
+	"wave"				"weapons\sm12\muzzle_m700_mono_distant.ogg"
 	}
+
 
 	"rndwave"
 	{
@@ -5425,13 +5420,123 @@
     "falloffCurve"      "0"
     "clampVolume"       "0"
 
-	"wave"				"weapons/r1_smg/xm1014-1-distant.wav"
-
+	"wave"				"weapons\sm12\muzzle_m700_mono_far.ogg"
 	}
 }
 
-"Weapon_R1SG_FirstDraw"
 
+"Weapon_R1SG.Fire_Suppressed"
+
+{
+
+	"volume"			"3.5"
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_SingleShot_Pilot_1P_Gunfire"
+	"pitch"				"90,110"
+	"flags"				"layered"
+
+
+	"rndwave"
+   	{
+	"limit"				"2"
+	"pitch"				"60"
+	"delay"				"50"
+
+	"startDistance"     		"0"
+ 	"peakDistance"     		"0"
+ 	"startCurve"       		"0"
+ 	"falloffStart"      		"20"
+ 	"falloffEnd"        		"30"
+ 	"falloffCurve"      		"0"
+ 	"clampVolume"       		"0"
+
+
+	"wave"				"weapons\sm12\saiga_silencer_stereo1.wav"
+	"wave"				"weapons\sm12\saiga_silencer_stereo2.wav"
+	"wave"				"weapons\sm12\saiga_silencer_stereo3.wav"
+	"wave"				"weapons\sm12\saiga_silencer_stereo4.wav"
+	}
+
+	"rndwave"
+   	{
+	"limit"				"2"
+	"pitch"				"100,120"
+	"volume"			"2.5,3.5"
+
+	"startDistance"     		"0"
+ 	"peakDistance"     		"0"
+ 	"startCurve"       		"0"
+ 	"falloffStart"      		"20"
+ 	"falloffEnd"        		"30"
+ 	"falloffCurve"      		"0"
+ 	"clampVolume"       		"0"
+
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_CenterMech_1ch_v1_01.wav"
+	}
+
+	"rndwave"
+	{
+	"volume"			"3"
+	"limit"				"1"
+	"startDistance"     "0"
+    "peakDistance"      "0"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "30"
+    "falloffCurve"      "0"
+    "clampVolume"       "0"
+		"channels"
+		{
+			"1"				"LFE,1"
+		}
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_LFEThump_1ch_v1_01.wav"
+	}
+
+	"rndwave"
+	{
+	"flags"				"spatialized"
+	"panwidth"			"45"
+	"folddownDistance"	"200"
+	"volume"			"3"
+	"pitch"				"170"
+	"limit"				"1"
+	"startDistance"     "0"
+   	"peakDistance"      "0"
+ 	"startCurve"        "0"
+ 	"falloffStart"      "20"
+	"falloffEnd"        "2000"
+	"falloffCurve"      "0"
+	"clampVolume"       "0"
+
+
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_LRKathump_2ch_v1_01.wav"
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_LRKathump_2ch_v1_04.wav"
+	}
+
+
+	"rndwave"
+	{
+	"volume"			"2"
+	"pitch"				"150,170"
+	"limit"				"1"
+	"flags"				"spatialized"
+	"panwidth"			"45"
+	"folddownDistance"	"200"
+
+	"startDistance"     "0"
+    "peakDistance"      "0"
+    "startCurve"        "0"
+    "falloffStart"      "20"
+    "falloffEnd"        "2000"
+    "falloffCurve"      "0"
+    "clampVolume"       "0"
+
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_LSRSSlapTail_2ch_v1_01.wav"
+	"wave"				"weapons/shotgun/Wpn_Shotgun_WpnFire_LSRSSlapTail_2ch_v1_02.wav"
+	}
+
+}
+
+"Weapon_R1SG_FirstDraw"
 {
 	"mixgroup"		"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Handling"
 	"volume"			"2"
@@ -5439,7 +5544,7 @@
 	"radius"			"400"
 	"rndwave"
 	{
-	"wave"				"weapons\r1_smg\ak47_boltpull_01.wav"
+	"wave"				"weapons\sm12\ak47_boltpull_01.wav"
 	}
 }
 
@@ -5452,7 +5557,7 @@
 	"radius"			"400"
 	"rndwave"
 	{
-	"wave"				"weapons\r1_smg\mag7_clipout.wav"
+	"wave"				"weapons\sm12\mag7_clipout.wav"
 
 	}
 }
@@ -5466,7 +5571,7 @@
 	"radius"			"400"
 	"rndwave"
 	{
-	"wave"				"weapons\r1_smg\m4a1_silencer_boltback.wav"
+	"wave"				"weapons\sm12\m4a1_silencer_boltback.wav"
 	}
 }
 
@@ -5478,6 +5583,6 @@
 	"radius"			"400"
 	"rndwave"
 	{
-	"wave"				"weapons\r1_smg\galil_boltforward.wav"
+	"wave"				"weapons\sm12\galil_boltforward.wav"
 	}
 }
