@@ -2,7 +2,7 @@
 {
 	"$surfaceprop"	"metal"
 
-	"$basetexture" "models\weapons\titan_minigun\titan_minigun_charge_col"
+	"$basetexture" "models\weapons\titan_minigun\titan_minigun_charge_col_2"
 	"$texture2" "effects\laserplane_atmosphere"
 
 	$allowoverbright 1
