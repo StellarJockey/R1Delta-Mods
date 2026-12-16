@@ -219,7 +219,7 @@ function MapButton_Focused( button )
 			mp_sandtrap = "Midas, desert moon of Cybele\nBeyond the Frontier's established shipping lanes, this facility holds deep reservoirs of unrefined fuel. This fuel creates a negative energy density that satisfies the Einstein-Alcubierre metric, allowing for faster-than-light travel.",
 			
 			mp_box = "Bish's Personal Computer, MCS Annapolis\nHammond Robotics' \"Dev-Box\" Environment was an early proof of concept for using VR in combat simulations. It is now used for debugging and stress testing new features.",
-			mp_nest2 = "Planet Meridian, Everglades System\nFollowing a massive data breach, IMC operatives must infiltrate one of their own facilities to destroy critical information related to Project PERISCOPE before it can be leaked.",
+			mp_nest2 = "Planet Galen, Omaha System\nFollowing a massive data breach, IMC operatives must infiltrate one of their own facilities to destroy critical information related to Project PERISCOPE before it can be leaked.",
 			mp_mia = "Southern continent, Planet Demeter\nA group of IMC and Militia forces make their last stand near the crash site of the IMS Rubicon. After escaping the explosion, both are now stranded in the Demeter system, knowing full well that rescue isn't coming...",
 			mp_npe = "MCS Alexandria, en route to Horizon Station\nSimulation Training Pods are used for Pilot certification exams, though many have been cracked and distributed by criminal networks. Remember, piracy is a crime.",
 
