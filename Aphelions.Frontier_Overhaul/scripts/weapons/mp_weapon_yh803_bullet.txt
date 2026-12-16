@@ -143,9 +143,15 @@ WeaponData
 	{
 		"gunship_dmg"
 		{
+			"damage_near_distance"						"1500"
+			"damage_far_distance" 						"3000"
+			"damage_near_value"   						"35"
+			"damage_far_value"							"30"
+			"damage_near_value_titanarmor"				"50"
+			"damage_far_value_titanarmor" 				"40"
+
 			"npc_damage_near_distance"						"1500"
 			"npc_damage_far_distance" 						"3000"
-
 			"npc_damage_near_value"   						"35"
 			"npc_damage_far_value"							"30"
 			"npc_damage_near_value_titanarmor"				"50"
@@ -158,9 +164,15 @@ WeaponData
 		}
 		"combat_drone_dmg"
 		{
+			"damage_near_distance"						"1500"
+			"damage_far_distance" 						"2500"
+			"damage_near_value"   						"30"
+			"damage_far_value"							"20"
+			"damage_near_value_titanarmor"				"15"
+			"damage_far_value_titanarmor" 				"15"
+
 			"npc_damage_near_distance"						"1500"
 			"npc_damage_far_distance" 						"2500"
-
 			"npc_damage_near_value"   						"30"
 			"npc_damage_far_value"							"20"
 			"npc_damage_near_value_titanarmor"				"15"

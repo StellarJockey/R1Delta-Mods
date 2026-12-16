@@ -13,7 +13,7 @@ function Skull_Pierce_Damage( victim, damageInfo )
 	if ( !IsValid( victim ) )
 		return
 
-	if ( !victim.IsPlayer() && !victim.IsSoldier() && !victim.IsSpectre() )
+	if ( !victim.IsHumanSized() )
 		return
 
 	if ( !( damageInfo.GetCustomDamageType() & DF_HEADSHOT ) )
