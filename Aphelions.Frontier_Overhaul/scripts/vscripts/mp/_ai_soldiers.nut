@@ -872,13 +872,20 @@ function GetWeaponModel( weapon )
 	switch( weapon )
 	{
 		case "mp_weapon_rspn101":
-			return "models/weapons/rspn101/r101_ab_01.mdl"//"models/weapons/rspn101/w_rspn101.mdl" --> this is the one I want to spawn, but I get a vague code error when I try
-			break
+			return "models/weapons/rspn101/r101_ab_01.mdl"
 
-		default:
-			Assert( 0, "weapon: " + weapon + " not handled to return a model" )
-			break
+		case "mp_weapon_hemlok":
+			return "models/weapons/m1a1_hemlok/w_hemlok.mdl"
+
+		case "mp_weapon_lmg":
+			return "models/weapons/lmg_hemlok/w_lmg_hemlok.mdl"
+
+		case "mp_weapon_shotgun":
+			return "models/weapons/w1128/w_w1128.mdl"
 	}
+
+	// never return null, these are prop-only guns for skits
+	return "models/weapons/rspn101/r101_ab_01.mdl"
 }
 
 function SpawnGruntLight( team, squadName, origin, angles, alert = true, weapon = null )
