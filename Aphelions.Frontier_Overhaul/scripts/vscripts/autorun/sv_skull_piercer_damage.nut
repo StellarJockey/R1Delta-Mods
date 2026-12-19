@@ -8,6 +8,9 @@ function main()
 	AddDamageCallback( "npc_spectre", Skull_Pierce_Damage )
 }
 
+// You can't change the headshot damage scale via a weapon mod
+// So you have to intercept it via a damage callback ...which is really dumb
+
 function Skull_Pierce_Damage( victim, damageInfo )
 {
 	if ( !IsValid( victim ) )

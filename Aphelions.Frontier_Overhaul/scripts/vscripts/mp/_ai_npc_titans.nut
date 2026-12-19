@@ -246,6 +246,7 @@ function NPCPilotEmbarkTitan( pilot, title, titan )
     pilot.DisableBehavior( "Follow" )
 	pilot.AllowFlee( false )
     pilot.SetInvulnerable()
+	pilot.s.isWaitingforTitan <- true
 
     // A pilot can still be mid-traverse (ledge climb / jump) when told to embark.
     // Scripted anims are rejected during a traverse, so let it finish first.
@@ -1750,6 +1751,7 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 	pilot.SetInvulnerable()
 	pilot.NotSolid()
 	pilot.SetVelocity( velocity )
+	thread PlayAnimGravity( pilot, "Jump_float_MP" )
 
 	thread FakeEject_NPC_PilotLanding( pilot )
 	thread ClearGooser( pilot )
@@ -1784,6 +1786,10 @@ function ClearGooser( pilot )
 
 	while ( IsValid( pilot ) && !pilot.IsOnGround() )
 		wait 0.1
+
+	pilot.Anim_Stop()
+	pilot.EnableBehavior( "Assault" )
+	pilot.EnableBehavior( "Follow" )
 
 	if ( IsValid( pilot ) && "pilotEjecting" in pilot.s )
 		pilot.s.pilotEjecting <- false

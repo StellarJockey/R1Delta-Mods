@@ -18,8 +18,11 @@ EVA-8 SHOTGUN:
 * Added a Full-Auto mod (fire rate is a bit slower than the Burn Card version)
 * Added a Pump-Action mod that does more damage with higher range but with a slower fire rate
 
-R1-S BURRELL SMG:
-* Restored cut SMG version of the R101. Still experimenting with its role and numbers
+Beringer SM-12:
+* There was a cut SMG version of the R101 in the game files
+* We already have plenty of SMGs, and its design was very low quality
+* So I upscaled its base texture and gave it a complete redeisgn by hand
+* It has now been remade as an automatic shotgun, like a Frontier Saiga-12K
 
 M-18 VOLT SMG:
 * Added the Volt SMG from Titanfall 2

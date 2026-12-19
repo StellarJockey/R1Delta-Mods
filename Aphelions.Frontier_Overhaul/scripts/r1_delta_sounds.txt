@@ -3940,7 +3940,7 @@
 	{
 	"volume"				"1"
 	"pitch"					"95,105"
-	"limit"					"2"
+	"limit"					"1"
 	"delay"					"20"
 		"channels"
 		{
@@ -3961,7 +3961,7 @@
 	"rndwave"
 	{
 	"volume"				"3.5"
-	"pitch"					"95,105"
+	"pitch"					"150"
 	"limit"					"1"
 
 	"startDistance"     		"0"
@@ -3977,9 +3977,9 @@
 
 	"rndwave"
 	{
-	"volume"				"5"
+	"volume"				"3"
 	"pitch"					"125,145"
-	"limit"					"1"
+	"limit"					"2"
 	"delay"					"10"
 
 	"startDistance"     		"0"
@@ -3990,17 +3990,16 @@
  	"falloffCurve"      		"0"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Close_2ch_v2_01.wav"
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Close_2ch_v2_02.wav"
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Close_2ch_v2_05.wav"
-
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_01.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_02.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_05.wav"
 	}
 
 	"rndwave"
 	{
 	"volume"				"1"
 	"pitch"					"80,105"
-	"limit"					"1"
+	"limit"					"2"
 	"delay"					"100"
 
 	"startDistance"     		"0"
@@ -4019,10 +4018,10 @@
 
 	"rndwave"
 	{
-	"volume"				"3"
+	"volume"				"2"
 	"pitch"					"95,110"
-	"limit"					"1"
-	"delay"					"0"
+	"limit"					"2"
+	"delay"					"100"
 	"flags"					"spatialized"
 	"panWidth"				"45"
 	"folddownDistance"		"200"
@@ -4035,8 +4034,8 @@
  	"falloffCurve"      		"5"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_03.wav"
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_06.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_03.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_06.wav"
 
 	}
 
@@ -4044,8 +4043,8 @@
 	{
 	"volume"				"2"
 	"pitch"					"95,110"
-	"limit"					"1"
-	"delay"					"0"
+	"limit"					"2"
+	"delay"					"100"
 	"flags"					"spatialized"
 	"panWidth"				"45"
 	"folddownDistance"		"200"
@@ -4058,8 +4057,8 @@
  	"falloffCurve"      		"6"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_03.wav"
-		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_06.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_03.wav"
+		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_06.wav"
 
 	}
 
@@ -4067,8 +4066,8 @@
 	{
 	"volume"				"3"
 	"pitch"					"95,110"
-	"limit"					"1"
-	"delay"					"0"
+	"limit"					"2"
+	"delay"					"100"
 	"flags"					"spatialized"
 	"panWidth"				"45"
 	"folddownDistance"		"200"

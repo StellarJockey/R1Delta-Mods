@@ -59,6 +59,8 @@ function main()
 	// Per-drone kill records, used by _score.nut to credit kills (and Attrition) even after the entity is gone
 	level.combatDroneRecords <- []
 
+	AddDamageCallback( "prop_dynamic", CombatDrone_TookDamage )
+
 	Globalize( SpawnAI_Combat_Drone )
 	Globalize( AI_Combat_Drone_CanTarget )
 	Globalize( AI_Combat_Drone_SelectTarget )
@@ -105,7 +107,6 @@ function SpawnAI_Combat_Drone( team, origin, angles = Vector( 0, 0, 0 ), squadna
 
 	// These keys enable the global search drone damage handling (fake health, crashing, etc.)
 	drone.s.searchShipMover <- mover
-	drone.s.isSearchDrone <- true
 	drone.s.fakeHealth <- health
 	drone.s.fakeMaxHealth <- health
 	drone.s.isHidden <- false
@@ -287,6 +288,9 @@ function AI_Combat_Drone_CanTarget( drone, target )
 	if ( !IsValid( target ) || !IsAlive( target ) )
 		return false
 
+	if ( "isHologram" in target.s )
+		return false
+		
 	if ( AI_IsCombatDrone( target ) )
 		return true
 
@@ -767,4 +771,95 @@ function AI_Combat_Drone_DestroyMoverLater( drone, mover )
 
 	if ( IsValid( mover ) )
 		mover.Destroy()
+}
+
+function CombatDrone_TookDamage( ship, damageInfo )
+{
+	if ( !( "combatDrone" in ship.s ) )
+		return
+
+	if ( ship.s.fakeHealth <= 0 )
+		return
+
+	local attacker = damageInfo.GetAttacker()
+	if ( IsValid( attacker ) && IsPlayer( attacker ) && IsAlive( attacker ) )
+		attacker.NotifyDidDamage( ship, damageInfo.GetHitBox(), damageInfo.GetDamagePosition(), damageInfo.GetCustomDamageType(), damageInfo.GetDamage(), damageInfo.GetDamageFlags(), damageInfo.GetHitGroup(), damageInfo.GetWeapon(), damageInfo.GetDistFromAttackOrigin() )
+
+
+	local damageAmount = damageInfo.GetDamage()
+
+	// calculate build time credit
+	if ( IsValid( attacker) && attacker.IsPlayer() )
+	{
+		local timerCredit = CalculateBuildTimeCredit( attacker, ship, damageAmount, ship.s.fakeHealth, ship.s.fakeMaxHealth, "cloak_drone_kill_credit", 9 )
+		if ( timerCredit )
+			DecrementBuildTimer( attacker, timerCredit )
+	}
+
+	ship.s.fakeHealth -= damageAmount
+
+	// Smoke effect
+	if ( !( "smokeEffect" in ship.s ) && ship.s.fakeHealth <= ship.s.fakeMaxHealth * 0.8 )
+	{
+		ship.s.smokeEffect <- CreateEntity( "info_particle_system" )
+		ship.s.smokeEffect.SetOrigin( ship.GetOrigin() + Vector( 0, 0, 40 ) )
+		ship.s.smokeEffect.SetAngles( Vector( 0, 0, 0 ) )
+		ship.s.smokeEffect.kv.effect_name = "P_drone_dam_smoke"
+		ship.s.smokeEffect.kv.start_active = 1
+		DispatchSpawn( ship.s.smokeEffect, false )
+		ship.s.smokeEffect.SetParent( ship, "", true, 0 )
+	}
+
+	//printt( "SEARCH DRONE TOOK", damageAmount, "DAMAGE. NEW HEALTH:", ship.s.fakeHealth )
+	if ( ship.s.fakeHealth <= 0 )
+	{
+		Assert( "searchShipMover" in ship.s )
+		local mover = ship.s.searchShipMover
+		Assert( IsValid( mover ) )
+
+		local shipTeam = ship.GetTeam()
+
+		thread AI_Combat_Drone_Explode( mover, ship )
+
+		// Give points to player for killing it
+
+		if ( IsValid( attacker ) && IsPlayer( attacker ) )
+		{
+			// Combat drones belong to a team: any enemy player gets credit, on either side
+			if ( attacker.GetTeam() != shipTeam )
+				AddCombatDroneKillScore( attacker )
+		}
+
+		else if ( IsValid( attacker ) && attacker.IsNPC() )
+		{
+			// NPC kill (spectre, grunt, Titan): credit the owning player if there is one, else team only
+			local scorer = GetPlayerFromEntity( attacker )
+			if ( !IsValid( scorer ) )
+				scorer = attacker
+
+			if ( scorer.GetTeam() != shipTeam )
+				AddCombatDroneKillScore( scorer )
+		}
+	}
+}
+
+function AI_Combat_Drone_Explode( mover, drone )
+{
+	local explosion = CreateEntity( "info_particle_system" )
+	explosion.SetOrigin( drone.GetWorldSpaceCenter() )
+	explosion.SetAngles( drone.GetAngles() )
+	explosion.kv.effect_name = "P_drone_exp_md"
+	explosion.kv.start_active = 1
+	DispatchSpawn( explosion, false )
+	explosion.Kill( 3 )
+
+	EmitSoundAtPosition( drone.GetOrigin(), "AngelCity_Scr_DroneExplodes" )
+
+	if ( "smokeEffect" in drone.s )
+		drone.s.smokeEffect.Kill()
+
+	if ( IsValid( mover ) )
+		mover.Destroy()
+	if ( IsValid( drone ) )
+		drone.Destroy()
 }

@@ -318,6 +318,9 @@ function AI_GunshipCanTarget( gunship, target )
 {
 	if ( !IsValid( target ) || !IsAlive( target ) )
 		return false
+	
+	if ( "isHologram" in target.s )
+		return false
 
 	// Enemy gunships fly high above the map, so a line of sight from our origin
 	// is unreliable (terrain, our own turrets/mover). They are always fair game.

@@ -234,14 +234,19 @@ function GetHologramWeaponName( player )
 		case "mp_weapon_dmr":
 		case "mp_weapon_sniper":
 		case "mp_weapon_g2":
+
 		case "mp_weapon_sr_valkyrie":
-		case "mp_weapon_mega9":
+		case "mp_weapon_sm12":
+		case "mp_weapon_flatline":
+		case "mp_weapon_volt":
+		case "mp_weapon_pdw":
+		case "mp_weapon_bow":
 		
 		case "mp_weapon_semipistol":
 		case "mp_weapon_autopistol":
 		case "mp_weapon_wingman":
 		case "mp_weapon_twinb_shotgun":
-		case "mp_weapon_mega8":
+		case "mp_weapon_wingman_elite":
 		
 			return name
 	}
@@ -280,7 +285,6 @@ function HologramKill( hologram )
 	hologram.SetTitle( "" )
 
 	EmitSoundAtPosition( hologram.GetOrigin(), "Object_Dissolve" )
-	// your unique hologram FX here
 
 	hologram.Dissolve( ENTITY_DISSOLVE_CHAR, Vector( 0, 0, 0 ), 0 )
 	wait 1.0

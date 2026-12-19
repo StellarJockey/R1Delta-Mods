@@ -8,6 +8,7 @@ function main()
 	AddDamageCallback( "player", EnhancedParkourBuff_OnDamage )
 }
 
+// FO: Enhanced Parkour Kit grants a 50% damage debuff when parkour-ing
 function EnhancedParkourBuff_OnDamage( player, damageInfo )
 {
 	if ( !IsValid( player ) || !player.IsPlayer() )
@@ -18,10 +19,11 @@ function EnhancedParkourBuff_OnDamage( player, damageInfo )
 	     ( player.IsWallRunning() || player.IsDoubleJumping() || player.IsWallHanging() || player.IsZiplining() ) )
 	{
 		local damage = damageInfo.GetDamage()
-		damageInfo.SetDamage( damage * 0.5 ) // 50% damage reduction
+		damageInfo.SetDamage( damage * 0.5 )
 	}
 }
 
+// Nacho's original wallrun file
 function WallrunOnehanded_Playing()
 {
 	thread WallrunOnehanded_Think()

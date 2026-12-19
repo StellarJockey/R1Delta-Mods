@@ -370,7 +370,7 @@ function CreateAllBurnCards()
 	const flatline_desc = 		"Replace Primary Weapon with a more lethal V-47 Flatline."
 	const bow_desc = 			"Replace Primary Weapon with a fully kitted Bocek Compound Bow."
 	const pdw_desc = 			"Replace Primary Weapon with a full-auto, rapid-fire Prowler PDW."
-	const sm12_desc = 		"Replace Primary Weapon with a more lethal Beringer SM-12."
+	const sm12_desc = 			"Replace Primary Weapon with a more lethal Beringer SM-12."
 
 	const throwing_knife_desc =     "Replace Ordnance Weapon with infinite throwing knives."
 	const smoke_gren_desc =		    "Replace Ordnance Weapon with infinite, more lethal Electric Smoke Grenades."
@@ -385,7 +385,7 @@ function CreateAllBurnCards()
 	const flatline_flavor =  "\"I promised you a solution that would work. I did not say it would be aesthetically pleasing.\""
 	const bow_flavor = 		 "\"Poaching is typically unethical.\""
 	const pdw_flavor =		 "\"Say hello to my little friend.\""
-	const sm12_flavor =	 "\"Yes, I believe that will do.\""
+	const sm12_flavor =	 	 "\"Yes, I believe that will do.\""
 
 	const chargecannon_flavor =		"\"To avoid long-term eye damage, do not look directly into the beam.\""
 	const minigun_flavor = 			"\"A threat in that direction? Solid copy. Removing that direction.\""

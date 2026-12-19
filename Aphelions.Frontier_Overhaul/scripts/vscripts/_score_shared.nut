@@ -1624,12 +1624,12 @@ function InitScoreEvents()
 	event.SetXPType( XP_TYPE.EPILOGUE_KILL_ALL )
 
 	event = cScoreEvent( "KilledStraton" )
-	event.SetPointValue( POINTVALUE_KILLED_DOGFIGHTER )
+	event.SetPointValue( POINTVALUE_KILLED_GUNSHIP )
 	event.SetSplashText( "#SCORE_EVENT_DESTROYED_PHANTOM" )
 	event.SetXPType( XP_TYPE.DROPSHIP_KILL )
 
 	event = cScoreEvent( "KilledHornet" )
-	event.SetPointValue( POINTVALUE_KILLED_DOGFIGHTER )
+	event.SetPointValue( POINTVALUE_KILLED_GUNSHIP )
 	event.SetSplashText( "#SCORE_EVENT_DESTROYED_HORNET" )
 	event.SetXPType( XP_TYPE.DROPSHIP_KILL )
 

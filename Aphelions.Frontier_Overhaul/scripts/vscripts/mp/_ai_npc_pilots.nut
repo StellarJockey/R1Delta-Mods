@@ -15,7 +15,7 @@ const NPC_TAC_COVER_CHANCE    = 0.35   // 35% roll each time the pilot is "spott
 const NPC_TAC_COVER_RADIUS    = 160
 const NPC_TAC_COVER_HEALTH    = 32000
 const NPC_TAC_HOLO_DURATION   = 10.0
-const NPC_TAC_BASE_MOVESPEED  = 1.20
+const NPC_TAC_BASE_MOVESPEED  = 1.15
 
 // ---- NPC pilot necksnap executions ----
 const NPC_EXEC_CHECK_INTERVAL = 0.2
@@ -436,18 +436,17 @@ Globalize( GhostCloak )
 // 1-in-5: cloak / stim / cover / hologram / nothing
 function AssignNPCPilotTacAbility( npc )
 {
-	local abilities = ["cloakPilot", "stimPilot", "coverPilot", "hologramPilot"]
-	local choice = RandomInt( 5 )
-	
-	if ( choice >= 4 )
-		return // null: no ability, no watcher thread
+	local abilities = [ "cloak", "stim", "cover", "hologram" ]
+	local choice = RandomInt( 5 ) // the 5th slot means no ability, and no watcher thread
+	if ( choice >= abilities.len() )
+		return
 
-	npc.s[abilities[choice]] <- true
+	npc.s.tacAbility <- abilities[choice]
 	npc.s.tacNextUseTime <- Time() + RandomFloat( 3.0, 6.0 )
 	thread NPCPilotTacThink( npc )
 }
 
-// Watches for "I've got an enemy and we can see each other" and fires the ability
+// Fires the ability when the pilot has an enemy in range and line of sight
 function NPCPilotTacThink( npc )
 {
 	npc.EndSignal( "OnDeath" )
@@ -461,60 +460,99 @@ function NPCPilotTacThink( npc )
 			continue
 
 		local enemy = npc.GetEnemy()
-		if ( !IsValid( enemy ) || !IsAlive( enemy ) )
+		if ( !IsValid( enemy ) || !IsAlive( enemy ) || !npc.CanSee( enemy ) )
 			continue
 		if ( Distance( npc.GetOrigin(), enemy.GetOrigin() ) > NPC_TAC_TRIGGER_RANGE )
 			continue
-		if ( !npc.CanSee( enemy ) )
-			continue
-
+	
 		UseNPCPilotTacAbility( npc )
 	}
 }
 
-// Starts the ability (threads the long stuff) and sets the next-use time
+// Starts the ability (threading the long parts) and sets the next-use time
 function UseNPCPilotTacAbility( npc )
 {
-	local enemy = npc.GetEnemy()
-	local duration = 0.0
+	if ( !( "tacAbility" in npc.s ) )
+		return
 
-	if ( "cloakPilot" in npc.s )
+	local enemy = npc.GetEnemy()
+	local duration
+
+	switch ( npc.s.tacAbility )
 	{
-		if ( RandomFloat( 0.0, 1.0 ) > NPC_TAC_CLOAK_CHANCE )
-		{
-			npc.s.tacNextUseTime = Time() + 2.0 // failed the roll, try again soon
-			return
-		}
-		duration = RandomFloat( 3.5, NPC_TAC_CLOAK_DURATION )
-		thread NPCPilotCloak( npc, enemy, duration )
+		case "cloak":
+			if ( RandomFloat( 0.0, 1.0 ) > NPC_TAC_CLOAK_CHANCE )
+			{
+				npc.s.tacNextUseTime = Time() + 2.0   // failed the roll, try again soon
+				return
+			}
+			duration = RandomFloat( 3.5, NPC_TAC_CLOAK_DURATION )
+			thread NPCPilotCloak( npc, enemy, duration )
+			break
+
+		case "stim":
+			duration = NPC_TAC_STIM_DURATION
+			thread NPCPilotStim( npc, enemy, duration )
+			break
+
+		case "cover":
+			if ( !npc.IsOnGround() )
+			{
+				npc.s.tacNextUseTime = Time() + 1.0   // can't deploy mid-air, check again shortly
+				return
+			}
+			if ( RandomFloat( 0.0, 1.0 ) > NPC_TAC_COVER_CHANCE )
+			{
+				npc.s.tacNextUseTime = Time() + NPC_TAC_COVER_LIFETIME + NPC_TAC_COOLDOWN   // skipped: full cooldown
+				return
+			}
+			duration = NPC_TAC_COVER_LIFETIME
+			thread NPCPilotDeployCover( npc, duration )
+			break
+
+		case "hologram":
+			duration = NPC_TAC_HOLO_DURATION
+			thread NPCPilotHologram( npc, duration )
+			break
 	}
-	else if ( "stimPilot" in npc.s )
-	{
-		duration = NPC_TAC_STIM_DURATION
-		thread NPCPilotStim( npc, enemy, duration )
-	}
-	else if ( "coverPilot" in npc.s )
-	{
-		if ( RandomFloat( 0.0, 1.0 ) > NPC_TAC_COVER_CHANCE )
-		{
-			// skipped: wait out a full cooldown before rolling again
-			npc.s.tacNextUseTime = Time() + NPC_TAC_COVER_LIFETIME + NPC_TAC_COOLDOWN
-			return
-		}
-		duration = NPC_TAC_COVER_LIFETIME
-		thread NPCPilotDeployCover( npc, duration )
-	}
-	else if ( "hologramPilot" in npc.s )
-	{
-		duration = NPC_TAC_HOLO_DURATION
-		// hologram copies the pilot while still visible, then the pilot cloaks
-		thread StartHologram( npc, duration )
-		thread NPCPilotHologramWatch( npc, duration )
-		thread NPCPilotHologramCloak( npc )
-	}
-	else return
 
 	npc.s.tacNextUseTime = Time() + duration + NPC_TAC_COOLDOWN
+}
+
+// Sends the pilot to a spot away from the enemy. Returns the assault ent (caller kills it) or null.
+function NPCPilotTacRelocate( npc, enemy )
+{
+	if ( !IsValid( enemy ) )
+		return null
+
+	local origin = npc.GetOrigin()
+	local awayYaw = VectorToAngles( origin - enemy.GetOrigin() ).y
+	local pos = FindNPCNavPoint( origin, awayYaw, 70, 400, 800, 250 )
+	if ( pos == null )
+		return null
+
+	local assaultEnt = CreateStrictAssaultEnt( pos, null, 64 )
+	npc.AssaultPointEnt( assaultEnt )
+	return assaultEnt
+}
+
+// Random walkable point roughly baseYaw +/- spread from origin, at least minMove away from it
+function FindNPCNavPoint( origin, baseYaw, spread, minDist, maxDist, minMove )
+{
+	for ( local i = 0; i < 6; i++ )
+	{
+		local ang = Vector( 0, baseYaw + RandomFloat( -spread, spread ), 0 )
+		local target = origin + ang.AnglesToForward() * RandomFloat( minDist, maxDist )
+
+		local node = GetNearestNodeToPos( target )
+		if ( node == null || node < 0 )
+			continue
+
+		local pos = GetNodePos( node, HULL_HUMAN )
+		if ( Distance( pos, target ) <= 150 && Distance( pos, origin ) >= minMove )
+			return pos
+	}
+	return null
 }
 
 function NPCPilotCloak( npc, enemy, duration )
@@ -522,72 +560,18 @@ function NPCPilotCloak( npc, enemy, duration )
 	npc.EndSignal( "OnDeath" )
 	npc.EndSignal( "OnDestroy" )
 
-	// relocate away from the enemy while cloaked (same approach as stim)
-	local assaultEnt = null
-	if ( IsValid( enemy ) )
-	{
-		local pos = FindNPCTacRelocationPoint( npc, enemy )
-		if ( pos != null )
-			assaultEnt = CreateStrictAssaultEnt( pos, null, 64 )
-	}
+	local assaultEnt = NPCPilotTacRelocate( npc, enemy )
 
 	OnThreadEnd( function() : ( npc, assaultEnt )
 	{
-		if ( IsValid( assaultEnt ) ) assaultEnt.Kill()
-		if ( IsValid( npc ) && IsAlive( npc ) && "tacCloaked" in npc.s && npc.s.tacCloaked )
-		{
+		if ( IsValid( assaultEnt ) )
+			assaultEnt.Kill()
+		if ( IsValid( npc ) && IsAlive( npc ) )
 			SniperDeCloak( npc )
-			npc.s.tacCloaked = false
-		}
 	})
 
 	SniperCloak( npc )
-	npc.s.tacCloaked <- true
-	if ( assaultEnt != null )
-		npc.AssaultPointEnt( assaultEnt )
-
 	wait duration
-}
-
-// Kills the pilot's hologram when the pilot dies/is destroyed (or when its time is up).
-function NPCPilotHologramWatch( npc, duration )
-{
-	local hologram = "hologram" in npc.s ? npc.s.hologram : null
-	if ( !IsValid( hologram ) )
-		return
-
-	npc.EndSignal( "OnDeath" )
-	npc.EndSignal( "OnDestroy" )
-
-	OnThreadEnd( function() : ( hologram )
-	{
-		if ( IsValid( hologram ) )
-			thread HologramKill( hologram )
-	})
-
-	wait duration + 0.5
-}
-
-// Same timing the player hologram uses: fade in 1.0, hold 3.0, fade out 1.0
-function NPCPilotHologramCloak( npc )
-{
-	npc.EndSignal( "OnDeath" )
-	npc.EndSignal( "OnDestroy" )
-
-	OnThreadEnd( function() : ( npc )
-	{
-		if ( IsValid( npc ) && IsAlive( npc ) && "tacCloaked" in npc.s && npc.s.tacCloaked )
-		{
-			SniperDeCloak( npc )
-			npc.s.tacCloaked = false
-		}
-	})
-
-	SniperCloak( npc )
-	npc.s.tacCloaked <- true
-	npc.SetCloakDuration( 1.0, 3.0, 1.0 )
-
-	wait 5.0
 }
 
 function NPCPilotStim( npc, enemy, duration )
@@ -595,60 +579,55 @@ function NPCPilotStim( npc, enemy, duration )
 	npc.EndSignal( "OnDeath" )
 	npc.EndSignal( "OnDestroy" )
 
-	local baseSpeed = NPC_TAC_BASE_MOVESPEED
-	local assaultEnt = null
-	if ( IsValid( enemy ) )
-	{
-		local pos = FindNPCTacRelocationPoint( npc, enemy )
-		if ( pos != null )
-			assaultEnt = CreateStrictAssaultEnt( pos, null, 64 )
-	}
+	local assaultEnt = NPCPilotTacRelocate( npc, enemy )
 
-	OnThreadEnd( function() : ( npc, assaultEnt, baseSpeed )
+	OnThreadEnd( function() : ( npc, assaultEnt )
 	{
-		if ( IsValid( assaultEnt ) ) assaultEnt.Kill()
-		if ( IsValid( npc ) ) npc.SetMoveSpeedScale( baseSpeed )
+		if ( IsValid( assaultEnt ) )
+			assaultEnt.Kill()
+		if ( IsValid( npc ) )
+			npc.SetMoveSpeedScale( NPC_TAC_BASE_MOVESPEED )
 	})
 
-	npc.SetMoveSpeedScale( baseSpeed * NPC_TAC_STIM_SPEED )
-	if ( assaultEnt != null )
-		npc.AssaultPointEnt( assaultEnt )
+	npc.SetMoveSpeedScale( NPC_TAC_BASE_MOVESPEED * NPC_TAC_STIM_SPEED )
 
 	local endTime = Time() + duration
 	while ( Time() < endTime )
 	{
-		local maxHealth = npc.GetMaxHealth()
-		if ( npc.GetHealth() < maxHealth ) npc.SetHealth( maxHealth )
+		npc.SetHealth( npc.GetMaxHealth() )
 		wait NPC_TAC_STIM_TICK
 	}
 }
 
-function FindNPCTacRelocationPoint( npc, enemy )
+// The hologram copies the pilot while still visible, then the pilot cloaks.
+// Cloak timing matches the player hologram: fade in 1.0, hold 3.0, fade out 1.0.
+function NPCPilotHologram( npc, duration )
 {
-	local origin = npc.GetOrigin()
-	local awayAngles = VectorToAngles( origin - enemy.GetOrigin() )
+	npc.EndSignal( "OnDeath" )
+	npc.EndSignal( "OnDestroy" )
 
-	for ( local i = 0; i < 6; i++ )
+	thread StartHologram( npc, duration )
+	local hologram = "hologram" in npc.s ? npc.s.hologram : null
+
+	OnThreadEnd( function() : ( hologram )
 	{
-		local ang = Vector( 0, awayAngles.y + RandomFloat( -70, 70 ), 0 )
-		local target = origin + ang.AnglesToForward() * RandomFloat( 400, 800 )
+		if ( IsValid( hologram ) )
+			thread HologramKill( hologram )
+	})
 
-		local node = GetNearestNodeToPos( target )
-		if ( node == null || node < 0 )
-			continue
+	local cloakTime = 5.0
+	SniperCloak( npc )
+	npc.SetCloakDuration( 1.0, 3.0, 1.0 )
+	wait cloakTime
+	SniperDeCloak( npc )
 
-		local pos = GetNodePos( node, HULL_HUMAN )
-		if ( Distance( pos, target ) > 150 || Distance( pos, origin ) < 250 )
-			continue
-
-		return pos
-	}
-	return null
+	wait duration + 0.5 - cloakTime
 }
 
-// Mine-less version of ProximityMineSpawnShield (mp_ability_deployable_cover.nut): same entities,
+// Mine-less version of ProximityMineSpawnShield (mp_ability_deployable_cover.nut): same entities, no mine.
 function NPCPilotDeployCover( npc, lifetime )
 {
+	npc.EndSignal( "OnDeath" )
 	npc.EndSignal( "OnDestroy" )
 
 	local origin = npc.GetOrigin()
@@ -670,8 +649,6 @@ function NPCPilotDeployCover( npc, lifetime )
 	blocker.kv.CollisionGroup = 21   // blocks bullets/projectiles, not players or AI
 	blocker.SetOrigin( origin )
 	blocker.SetAngles( angles )
-	if ( npc.IsPlayer() )
-		blocker.SetBossPlayer( npc )   // only valid on players
 	DispatchSpawn( blocker )
 	blocker.Hide()
 
@@ -686,11 +663,10 @@ function NPCPilotDeployCover( npc, lifetime )
 	cpoint.SetOrigin( origin )
 	DispatchSpawn( cpoint, false )
 
-	local fxname = typeof( FX_SPECTRE_BUBBLESHIELD ) != "null" ? FX_SPECTRE_BUBBLESHIELD : "wpn_laser_blink"
 	local particleSystem = CreateEntity( "info_particle_system" )
 	particleSystem.kv.start_active = 1
 	particleSystem.kv.VisibilityFlags = 7
-	particleSystem.kv.effect_name = fxname
+	particleSystem.kv.effect_name = FX_SPECTRE_BUBBLESHIELD
 	particleSystem.SetName( UniqueString() )
 	particleSystem.SetOrigin( origin )
 	DispatchSpawn( particleSystem, false )
@@ -724,17 +700,10 @@ function NPCPilotDeployCover( npc, lifetime )
 			blocker.Kill()
 	})
 
-	local elapsed = 0.0
-	while ( elapsed < lifetime )
-	{
+	// lasts until the lifetime is up, the shield breaks, or the owner dies (EndSignal)
+	local endTime = Time() + lifetime
+	while ( Time() < endTime && IsValid( vortexSphere ) && vortexSphere.GetHealth() > 0 )
 		wait 0.25
-		elapsed += 0.25
-
-		if ( !IsValid( vortexSphere ) || vortexSphere.GetHealth() <= 0 )
-			return   // shield broke
-		if ( !IsValid( npc ) || !IsAlive( npc ) )
-			return   // owner died
-	}
 }
 
 
@@ -773,7 +742,7 @@ function NPCPilotExecutionThink( npc )
 			if ( !IsValid( enemy ) || !IsAlive( enemy ) || enemy == npc )
 				continue
 
-			if ( !enemy.IsNPC() || enemy.GetBodyType() != "human" )
+			if ( !enemy.IsHumanSized() )
 				continue
 
 			if ( NPCTriesExecutionMelee( npc, enemy ) )
@@ -800,6 +769,13 @@ function NPCPilotRoamThink( npc )
 	{
 		wait RandomFloat( 2.0, 6.0 )
 
+		// cinematic buddies are held in place until their intro is over (sv_cinematic_buddies.nut)
+		if ( ( "cbuddyHeld" in npc.s && npc.s.cbuddyHeld ) || "isWaitingforTitan" in npc.s )
+		{
+			lastPos = npc.GetOrigin()
+			continue
+		}
+
 		local pos = npc.GetOrigin()
 		local moved = Distance( pos, lastPos )
 		lastPos = pos
@@ -824,20 +800,5 @@ function FindNPCRoamPoint( npc )
 	if ( IsValid( enemy ) )
 		baseYaw = VectorToAngles( enemy.GetOrigin() - origin ).y + ( RandomInt( 2 ) == 0 ? 90 : -90 )
 
-	for ( local i = 0; i < 6; i++ )
-	{
-		local ang = Vector( 0, baseYaw + RandomFloat( -40, 40 ), 0 )
-		local target = origin + ang.AnglesToForward() * RandomFloat( 500, 1000 )
-
-		local node = GetNearestNodeToPos( target )
-		if ( node == null || node < 0 )
-			continue
-
-		local pos = GetNodePos( node, HULL_HUMAN )
-		if ( Distance( pos, target ) > 150 || Distance( pos, origin ) < 300 )
-			continue
-
-		return pos
-	}
-	return null
+	return FindNPCNavPoint( origin, baseYaw, 40, 500, 1000, 300 )
 }

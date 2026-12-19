@@ -258,7 +258,8 @@ function IntroMilitia()
 	{
 		thread SpawnPlayerOnGround( player, 26, 28 )
 	}
-
+	CBuddies_AngelCityGround( TEAM_MILITIA )
+	
 	local scriptRef = level.mititiaIntroRef
 
 	wait 4.4
@@ -1206,6 +1207,7 @@ function DropshipIntro( initialTime, origin, angles, anims, players, anim )
 	}
 
 	thread PlayAnim( ship, anim, origin, angles )
+	CBuddies_AngelCityShip( ship, TEAM_IMC, players.len(), anim, initialTime )
 
 	// Graves
 	local graves = CreatePropDynamic( GRAVES_MODEL )

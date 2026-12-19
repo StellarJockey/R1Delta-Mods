@@ -156,7 +156,7 @@ function AddPlayerScore( player, scoreEvent, targetEnt = null, pointValueOverrid
 }
 
 
-// Combat drones are awarded from SearchShip_TookDamage (cinematic_mp/_cinematic_mp_server.nut).
+// Combat drones are awarded from CombatDrone_TookDamage (in _ai_combat_drone.nut)
 // The attacker is already known to be on the enemy team.
 function AddCombatDroneKillScore( killer )
 {

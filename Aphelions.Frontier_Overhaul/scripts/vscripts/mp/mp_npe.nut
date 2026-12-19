@@ -1,3 +1,5 @@
+// FO
+
 const FX_LIGHT_ORANGE 	= "runway_light_orange"
 const FX_LIGHT_GREEN 	= "runway_light_green"
 const FX_POD_LASER 		= "P_pod_scan_laser_FP"
@@ -2477,6 +2479,8 @@ function Module_Bedroom_End()
 
 		// Now that we've heard the money line, remember that we've seen the cinematic ending of the level
 		Remote.CallFunction_NonReplay( level.player, "ServerCallback_SetPlayerHasFinishedTraining" )
+		level.player.SetPersistentVar( "ach_completedTraining", true )
+		Achievements_Check( level.player, "ach_like_a_vacation" )
 
 		wait 1
 	}

@@ -9,6 +9,7 @@ function main()
 	AddDamageCallback( "npc_titan", Hologram_NoDamage )
 }
 
+// This ensures that a hologram cannot damage you at all
 function Hologram_NoDamage( victim, damageInfo )
 {
 	local attacker = damageInfo.GetAttacker()

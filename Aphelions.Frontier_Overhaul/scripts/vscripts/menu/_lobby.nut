@@ -673,16 +673,32 @@ function PrivateMatchLobbyLogic()
 		{
 			if ( level.ui.gameStartTime == null )
 			{
-				printt("Starting countdown!")
+                printt("Starting countdown!")
 				StartCountDown()
 				RefreshPlayerSkillRatings()
 
 				// --- NEW LOGIC FOR CAMPAIGN LOBBIES ---
 				if ( modeName == "campaign_carousel" )
 				{
-					// Override the standard 15-second timer to 65 seconds
+					// Override the standard 15-second timer to 60 seconds
 					// This ensures there is enough time for the longest VO briefing to play
-					level.ui.gameStartTime = Time() + 65.0
+					level.ui.gameStartTime = Time() + 60.0
+				}
+			}
+
+			timeRemaining = level.ui.gameStartTime - Time()
+
+			if ( timeRemaining <= 10 && timeRemaining > -0.5 )
+			{
+				tickTime = ceil( timeRemaining )
+
+				if ( tickTime != lastTickTime )
+				{
+					players = GetPlayerArray()
+					foreach ( player in players )
+						EmitSoundAtPositionOnlyToPlayer( Vector(0, 0, 0), player, PREMATCH_COUNTDOWN_SOUND )
+
+					lastTickTime = tickTime
 				}
 			}
 
@@ -1624,26 +1640,27 @@ function PlayCampaignLobbyScene( player )
 	while( 1 )
 	{
 		FlagWait( "CountDownTimerStarted" )
-		
-		local nextMap
-		if ( IsPrivateMatch() )
-			nextMap = GetMapNameForEnum( level.ui.privatematch_map )
-		else
-			nextMap = file.nextMapModeCombo.mapName
 
+		if ( !GetCinematicMode() )
+			return
+
+		local timeCountDown = level.ui.gameStartTime - Time()
+		local delay = timeCountDown - 73 // 63 seconds for lobby VO, 10 seconds for breathing room at the end.
+		if ( delay < 0 )
+			delay = 0
+
+		if ( delay )
+			wait delay // give the lobby some breathing room
+
+		if ( !Flag( "CountDownTimerStarted" ) )
+			continue
+
+		local nextMap = file.nextMapModeCombo.mapName
 		Assert( nextMap )
+
 		local timeLeft = level.ui.gameStartTime - Time()
-		
-		// Wrap the call in a try/catch so missing intro scenes don't crash the server
-		try 
-		{
-			PlayLobbyScene( player, nextMap, timeLeft )
-		} 
-		catch ( e ) 
-		{
-			printt( "No lobby scene found for map: " + nextMap + ". Skipping." )
-		}
-		
+		PlayLobbyScene( player, nextMap, timeLeft )
+
 		FlagWaitClear( "CountDownTimerStarted" )
 	}
 }
@@ -2035,13 +2052,10 @@ function ClientCommand_PrivateMatchLaunch( player, ... )
 {
     if ( !IsPrivateMatch() )
         return false
-
     if ( GetLobbyType() != "game" )
         return false
-
     if ( GetMapName() != "mp_lobby")
         return false
-
     if ( GetPartyLeader( player ) != player )
     {
         printt( "Player", player.GetPlayerName(), "tried to 'PrivateMatchLaunch', but is a party follower." )
@@ -2254,14 +2268,14 @@ function ClientCommand_UpdatePrivateMatchSetting( player, ... )
 	switch ( pmVarName )
 	{
 		case "pm_score_limit":
-			if ( gameMode == "lts" || gameMode == "lf" )
+			if ( gameMode == "lts" || gameMode == "lf" || gameMode == "bb" )
 				SetPlaylistVarOverride( gameMode + "_roundscorelimit", "" + pmSettingsMap["pm_score_limit"][gameMode][pmVarVal.tointeger()] )
 			else
 				SetPlaylistVarOverride( gameMode + "_scorelimit", "" + pmSettingsMap["pm_score_limit"][gameMode][pmVarVal.tointeger()] )
 			break
 
 		case "pm_time_limit":
-			if ( gameMode == "lts" || gameMode == "lf" )
+			if ( gameMode == "lts" || gameMode == "lf" || gameMode == "bb" )
 				SetPlaylistVarOverride( gameMode + "_roundtimelimit", "" + pmVarVal.tointeger() )
 			else
 				SetPlaylistVarOverride( gameMode + "_timelimit", "" + pmVarVal.tointeger() )
@@ -2473,7 +2487,9 @@ function UpdatePrivateMatchMapIfUnavailable()
 		// A converted Titanfall 2 map is also unavailable in a mode Titanfall 2 does not have it in
 		if ( !ServerHasDLCMapGroupEnabled( dlcGroup ) || ( modeName != null && !MapSupportsMode( mapName, modeName ) ) )
 		{
-			level.ui.privatematch_map = getconsttable().ePrivateMatchMaps["mp_fracture"]
+			// Fracture has every mode but Defuse, which runs on Nest alone
+			local fallbackMap = modeName == BIG_BROTHER ? "mp_nest2" : "mp_fracture"
+			level.ui.privatematch_map = getconsttable().ePrivateMatchMaps[ fallbackMap ]
 			UpdatePrivateMatchReadyStatus( true )
 		}
 	}

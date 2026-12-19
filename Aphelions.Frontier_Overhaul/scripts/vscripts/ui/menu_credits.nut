@@ -884,6 +884,7 @@ function InitPeople()
 	AddNameOnly( "overhaulteam", "Claire" )
 	AddNameOnly( "overhaulteam", "ynformal" )
 	AddNameOnly( "overhaulteam", "gearhead" )
+	AddNameOnly( "overhaulteam", "Jean Filho" )
 	AddNameOnly( "overhaulteam", "Claude (AI)" )
 
 //============================
@@ -903,7 +904,7 @@ function InitPeople()
 	AddNameOnly( "deltateam", "Koutsie" )
 	AddNameOnly( "deltateam", "Akabenko" )
 	AddNameOnly( "deltateam", "dmitryalexander" )
-	
+
 //============================
 //	EXECUTIVE
 //============================
