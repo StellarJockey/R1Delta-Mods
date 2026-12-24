@@ -1,4 +1,4 @@
-//spectres
+//spectres FO
 const SPECTRE_TRIGGER_EXPLODE_DIST = 200
 const SPECTRE_EXPLOSION_RADIUSFALLOFFMAX = 400 // 300
 const SPECTRE_EXPLOSION_RADIUSFULLDMG = 250    // 200
@@ -504,59 +504,6 @@ function SpectreExplode( spectre, results )
 	else
 		spectre.Kill() // spectre is fake prop_dynamic
 }
-
-function SpectreExplosionDamage( spectre, results = null )
-{
-	local pos = spectre.GetOrigin()
-	local spectreTeam = spectre.GetTeam()
-	local enemyTeam = GetOtherTeam( spectreTeam )
-
-	local TitanDmg 	 		= spectre.s.suicideBehavior.explodeTitanDmg
-	local PilotDmg 	 		= spectre.s.suicideBehavior.explodePilotDmg
-	local RadiusFalloffMax 	= spectre.s.suicideBehavior.explodeRadiusFalloffMax
-	local RadiusFullDamage 	= spectre.s.suicideBehavior.explodeRadiusFullDamage
-
-	local attacker = spectre
-	if ( results && results.activator )
-		attacker = results.activator
-
-	// Manually apply damage to only enemy team entities
-	local allEnts = GetEntArrayInRadius( pos, RadiusFalloffMax )
-	
-	foreach( ent in allEnts )
-	{
-		if ( !IsAlive( ent ) )
-			continue
-		
-		// TEAM CHECK: Only damage enemies
-		if ( ent.GetTeam() != enemyTeam )
-			continue
-		
-		if ( !IsPlayer( ent ) && !IsNPC( ent ) )
-			continue
-		
-		local distance = Distance( pos, ent.GetOrigin() )
-		local damage = 0
-		
-		if ( ent.IsTitan() )
-			damage = TitanDmg
-		else
-			damage = PilotDmg
-		
-		// Apply falloff
-		if ( distance > RadiusFullDamage )
-		{
-			local falloffFraction = ( RadiusFalloffMax - distance ) / ( RadiusFalloffMax - RadiusFullDamage )
-			falloffFraction = clamp( falloffFraction, 0.0, 1.0 )
-			damage = damage * falloffFraction
-		}
-		
-		ent.TakeDamage( damage, attacker, attacker, { damageSourceId = eDamageSourceId.suicideSpectreAoE } )
-	}
-}
-
-
-
 
 function SpectreExplosionDamage( spectre, results = null )
 {
