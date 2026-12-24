@@ -52,6 +52,7 @@ level.weaponCategories.append( eChallengeCategory.WEAPON_ARC_CANNON )
 level.weaponCategories.append( eChallengeCategory.WEAPON_ROCKET_LAUNCHER )
 level.weaponCategories.append( eChallengeCategory.WEAPON_TRIPLE_THREAT )
 level.weaponCategories.append( eChallengeCategory.WEAPON_TITAN_SHOTGUN )
+level.weaponCategories.append( eChallengeCategory.WEAPON_THUNDERBOLT )
 level.weaponCategories.append( eChallengeCategory.WEAPON_SALVO_ROCKETS )
 level.weaponCategories.append( eChallengeCategory.WEAPON_HOMING_ROCKETS )
 level.weaponCategories.append( eChallengeCategory.WEAPON_DUMBFIRE_ROCKETS )
@@ -562,7 +563,8 @@ function CreateChallenges()
 									eChallengeCategory.WEAPON_TITAN_SNIPER,
 									eChallengeCategory.WEAPON_ARC_CANNON,
 									eChallengeCategory.WEAPON_TRIPLE_THREAT,
-									eChallengeCategory.WEAPON_TITAN_SHOTGUN
+									eChallengeCategory.WEAPON_TITAN_SHOTGUN,
+									eChallengeCategory.WEAPON_THUNDERBOLT
 								]
 	SetChallengeCategory( eChallengeCategory.TITAN_PRIMARY, "#CHALLENGE_CATEGORY_TITAN_PRIMARY", "#CHALLENGE_CATEGORY_DESC_TITAN_PRIMARY", "edit_titans", linkedCategories )
 
@@ -880,6 +882,57 @@ function CreateChallenges()
 	AddChallenge( "ch_titan_shotgun_crits", "#CHALLENGE_WEAPON_CRITS", "#CHALLENGE_WEAPON_CRITS_DESC", ICON_CRITICAL_HIT, weaponRef )
 		SetChallengeStat( "weapon_stats", "critHits", weaponRef )
 		SetChallengeTiers( [ 5, 10, 20, 30, 50 ] )
+
+	//------------------
+	// 	Titan Minigun
+	//------------------
+
+	local weaponRef = "mp_titanweapon_minigun"
+	SetChallengeCategory( eChallengeCategory.WEAPON_THUNDERBOLT, "AG-8 Thunderbolt", "", weaponRef )
+
+	AddChallenge( "ch_minigun_kills", "#CHALLENGE_WEAPON_KILLS", "#CHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( goals_kills )
+
+	AddChallenge( "ch_minigun_pilot_kills", "#CHALLENGE_WEAPON_PILOT_KILLS", "#CHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( goals_pilot_kills )
+		SetChallengeTierBurnCards( 2, ["bc_hunt_pilot"] )
+		SetChallengeTierBurnCards( 3, ["bc_hunt_pilot"] )
+		SetChallengeTierBurnCards( 4, ["bc_hunt_pilot"] )
+
+	AddChallenge( "ch_minigun_titan_kills", "#CHALLENGE_WEAPON_TITAN_KILLS", "#CHALLENGE_WEAPON_TITAN_KILLS_DESC", ICON_TITAN, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "titansTotal", weaponRef )
+		SetChallengeTiers( goals_titan_kills )
+		SetChallengeTierBurnCards( 2, ["bc_hunt_titan"] )
+		SetChallengeTierBurnCards( 3, ["bc_hunt_titan"] )
+		SetChallengeTierBurnCards( 4, ["bc_hunt_titan"] )
+
+	AddChallenge( "ch_minigun_spectre_kills", "#CHALLENGE_WEAPON_SPECTRE_KILLS", "#CHALLENGE_WEAPON_SPECTRE_KILLS_DESC", ICON_SPECTRE, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "spectres", weaponRef )
+		SetChallengeTiers( goals_spectre_kills )
+		SetChallengeTierBurnCards( 2, ["bc_hunt_spectre"] )
+		SetChallengeTierBurnCards( 3, ["bc_hunt_spectre"] )
+		SetChallengeTierBurnCards( 4, ["bc_hunt_spectre"] )
+
+	AddChallenge( "ch_minigun_grunt_kills", "#CHALLENGE_WEAPON_GRUNT_KILLS", "#CHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( goals_grunt_kills )
+		SetChallengeTierBurnCards( 2, ["bc_hunt_soldier"] )
+		SetChallengeTierBurnCards( 3, ["bc_hunt_soldier"] )
+		SetChallengeTierBurnCards( 4, ["bc_hunt_soldier"] )
+
+	AddChallenge( "ch_minigun_hours_used", "#CHALLENGE_WEAPON_HOURS_USED", "#CHALLENGE_WEAPON_HOURS_USED_DESC", ICON_TIME_PLAYED, weaponRef, true )
+		SetChallengeStat( "weapon_stats", "hoursUsed", weaponRef )
+		SetChallengeTiers( goals_hours_used )
+
+	AddChallenge( "ch_minigun_headshots", "#CHALLENGE_WEAPON_HEADSHOTS", "#CHALLENGE_WEAPON_HEADSHOTS_DESC", ICON_HEADSHOT, weaponRef )
+		SetChallengeStat( "weapon_stats", "headshots", weaponRef )
+		SetChallengeTiers( goals_headshots )
+
+	AddChallenge( "ch_minigun_crits", "#CHALLENGE_WEAPON_CRITS", "#CHALLENGE_WEAPON_CRITS_DESC", ICON_CRITICAL_HIT, weaponRef )
+		SetChallengeStat( "weapon_stats", "critHits", weaponRef )
+		SetChallengeTiers( [ 50, 100, 200, 300, 400 ] )
 
 	/*##################################################################################
 					######## #### ########    ###    ##    ##
@@ -1805,7 +1858,7 @@ function CreateChallenges()
 
 
 	//-----------------------
-	//	 PH-50 Prowler PDW
+	//	FS-71 Prowler PDW
 	//-----------------------
 
 	local weaponRef = "mp_weapon_pdw"
@@ -1861,11 +1914,11 @@ function CreateChallenges()
 
 
 	//-----------------------
-	//	 R1-S SMG
+	//	 Beringer SM-12
 	//-----------------------
 
 	local weaponRef = "mp_weapon_sm12"
-	SetChallengeCategory( eChallengeCategory.WEAPON_SM12, "R1 SMG", "", weaponRef )
+	SetChallengeCategory( eChallengeCategory.WEAPON_SM12, "Beringer SM-12", "", weaponRef )
 
 	AddChallenge( "ch_sm12_kills", "#CHALLENGE_WEAPON_KILLS", "#CHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
@@ -2302,7 +2355,7 @@ function CreateChallenges()
 									eChallengeCategory.WEAPON_EMP_GRENADE,
 									eChallengeCategory.WEAPON_PROXIMITY_MINE,
 									eChallengeCategory.WEAPON_SATCHEL,
-									// eChallengeCategory.WEAPON_THROWING_KNIFE,
+									eChallengeCategory.WEAPON_THROWING_KNIFE,
 									eChallengeCategory.WEAPON_SMOKE_GRENADE,
 								]
 	SetChallengeCategory( eChallengeCategory.PILOT_ORDNANCE, "#CHALLENGE_CATEGORY_PILOT_ORDNANCE", "#CHALLENGE_CATEGORY_DESC_PILOT_ORDNANCE", "edit_pilots", linkedCategories )
@@ -2443,11 +2496,10 @@ function CreateChallenges()
 	//  Throwing Knife
 	//------------------
 
-/*
 	local weaponRef = "mp_weapon_throwing_knife"
-	SetChallengeCategory( eChallengeCategory.WEAPON_THROWING_KNIFE, "#WEAPON_THROWING_KNIFE", "", weaponRef )
+	SetChallengeCategory( eChallengeCategory.WEAPON_THROWING_KNIFE, "#WPN_THROWING_KNIFE", "", weaponRef )
 
-	AddChallenge( "ch_throwing_knife_kills", "#CHALLENGE_THROWING_KNIFE_KILLS", "#CHALLENGE_THROWING_KNIFE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+	AddChallenge( "ch_throwing_knife_kills", "#CHALLENGE_WEAPON_GRENADE_KILLS", "#CHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
 		SetChallengeTiers( [ 10, 25, 50, 100, 150 ] )
 		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
@@ -2455,7 +2507,7 @@ function CreateChallenges()
 		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
 		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
 
-	AddChallenge( "ch_throwing_knife_pilot_kills", "#CHALLENGE_THROWING_KNIFE_PILOT_KILLS", "#CHALLENGE_THROWING_KNIFE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+	AddChallenge( "ch_throwing_knife_pilot_kills", "#CHALLENGE_WEAPON_GRENADE_PILOT_KILLS", "#CHALLENGE_WEAPON_GRENADE_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
 		SetChallengeTiers( [ 1, 5, 15, 30, 50 ] )
 		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
@@ -2463,14 +2515,14 @@ function CreateChallenges()
 		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
 		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
 
-	AddChallenge( "ch_throwing_knife_grunt_kills", "#CHALLENGE_THROWING_KNIFE_GRUNT_KILLS", "#CHALLENGE_THROWING_KNIFE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+	AddChallenge( "ch_throwing_knife_grunt_kills", "#CHALLENGE_WEAPON_GRENADE_GRUNT_KILLS", "#CHALLENGE_WEAPON_GRENADE_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
 		SetChallengeTiers( [ 5, 15, 30, 50, 100 ] )
 		SetChallengeTierBurnCards( 1, ["bc_throwing_knife_m2"] )
 		SetChallengeTierBurnCards( 2, ["bc_throwing_knife_m2"] )
 		SetChallengeTierBurnCards( 3, ["bc_throwing_knife_m2"] )
 		SetChallengeTierBurnCards( 4, ["bc_throwing_knife_m2"] )
-*/
+
 
 
 	//------------------------
@@ -3118,6 +3170,36 @@ function CreateChallenges()
 		SetChallengeTiers( [ 10 ] )
 
 	//------------------
+	// 	Titan Minigun
+	//------------------
+
+	local weaponRef = "mp_titanweapon_minigun"
+
+	AddChallenge( "ch_daily_minigun_kills", "#DAILYCHALLENGE_WEAPON_KILLS", "#DAILYCHALLENGE_WEAPON_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
+		SetChallengeTiers( [ 30 ] )
+
+	AddChallenge( "ch_daily_minigun_pilot_kills", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS", "#DAILYCHALLENGE_WEAPON_PILOT_KILLS_DESC", ICON_PILOT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "pilots", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_hunt_pilot"] )
+
+	AddChallenge( "ch_daily_minigun_titan_kills", "#DAILYCHALLENGE_WEAPON_TITAN_KILLS", "#DAILYCHALLENGE_WEAPON_TITAN_KILLS_DESC", ICON_TITAN, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "titansTotal", weaponRef )
+		SetChallengeTiers( [ 10 ] )
+		SetChallengeTierBurnCards( 0, ["bc_hunt_titan"] )
+
+	AddChallenge( "ch_daily_minigun_grunt_kills", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS", "#DAILYCHALLENGE_WEAPON_GRUNT_KILLS_DESC", ICON_GRUNT, weaponRef )
+		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
+		SetChallengeTiers( [ 20 ] )
+		SetChallengeTierBurnCards( 0, ["bc_hunt_soldier"] )
+
+	AddChallenge( "ch_daily_minigun_crits", "#DAILYCHALLENGE_WEAPON_CRITS", "#DAILYCHALLENGE_WEAPON_CRITS_DESC", ICON_CRITICAL_HIT, weaponRef )
+		SetChallengeStat( "weapon_stats", "critHits", weaponRef )
+		SetChallengeTiers( [ 15 ] )
+
+
+	//------------------
 	// Salvo Rockets
 	//------------------
 
@@ -3637,7 +3719,7 @@ function CreateChallenges()
 
 
 	//----------------------
-	//   R1 SMG
+	//   Beringer SM-12
 	//----------------------
 
 	local weaponRef = "mp_weapon_sm12"
@@ -3967,7 +4049,7 @@ function CreateChallenges()
 	//  Throwing Knife
 	//------------------
 
-/*	local weaponRef = "mp_weapon_throwing_knife"
+	local weaponRef = "mp_weapon_throwing_knife"
 
 	AddChallenge( "ch_daily_throwing_knife_kills", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS", "#DAILYCHALLENGE_WEAPON_GRENADE_KILLS_DESC", ICON_WEAPON_KILLS, weaponRef )
 		SetChallengeStat( "weapon_kill_stats", "total", weaponRef )
@@ -3983,8 +4065,6 @@ function CreateChallenges()
 		SetChallengeStat( "weapon_kill_stats", "grunts", weaponRef )
 		SetChallengeTiers( [ 10 ] )
 		SetChallengeTierBurnCards( 0, ["bc_throwing_knife_m2"] )
-
-*/
 
 	//------------------
 	//  Electric Smoke Grenade

@@ -206,7 +206,7 @@ function MonitorKnifeRetrieval( knife, owner )
 					if ( currentAmmo < maxAmmo )
 					{
 						weapon.SetWeaponPrimaryClipCount( currentAmmo + 1 )
-						EmitSoundOnEntity( owner, "Ammo_Pickup_Grenade_1P" )
+						EmitSoundOnEntity( owner, "Weapon_Knife_Pickup" )
 						knife.Destroy()
 						return
 					}

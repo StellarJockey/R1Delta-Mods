@@ -2494,6 +2494,9 @@
 
 }
 
+//////////////////////
+// THROWING KNIFE 
+//////////////////////
 
 "Weapon_ThrowingKnife_Draw"
 {
@@ -2512,6 +2515,20 @@
 		"wave"				"player/dataknife_remove.wav"
 	}
 }
+
+"Weapon_Knife_Pickup"
+{
+	"flags"				"drymix"
+	"mixgroup"			"weapon,SFX,SFX_Weapons,SFX_Weapons_Pilot_1P,SFX_Weapons_Pilot_1P_Gunfire,SFX_Weapons_Pilot_1P_Gunfire_FragGrenade"
+	"volume"			"3.5"
+	"pitch"				"100"
+	"radius"			"400"
+	"rndwave"
+	{
+	"wave"				"weapons\knife\knife_holster.ogg"
+	}
+}
+
 
 ///////////////////////////////////
 // Misc fixed/edited sounds
@@ -3798,6 +3815,98 @@
 }
 
 
+
+///////////////
+/// GUNSHIP ///
+///////////////
+
+"Gunship_Fire_Loop_3P"
+{
+	"mixgroup"		"weapons,SFX,SFX_Weapons,SFX_Weapons_Drone_Fire"
+	"volumescale"		"1"
+	"flags"			"layered,loop,mobile"
+	"pitchscale"			"1"
+
+/// 3P ASSETS //////////
+
+	"rndwave"
+	{
+	"volume"		"6"
+	"pitch"			"99,101"
+	"limit"			"2"
+	"delay"			"30"
+	"flags"			"spatialized"
+	"panwidth"		"45"
+	"folddownDistance"		"200"
+
+		"ducks"				"SFX_Weapons_AI,0.7a:0,1000,0,0"
+		"ducks"				"SFX_AMB,0.7a:0,1000,0,0"
+		"ducks"				"Music,0.5a:0,1000,0,0"
+		//"ducks"				"DIAL_AI,0.5a:0,1000,0,0"
+
+	"startDistance"     		"0"
+ 	"peakDistance"     			"0"
+ 	"startCurve"       			"0"
+ 	"falloffStart"      		"0"
+ 	"falloffEnd"        		"2500"
+ 	"falloffCurve"      		"5"
+ 	"clampVolume"       		"0"
+
+	"wave"				"weapons\gunship\weapon_heli1.wav"
+	}
+
+	"rndwave"
+	{
+	"volume"		"4"
+	"pitch"			"99,101"
+	"limit"			"2"
+	"delay"			"30"
+	"flags"			"spatialized"
+	"panwidth"		"45"
+	"folddownDistance"		"200"
+
+
+	"startDistance"     		"0"
+ 	"peakDistance"     			"0"
+ 	"startCurve"       			"0"
+ 	"falloffStart"      		"0"
+ 	"falloffEnd"        		"3500"
+ 	"falloffCurve"      		"5"
+ 	"clampVolume"       		"0"
+
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Mid_2ch_v1_01.wav"
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Mid_2ch_v1_02.wav"
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Mid_2ch_v1_03.wav"
+
+	}
+
+	"rndwave"
+	{
+	"volume"		"4"
+	"pitch"			"99,101"
+	"limit"			"2"
+	"delay"			"30"
+	"flags"			"spatialized"
+	"panwidth"		"45"
+	"folddownDistance"		"200"
+	"delay"			"10"
+
+
+	"startDistance"     		"0"
+ 	"peakDistance"     			"0"
+ 	"startCurve"       			"0"
+ 	"falloffStart"      		"0"
+ 	"falloffEnd"        		"5000"
+ 	"falloffCurve"      		"5"
+ 	"clampVolume"       		"0"
+
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Dist_2ch_v1_01.wav"
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Dist_2ch_v1_02.wav"
+	"wave"			"weapons\LMG\Wpn_LMG_3p_WpnFire_Loop_Dist_2ch_v1_03.wav"
+	}
+}
+
+
 /////////////////////
 /// COMBAT DRONES ///
 /////////////////////
@@ -3990,9 +4099,8 @@
  	"falloffCurve"      		"0"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_01.wav"
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_02.wav"
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_05.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_03.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_06.wav"
 	}
 
 	"rndwave"
@@ -4034,8 +4142,8 @@
  	"falloffCurve"      		"5"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_03.wav"
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_06.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_03.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Shot_Mid_2ch_v2_06.wav"
 
 	}
 
@@ -4057,8 +4165,8 @@
  	"falloffCurve"      		"6"
  	"clampVolume"       		"0"
 
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_03.wav"
-		"wave"			"weapons\titan_rocket_launcher\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_06.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_03.wav"
+		"wave"			"weapons\drone_fire\Wpn_TRL_3P_Fire_Rocket_Dist_2ch_v2_06.wav"
 
 	}
 
@@ -4564,7 +4672,7 @@
 
 
 /////////////////
-// PROWLER PDW //
+// PROWLER PDW 
 /////////////////
 
 "Weapon_ProwlerPDW.Shot"
@@ -5311,7 +5419,7 @@
 
 
 ////////////////////
-// Beringer SM-12 //
+// Beringer SM-12 
 ////////////////////
 
 "Weapon_R1SG.Fire"
@@ -5585,3 +5693,4 @@
 	"wave"				"weapons\sm12\galil_boltforward.wav"
 	}
 }
+
