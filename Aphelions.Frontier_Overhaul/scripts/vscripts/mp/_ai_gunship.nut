@@ -58,6 +58,7 @@ const MINIMAP_GUNSHIP_SCALE = 0.12
 PrecacheModel( STRATON_MODEL )
 PrecacheModel( HORNET_MODEL )
 PrecacheWeapon( AI_GUNSHIP_TURRET_WEAPON )
+PrecacheParticleSystem( "P_drone_dam_smoke" )
 
 function main()
 {
@@ -149,10 +150,11 @@ function SpawnAIGunship( team, origin, angles = Vector( 0, 0, 0 ), squadname = n
 	gunship.EngineEffectsEnable()
 
 	gunship.SetTeam( team )
-	gunship.SetHealth( health )
+	gunship.s.fakeHealth <- health
+	gunship.s.fakeMaxHealth <- health
 	gunship.SetMaxHealth( health )
+	gunship.SetHealth( health )
 
-	// Movement state lives on the real npc_dropship.
 	// Each ship hovers at its own spot around the target so they don't all stack up.
 	local offsetAngle = ( gunship.GetEntIndex() % 8 ) * 45.0 * 0.0174532925
 
@@ -794,6 +796,9 @@ function OnAIGunshipDamaged( gunship, damageInfo )
 	if ( !AI_GunshipIsGunship( gunship ) )
 		return
 
+	if ( gunship.GetHealth() - damageInfo.GetDamage() <= gunship.s.fakeMaxHealth * 0.5 )
+		AI_GunshipStartSmoke( gunship )
+
 	local attacker = damageInfo.GetAttacker()
 
 	// Turret shots may be credited to the turret instead of its gunship.
@@ -805,6 +810,21 @@ function OnAIGunshipDamaged( gunship, damageInfo )
 
 	gunship.s.gunshipLastAttacker = attacker
 	gunship.s.gunshipLastAttackedTime = Time()
+}
+
+function AI_GunshipStartSmoke( gunship )
+{
+	if ( "smokeEffect" in gunship.s )
+		return
+
+	local smoke = CreateEntity( "info_particle_system" )
+	smoke.SetOrigin( gunship.GetOrigin() + Vector( 0, 0, 40 ) )
+	smoke.kv.effect_name = "P_drone_dam_smoke"
+	smoke.kv.start_active = 1
+	DispatchSpawn( smoke, false )
+	smoke.SetParent( gunship, "", true, 0 )
+
+	gunship.s.smokeEffect <- smoke
 }
 
 // Dogfight dodge. While an enemy gunship is shooting us, hop to a new spot
@@ -886,6 +906,9 @@ function OnAIGunshipDeath( gunship, damageInfo )
 		if ( IsValid( turret ) )
 			turret.Destroy()
 	}
+
+	if ( "smokeEffect" in gunship.s && IsValid( gunship.s.smokeEffect ) )
+		gunship.s.smokeEffect.Destroy()
 
 	thread AIGunshipDestroyMoverAfterDeath( gunship.s.gunshipMover )
 }

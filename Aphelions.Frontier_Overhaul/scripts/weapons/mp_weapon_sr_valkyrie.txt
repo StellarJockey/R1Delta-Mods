@@ -2,7 +2,7 @@ WeaponData
 {
 	// General
 	"printname"   									"#WPN_VALKYRIE"
-	"shortprintname"								"#WPN_VALKYRIE_SHORT"
+	"shortprintname"								"VSR-1 Valkyrie"
 	"description" 									"Bolt-action sniper rifle"
 	"longdesc"										 "The VSR-1 \"Valkyrie\" is a bolt-action sniper that fires .338 Norma rounds. It is favored by veterans of the Titan Wars. Despite its age, its light weight and reliability make it more than suitable for eliminating fast-moving targets."
 	"weaponClass" 									"human"

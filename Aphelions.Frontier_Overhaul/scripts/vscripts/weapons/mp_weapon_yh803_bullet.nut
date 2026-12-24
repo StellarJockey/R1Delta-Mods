@@ -31,12 +31,12 @@ function OnWeaponActivate( activateParams )
 {
 	if( self.HasMod( "gunship_dmg" ) )
 	{
-		SetLoopingWeaponSound_1p3p( "Weapon_LMG_FirstShot", "Weapon_LMG_Loop_Fast", "Weapon_LMG_LoopEnd",
-		                            "Weapon_LMG_FirstShot_3P", "Weapon_LMG_Loop_Fast_3P", "Weapon_LMG_LoopEnd_3P" )
+		SetLoopingWeaponSound_1p3p( "Weapon.XO16_fire_first", "Gunship_Fire_Loop_3P", "Weapon.XO16_fire_last",
+		                            "Weapon.XO16_fire_first_3P", "Gunship_Fire_Loop_3P", "Weapon.XO16_fire_last_3P" )
 	}
 	else if( self.HasMod( "combat_drone_dmg" ) )
 	{
-		SetLoopingWeaponSound_1p3p( "Weapon_LMG_FirstShot", "Weapon_R1SMG1.Loop", "Weapon_LMG_LoopEnd", // Weapon_LMG_Loop
+		SetLoopingWeaponSound_1p3p( "Weapon_LMG_FirstShot", "Weapon_Drone_Loop_3P", "Weapon_LMG_LoopEnd",
 									"Weapon_LMG_FirstShot_3P", "Weapon_Drone_Loop_3P", "Weapon_LMG_LoopEnd_3P" )
 	}
 	else
