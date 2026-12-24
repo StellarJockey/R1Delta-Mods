@@ -360,8 +360,8 @@ function InitItems()
 	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_grenade_emp", 		"../ui/menu/items/weapon_arc_grenade_v2",		"../ui/menu/items/ability_icons/arc_grenade", 		"../ui/menu/items/weapon_arc_grenade_v2" )
 	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_satchel", 			"../ui/menu/items/weapon_satchel_v2",			"../ui/menu/items/ability_icons/satchel", 			"../ui/menu/items/weapon_satchel_v2" )
 	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_proximity_mine", 	"../ui/menu/items/weapon_arcmine_v2",			"../ui/menu/items/ability_icons/proximity_mine", 	"../ui/menu/items/weapon_arcmine_v2" )
-	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_throwing_knife", 			"../ui/menu/items/weapon_knife",				"../ui/menu/items/ability_icons/throwing_knife", 	"../ui/menu/items/weapon_knife" )
-	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_smoke_grenade", 	"../ui/menu/items/weapon_smoke_grenade",			"../ui/menu/items/ability_icons/smoke_grenade", 	"../ui/menu/items/weapon_smoke_grenade" )
+	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_throwing_knife", 	"../ui/menu/items/weapon_knife",				"../ui/menu/items/ability_icons/throwing_knife", 	"../ui/menu/items/weapon_knife" )
+	CreateWeaponData( itemType.PILOT_ORDNANCE,	DEV_ENABLED,	0, 		null, 	null, "mp_weapon_smoke_grenade", 	"../ui/menu/items/weapon_smoke_grenade",		"../ui/menu/items/ability_icons/smoke_grenade", 	"../ui/menu/items/weapon_smoke_grenade" )
 
 	////////////////////////
 	//PILOT ATTACHMENT DATA
@@ -909,6 +909,8 @@ function CreateR1DeltaItems()
 	/////////////////////
 	// FO ORDNANCE BURN CARDS
 	////////////////////
+	CreateModData( itemType.PILOT_ORDNANCE_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_weapon_throwing_knife",		"burn_mod_smoke_grenade",		"#BC_FRAG_GRENADE_M2",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
+
 	CreateModData( itemType.PILOT_ORDNANCE_MOD,		DEV_DISABLED,	0, 	null, 	null, "mp_weapon_smoke_grenade",		"burn_mod_smoke_grenade",		"#BC_FRAG_GRENADE_M2",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		"#BC_FRAG_GRENADE_M2_FLYOUT_DESC",		0, 0, 0, 0, 0,	 	"../ui/temp",	"../ui/temp",	HideFromMenus )
 
 

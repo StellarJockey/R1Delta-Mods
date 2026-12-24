@@ -782,7 +782,8 @@ function InitPersistence()
 		mp_weapon_sm12_burn_mod_sm12 = 186,
 		mp_weapon_sm12_spread_increase_sg = 187,
 
-		mp_weapon_semipistol_slammer = 188, 
+		mp_weapon_semipistol_slammer = 188,
+		mp_weapon_throwing_knife_burn_mod_throwing_knife = 189,
 
     }
 
@@ -980,6 +981,7 @@ function InitPersistence()
 		bc_smoke_grenade_m2 = 84,
 		bc_pdw_m2 = 85,
 		bc_sm12_m2 = 86,
+		bc_throwing_knife_m2 = 87,
     }
 	::struct_activeBurnCardData <- {
 		cardRef = null,
@@ -1681,8 +1683,8 @@ function InitPersistence()
 
 		ch_throwing_knife_throws = 233,
 	    ch_throwing_knife_kills = 234,
-	    ch_throwing_knife_kills = 235,
-	    ch_throwing_knife_kills = 236,
+	    ch_throwing_knife_pilot_kills = 235,
+	    ch_throwing_knife_grunt_kills = 236,
 
 		ch_volt_kills = 237,
 	    ch_volt_pilot_kills = 238,
@@ -1722,6 +1724,15 @@ function InitPersistence()
 	    ch_sm12_grunt_kills = 267,
 	    ch_sm12_hours_used = 268,
 	    ch_sm12_headshots = 269,
+
+	    ch_minigun_kills = 270,
+	    ch_minigun_pilot_kills = 271,
+	    ch_minigun_titan_kills = 272,
+	    ch_minigun_spectre_kills = 273,
+	    ch_minigun_grunt_kills = 274,
+	    ch_minigun_hours_used = 275,
+	    ch_minigun_headshots = 276,
+	    ch_minigun_crits = 277,
     }
 
     AddPersistenceEnum("challenge", challenge)
@@ -2015,6 +2026,16 @@ function InitPersistence()
 		ch_daily_sm12_spectre_kills = 228,
 		ch_daily_sm12_grunt_kills = 229,
 		ch_daily_sm12_headshots = 230,
+
+	    ch_daily_minigun_kills = 231,
+	    ch_daily_minigun_pilot_kills = 232,
+	    ch_daily_minigun_titan_kills = 233,
+	    ch_daily_minigun_grunt_kills = 234,
+	    ch_daily_minigun_crits = 235,
+
+	    ch_daily_throwing_knife_kills = 236,
+	    ch_daily_throwing_knife_pilot_kills = 237,
+	    ch_daily_throwing_knife_grunt_kills = 238,
     }
 
     AddPersistenceEnum("dailychallenge", dailychallenge)

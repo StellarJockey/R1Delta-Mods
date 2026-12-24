@@ -164,19 +164,15 @@ WeaponData
 			"ammo_clip_size"   						"1++"
 			"ammo_default_total"					"1++"
 		}
-
 		dev
 		{
 			"ammo_default_total"							"99"
 			"ammo_stockpile_max"							"99"
 		}
-
-		// Scan on impact, hack on impact, regen
-		// "You... DO know how expensive these things are, right?"
 		burn_mod_throwing_knife
 		{
-			"crosshair_index"								"1"
-			"is_burn_mod"		"1"
+			"crosshair_index"				"1"
+			"is_burn_mod"					"1"
 		}
 	}
 

@@ -332,7 +332,7 @@ function UpdateCategoryButtons( category )
 											eChallengeCategory.WEAPON_ARC_CANNON,
 											eChallengeCategory.WEAPON_TRIPLE_THREAT,
 											eChallengeCategory.WEAPON_TITAN_SHOTGUN,
-											//eChallengeCategory.WEAPON_THUNDERBOLT,
+											eChallengeCategory.WEAPON_THUNDERBOLT,
 										 ] )
 			break
 
@@ -387,7 +387,7 @@ function UpdateCategoryButtons( category )
 											eChallengeCategory.WEAPON_EMP_GRENADE,
 											eChallengeCategory.WEAPON_PROXIMITY_MINE,
 											eChallengeCategory.WEAPON_SATCHEL,
-											// eChallengeCategory.WEAPON_THROWING_KNIFE,
+											eChallengeCategory.WEAPON_THROWING_KNIFE,
 											eChallengeCategory.WEAPON_SMOKE_GRENADE,
 										 ] )
 			break
