@@ -1722,7 +1722,22 @@ function ShouldSpawnSpectre( team )
 function UpdateEnemyMemoryDumpAndIncreaseMaxEnemyDist( guy )
 {
 	UpdateEnemyMemoryFromTeammates( guy )
-	guy.kv.maxEnemyDist = 16000
+
+	local range = 16000
+	local weapon = guy.GetActiveWeapon()
+	if ( weapon != null )
+	{
+		switch ( weapon.GetClassname() )
+		{
+			case "mp_weapon_dmr":
+			case "mp_weapon_sniper":
+			case "mp_weapon_sr_valkyrie":
+				range = 120000
+				break
+		}
+	}
+
+	guy.kv.maxEnemyDist = range
 }
 
 function GuyPathfindingFailsafe( guy )

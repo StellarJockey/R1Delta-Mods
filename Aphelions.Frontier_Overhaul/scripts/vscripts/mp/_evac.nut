@@ -4,7 +4,7 @@ const EVAC_LEAVE_ANIM 	= "cd_dropship_rescue_side_end"
 const EVAC_SPACE_ANIM 	= "ds_space_flyby_dropshipA"
 
 const EVAC_DROPSHIP_SHIELD_HEALTH = 15000 // 22000
-const EVAC_DROPSHIP_HEALTH = 15000
+const EVAC_DROPSHIP_HEALTH = 7500 // 15000
 const EVAC_TRIGGER_RADIUS = 120
 const EVAC_PROXIMITY_VDU_RADIUS = 400
 const EVAC_SHIP_DAMAGE_MULTIPLIER_AGAINST_CLUSTER_ROCKET = 0.6
@@ -1165,15 +1165,22 @@ function EvacShipMain( health = EVAC_DROPSHIP_HEALTH, shield = EVAC_DROPSHIP_SHI
 	while ( Time() < departureTime )
 	{
 		local playlist = GetCurrentPlaylistName()
-		if ( playlist == "campaign_carousel" || playlist == "at" || playlist == "cp" || playlist == "ctf" )
+		if ( playlist == "at" || playlist == "cp" || playlist == "ctf" )
 		{
-			if ( level.playersOnDropship.len() > 0 && level.playersOnDropship.len() >= GetNumberOfEvacPlayersAlive() )
-			{
+			if ( level.playersOnDropship.len() >= GetNumberOfEvacPlayersAlive() && GetNPCPilotsStillComing() == 0 )
 				break
-			}
+
+			if ( "evacBuddySeats" in dropship.s && dropship.s.evacBuddySeats >= 8 )
+				break
 		}
 		wait 0.25
 	}
+
+	printt( "EVAC TAKEOFF: playlist", GetCurrentPlaylistName(),
+		"| seconds left on timer", departureTime - Time(),
+		"| players aboard", level.playersOnDropship.len(), "of", GetNumberOfEvacPlayersAlive(),
+		"| NPC Pilots still coming", GetNPCPilotsStillComing(),
+		"| buddies script running", "evacBuddiesPending" in level )
 
 	FadeOutSoundOnEntity( dropship, hoverSound, 1.0 )
 	local flyoutSound = soundPrefix + "Evac_FlyOut"
@@ -1257,7 +1264,7 @@ function EvacEscapeScore( dropship )
 		AddPlayerScore( player, "HotZoneExtract" )
 	}
 
-	if ( rescuedPlayers.len() == 1 )
+	if ( rescuedPlayers.len() == 1 && !("evacBuddySeats" in dropship.s) )
 	{
 		AddPlayerScore( rescuedPlayers[ 0 ], "SoleSurvivor" )
 	}
@@ -1737,15 +1744,37 @@ function GetNPCPilotCountForTeam( team )
 			continue
 		if ( "isHologram" in npc.s )
 			continue
-		if ( IsReskinnedPilot( npc ) || IsGhostPilot( npc ) )
+		if ( IsReskinnedPilot( npc ) )
 			count++
 	}
 
+	/*
 	foreach ( titan in GetNPCArrayEx( "npc_titan", team, Vector( 0, 0, 0 ), -1 ) )
 	{
 		if ( !IsAlive( titan ) )
 			continue
 		if ( "isFO_Titan" in titan.s || "pilotIsNPCCaptain" in titan.s )
+			count++
+	}
+	*/
+
+	return count
+}
+
+// Evac team NPC Pilots not yet aboard, on foot or still inside a Titan
+function GetNPCPilotsStillComing()
+{
+	local count = 0
+
+	foreach ( npc in GetNPCArrayEx( "npc_soldier", level.evacTeam, Vector( 0, 0, 0 ), -1 ) )
+	{
+		if ( IsAlive( npc ) && !( "isHologram" in npc.s ) && IsReskinnedPilot( npc ) && !( "evacAboard" in npc.s ) )
+			count++
+	}
+
+	foreach ( titan in GetNPCArrayEx( "npc_titan", level.evacTeam, Vector( 0, 0, 0 ), -1 ) )
+	{
+		if ( IsAlive( titan ) && "pilotInfo" in titan.s )
 			count++
 	}
 

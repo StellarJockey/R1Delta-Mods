@@ -3,7 +3,7 @@ function main()
 	if ( IsLobby() )
 		return
 
-	AddCallback_GameStateEnter( eGameState.Playing, WallrunOnehanded_Playing )
+	thread WallrunOnehanded_Init()
 
 	AddDamageCallback( "player", EnhancedParkourBuff_OnDamage )
 }
@@ -23,9 +23,10 @@ function EnhancedParkourBuff_OnDamage( player, damageInfo )
 	}
 }
 
-// Nacho's original wallrun file
-function WallrunOnehanded_Playing()
+// A modded version of Nacho's original wallrun function
+function WallrunOnehanded_Init()
 {
+	FlagWait( "EntitiesDidLoad" )
 	thread WallrunOnehanded_Think()
 }
 
@@ -38,7 +39,7 @@ function WallrunOnehanded_Think()
 			if ( player.IsBot() )
 				continue
 
-			if ( player.IsWallRunning() ) //|| ( player.IsOnGround() && player.IsCrouched() && player.GetVelocity().Length() >= 300 ) )
+			if ( player.IsWallRunning() )
 			{
 				player.SetOneHandedWeaponUsageOn()
 			}

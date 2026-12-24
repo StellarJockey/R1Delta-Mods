@@ -24,9 +24,6 @@ const NPC_EXEC_COOLDOWN       = 3.0     // seconds after a started execution bef
 
 function main()
 {
-    Minimap_PrecacheMaterial( "vgui/hud/threathud_runner_friendly" )
-    Minimap_PrecacheMaterial( "vgui/hud/threathud_runner_enemy" )
-
 	Globalize( IsReskinnedPilot )
 	Globalize( IsGhostPilot )
 	Globalize( GhostPilotThink )
@@ -162,7 +159,7 @@ function GetRandomPilotWeaponMods( weapon )
 
 	local pilotWeaponModPools = {
 		mp_weapon_rspn101      = [ null, "extended_ammo", "silencer", "burn_mod_rspn101", ],
-		mp_weapon_shotgun      = [ null, "extended_ammo", "silencer", "auto_converter", "pump_action", "spread_increase_sg", "burn_mod_shotgun", ],
+		mp_weapon_shotgun      = [ null, "extended_ammo", "silencer", "pump_action", "spread_increase_sg", "burn_mod_shotgun", ],
 		mp_weapon_dmr          = [ null, "extended_ammo", "silencer", "stabilizer", "skull_piercer", "burn_mod_dmr", ],
 		mp_weapon_r97          = [ null, "extended_ammo", "silencer", "scatterfire", "burn_mod_r97", ],
 		mp_weapon_hemlok       = [ null, "extended_ammo", "silencer", "starburst", "burn_mod_hemlok", ],
@@ -176,7 +173,7 @@ function GetRandomPilotWeaponMods( weapon )
 		mp_weapon_flatline     = [ null, "extended_ammo", "silencer", "kick_switch", "burn_mod_flatline", ],
 		mp_weapon_bow          = [ null, "extended_ammo", "stabilizer", "explosive_rounds", "burn_mod_bow", ],
 		mp_weapon_pdw		   = [ null, "extended_ammo", "silencer", "auto_converter", "burn_mod_pdw", ],
-		mp_weapon_sm12	   = [ null, "extended_ammo", "silencer", "spread_increase_sg", "burn_mod_sm12", ],
+		mp_weapon_sm12	   	   = [ null, "extended_ammo", "silencer", "spread_increase_sg", "burn_mod_sm12", ],
 	}
 
 	if ( weapon in pilotWeaponModPools )
@@ -214,6 +211,7 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
     if ( weapon == null )
         weapon = pilotWeapons[ RandomInt( pilotWeapons.len() ) ]
 	local guy = SpawnGrunt( team, squadName, origin, angles, alert, weapon, hidden, false )
+	guy.s.alert <- alert
 
 	// Replace the default weapon so the random mod is equipped at spawn.
 	guy.TakeActiveWeapon()
@@ -233,19 +231,6 @@ function SpawnPilotInfantry( team, squadName, origin, angles, alert = true, weap
 
     guy.kv.health = 200
     guy.kv.max_health = 200
-	guy.s.useRPGPreference = RPG_USE_ALWAYS
-	guy.SetMoveSpeedScale( 1.20 ) // 1.15
-    guy.SetAISettings( "fireteam_pilot" )
-	guy.PreferSprint( true )
-	guy.SetHearingSensitivity( 10 )
-
-    guy.AllowFlee( false )
-	guy.AllowHandSignals( true )
-
-    guy.Minimap_SetDefaultMaterial( "vgui/hud/threathud_runner_friendly" )
-	guy.Minimap_SetEnemyMaterial( "vgui/hud/threathud_runner_enemy" )
-	guy.Minimap_SetFriendlyMaterial( "vgui/hud/threathud_runner_friendly" )
-
 	guy.s.pilotName <- title   // hologram copies this (NPCs have no GetPlayerName)
 
 	if ( giveTacAbility )
@@ -339,24 +324,9 @@ function SpawnGhostPilot( team, squadName, origin, angles, alert = true )
 
     ghostPilot.kv.health = 300
     ghostPilot.kv.max_health = 300
-    ghostPilot.s.useRPGPreference = RPG_USE_ALWAYS
-    ghostPilot.SetAISettings( "ghost_pilot" )
     CommonInit( ghostPilot )
     SetupSoldierForRPGs( ghostPilot, ghostPilot.GetTeam() )
 
-    ghostPilot.SetMoveSpeedScale( 1.20 )
-    ghostPilot.PreferSprint( true )
-    ghostPilot.SetHearingSensitivity( 10 )
-    ghostPilot.AllowFlee( false )
-	ghostPilot.AllowHandSignals( true )
-
-    ghostPilot.Minimap_SetDefaultMaterial( "vgui/hud/threathud_runner_friendly" )
-	ghostPilot.Minimap_SetEnemyMaterial( "vgui/hud/threathud_runner_enemy" )
-	ghostPilot.Minimap_SetFriendlyMaterial( "vgui/hud/threathud_runner_friendly" )
-	ghostPilot.Minimap_Hide( TEAM_IMC, null )
-    ghostPilot.Minimap_Hide( TEAM_MILITIA, null )
-
-    // start the ghost cloak behavior thread defined in ai_game_modes
     thread GhostPilotThink( ghostPilot )
 
     return ghostPilot
@@ -371,10 +341,6 @@ function GhostPilotThink( ghostPilot )
     // Script-side state tracking
     ghostPilot.s.cloaked <- true
     GhostCloak( ghostPilot )
-
-    // Re-enforce minimap-hide in case other code tries to show them
-    ghostPilot.Minimap_Hide( TEAM_IMC, null )
-    ghostPilot.Minimap_Hide( TEAM_MILITIA, null )
 	
 	// SetCustomSmartAmmoTarget( ghostPilot, false )
 
@@ -393,19 +359,12 @@ function GhostPilotThink( ghostPilot )
 
 			// Can only be targeted by smart pistol when un-cloaked
 			// SetCustomSmartAmmoTarget( ghostPilot, true )
-
-            // SniperDeCloak calls Minimap_AlwaysShow internally; immediately re-hide
-            ghostPilot.Minimap_Hide( TEAM_IMC, null )
-            ghostPilot.Minimap_Hide( TEAM_MILITIA, null )
         }
         else if ( !shouldDecloak && !ghostPilot.s.cloaked )
         {
             GhostCloak( ghostPilot )
             ghostPilot.s.cloaked = true
 
-            // re-enforce (defensive)
-            ghostPilot.Minimap_Hide( TEAM_IMC, null )
-            ghostPilot.Minimap_Hide( TEAM_MILITIA, null )
 			// SetCustomSmartAmmoTarget( ghostPilot, false )
         }
 
@@ -424,8 +383,6 @@ function GhostCloak( sniper )
 	sniper.s.cloaked <- true  // Added state tracking here
 	sniper.kv.allowshoot = 1
 	sniper.SetCloakDuration( 2.0, -1, 0 )
-	sniper.Minimap_Hide( TEAM_IMC, null )
-	sniper.Minimap_Hide( TEAM_MILITIA, null )
 }
 Globalize( GhostCloak )
 

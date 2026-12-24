@@ -16,6 +16,7 @@ function Buddies_Attach( npc, ship )
 	npc.SetNoTarget( true )
 	npc.SetParent( ship, "ORIGIN" )
 	npc.MarkAsNonMovingAttachment()
+	npc.s.cbuddyHeld <- true
 }
 
 // INTRO: runs once per intro dropship (hooked below)
@@ -78,6 +79,7 @@ function Buddies_Ride( npc, ship, seat )
 			npc.SetNoTarget( false )
 			npc.LerpSkyScale( SKYSCALE_DEFAULT, 0.5 )
 			npc.EnableBehavior( "Assault" )
+			npc.s.cbuddyHeld <- false
 		}
 	)
 

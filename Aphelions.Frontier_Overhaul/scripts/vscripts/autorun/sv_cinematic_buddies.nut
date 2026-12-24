@@ -236,7 +236,7 @@ function CBuddies_Release( npc )
 	npc.Anim_Stop()
 	npc.LerpSkyScale( SKYSCALE_DEFAULT, 0.5 )
 	npc.s.cbuddyReleased <- true
-	npc.s.cbuddyHeld = false
+	npc.s.cbuddyHeld <- false
 	npc.EnableBehavior( "Assault" )
 	if ( "cbuddyFollowOff" in npc.s )
 		npc.EnableBehavior( "Follow" )

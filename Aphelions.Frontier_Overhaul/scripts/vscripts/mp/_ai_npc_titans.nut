@@ -27,6 +27,7 @@ function main()
 	Globalize( PilotReveal )
     Globalize( GiveTitanPilotModel )
     Globalize( NPCPilotEmbarkTitan )
+	Globalize( NPCPilotDisembarkTitan )
     Globalize( TrackTitan )
 
     Globalize( Spawn_TrackedPilotWithTitan )
@@ -405,20 +406,9 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 
 		DispatchSpawn( pilot )
 
-		pilot.SetAISettings( "fireteam_pilot" )
 		SetupSoldierForRPGs( pilot, team )
 		CommonInit( pilot )
-		pilot.s.useRPGPreference = RPG_USE_ALWAYS
-		pilot.SetMoveSpeedScale( 1.20 )
-		pilot.PreferSprint( true )
-		pilot.SetHearingSensitivity( 10 )
-		pilot.AllowHandSignals( true )
-		pilot.Minimap_SetDefaultMaterial( "vgui/hud/threathud_runner_friendly" )
-		pilot.Minimap_SetEnemyMaterial( "vgui/hud/threathud_runner_enemy" )
-		pilot.Minimap_SetFriendlyMaterial( "vgui/hud/threathud_runner_friendly" )
-
-		pilot.SetMaxHealth( 200 )
-		pilot.SetHealth( 200 )
+	
 		pilot.DisableBehavior( "Assault" )
 		pilot.DisableBehavior( "Follow" )
 		pilot.AllowFlee( false )
@@ -1658,6 +1648,10 @@ function AutoTitan_FakeEject_OnDoomed( titan, damageInfo )
 	if ( !( "isFO_Titan" in titan.s ) )
 		return
 
+	// Pilot already disembarked: nobody to eject
+	if ( !( "pilotInfo" in titan.s ) )
+		return
+
 	// Nuke Titans have their own eject trigger
 	if ( NPC_GetNuclearPayload( titan ) )
 		return
@@ -1679,7 +1673,7 @@ function AutoTitan_FakeEject_Think( titan )
 	while ( IsAlive( titan ) && titan.GetDoomedState() )
 	{
 		local soul = titan.GetTitanSoul()
-		if ( !IsValid( soul ) || soul.IsEjecting() )
+		if ( !IsValid( soul ) || soul.IsEjecting() || !( "pilotInfo" in titan.s ) )
 			return
 
 		if ( RandomFloat( 0.0, 1.0 ) < ejectChance )
@@ -1756,6 +1750,151 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 	thread FakeEject_NPC_PilotLanding( pilot )
 	thread ClearGooser( pilot )
 }
+
+
+// NPC version of PlayerDisembarksTitan (_titan_embark.nut), third person only
+// Usage: thread NPCPilotDisembarkTitan( titan )
+function NPCPilotDisembarkTitan( titan )
+{
+	if ( !IsValid( titan ) || !IsAlive( titan ) || titan.GetDoomedState() )
+		return
+
+	local soul = titan.GetTitanSoul()
+	if ( !IsValid( soul ) || soul.IsEjecting() )
+		return
+
+	// needs a pilot actually aboard (this also blocks a second disembark)
+	if ( !( "pilotInfo" in titan.s ) || !TitanHasPilotInTitan( titan ) )
+		return
+
+	local info = titan.s.pilotInfo
+	local standing = soul.GetStance() >= STANCE_STANDING
+	local titanType = GetSoulTitanType( soul )
+	local origin = titan.GetOrigin()
+	local angles = Vector( 0, titan.GetAngles().y, 0 )
+
+	local squadName = "npc_pilot_squad_" + file.pilotSquadCount++
+	local pilot = SpawnPilotInfantry( titan.GetTeam(), squadName, origin, angles, false, info.weapon )
+
+	pilot.SetModel( info.model )
+	pilot.SetTitle( info.name )
+	pilot.SetName( info.name )
+	pilot.s.pilotName <- info.name
+
+	pilot.DisableBehavior( "Assault" )
+	pilot.DisableBehavior( "Follow" )
+	pilot.Anim_Stop()
+	pilot.SetInvulnerable()
+	pilot.NotSolid()
+	pilot.ContextAction_SetBusy() // keeps evac boarding off the Pilot until landed
+
+	// the Titan is now empty
+	delete titan.s.pilotInfo
+	GiveTitanPilot( titan, false )
+	titan.SetInvulnerable()
+
+	titan.EndSignal( "OnDeath" )
+	titan.EndSignal( "OnDestroy" )
+	pilot.EndSignal( "OnDeath" )
+	pilot.EndSignal( "OnDestroy" )
+
+	OnThreadEnd(
+		function() : ( titan, pilot, standing, angles )
+		{
+			if ( IsValid( titan ) && IsAlive( titan ) )
+			{
+				titan.ClearInvulnerable()
+				if ( !standing )
+				{
+					thread PlayAnimGravity( titan, "at_hotdrop_quickstand" )
+					SetStanceStand( titan.GetTitanSoul() )
+				}
+			}
+
+			if ( !IsValid( pilot ) || !IsAlive( pilot ) )
+				return
+
+			pilot.ClearParent()
+			pilot.Anim_Stop()
+			pilot.Solid()
+			pilot.ClearInvulnerable()
+
+			// same boost out the door the player gets
+			local forward = angles.AnglesToForward()
+			local up = angles.AnglesToUp()
+			pilot.SetVelocity( forward * 250 + up * 200 )
+			thread PlayAnimGravity( pilot, "Jump_float_MP" )
+			thread NPCPilotDisembarkLanding( pilot )
+		}
+	)
+
+	if ( titanType == "ogre" )
+		ShowMainTitanWeapons( titan )
+
+	local pilotAnim = "pt_dismount_" + titanType + ( standing ? "_stand" : "_crouch" )
+	local audio = titanType + ( standing ? "_Disembark_Standing_3P" : "_Disembark_Kneeling_3P" )
+
+	local sequence = CreateFirstPersonSequence()
+	sequence.blendTime = 0
+	sequence.teleport = true
+	sequence.attachment = "hijack"
+	sequence.thirdPersonAnim = pilotAnim
+	sequence.useAnimatedRefAttachment = true
+
+	local titanSequence = CreateFirstPersonSequence()
+	titanSequence.blendTime = 0
+	titanSequence.thirdPersonAnim = standing ? "at_dismount_stand" : "at_dismount_crouch"
+	if ( !standing )
+		titanSequence.thirdPersonAnimIdle = "at_MP_embark_idle_blended"
+	titanSequence.gravity = true
+	titanSequence.origin = origin
+	titanSequence.angles = angles
+
+	thread FirstPersonSequence( titanSequence, titan )
+	thread FirstPersonSequence( sequence, pilot, titan )
+	EmitSoundOnEntity( titan, audio )
+	thread NPCPilotClearParentBeforeIntersect( pilot, titan )
+
+	if ( !standing )
+		SetStanceKneel( soul )
+
+	HideTitanEyePartial( titan )
+
+	pilot.WaittillAnimDone()
+}
+
+function NPCPilotDisembarkLanding( pilot )
+{
+	pilot.EndSignal( "OnDeath" )
+	pilot.EndSignal( "OnDestroy" )
+
+	waitthread ClearGooser( pilot ) // hands the AI back on landing
+	pilot.ContextAction_ClearBusy()
+}
+
+// stops the anim early if it would carry the pilot into a wall
+function NPCPilotClearParentBeforeIntersect( pilot, titan )
+{
+	pilot.EndSignal( "OnDeath" )
+	pilot.EndSignal( "OnDestroy" )
+	pilot.EndSignal( "OnAnimationDone" )
+	pilot.EndSignal( "OnAnimationInterrupted" )
+	titan.EndSignal( "OnDestroy" )
+
+	wait 0.25
+
+	local lastOrigin = pilot.GetOrigin()
+	while ( !EntityInSolid( pilot, titan, 24 ) )
+	{
+		lastOrigin = pilot.GetOrigin()
+		wait 0
+	}
+
+	pilot.ClearParent()
+	pilot.SetOrigin( lastOrigin )
+	pilot.Anim_Stop()
+}
+
 
 function FakeEject_NPC_PilotLanding( pilot )
 {
