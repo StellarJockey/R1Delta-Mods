@@ -10,7 +10,7 @@
 		ypos					0
 		tabPosition				0
 
-		navUp					MapButton47
+		navUp					MapButton69
 		navDown					MapButton1
 	}
 
@@ -716,6 +716,336 @@
 		pin_to_sibling_corner	2
 
 		navUp					MapButton46
+		navDown					MapButton48
+	}
+
+	MapButton48
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				48
+
+		pin_to_sibling			MapButton47
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton47
+		navDown					MapButton49
+	}
+
+	MapButton49
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				49
+
+		pin_to_sibling			MapButton48
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton48
+		navDown					MapButton50
+	}
+
+	MapButton50
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				50
+
+		pin_to_sibling			MapButton49
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton49
+		navDown					MapButton51
+	}
+
+	MapButton51
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				51
+
+		pin_to_sibling			MapButton50
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton50
+		navDown					MapButton52
+	}
+
+	MapButton52
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				52
+
+		pin_to_sibling			MapButton51
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton51
+		navDown					MapButton53
+	}
+
+	MapButton53
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				53
+
+		pin_to_sibling			MapButton52
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton52
+		navDown					MapButton54
+	}
+
+	MapButton54
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				54
+
+		pin_to_sibling			MapButton53
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton53
+		navDown					MapButton55
+	}
+
+	MapButton55
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				55
+
+		pin_to_sibling			MapButton54
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton54
+		navDown					MapButton56
+	}
+
+	MapButton56
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				56
+
+		pin_to_sibling			MapButton55
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton55
+		navDown					MapButton57
+	}
+
+	MapButton57
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				57
+
+		pin_to_sibling			MapButton56
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton56
+		navDown					MapButton58
+	}
+
+	MapButton58
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				58
+
+		pin_to_sibling			MapButton57
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton57
+		navDown					MapButton59
+	}
+
+	MapButton59
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				59
+
+		pin_to_sibling			MapButton58
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton58
+		navDown					MapButton60
+	}
+
+	MapButton60
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				60
+
+		pin_to_sibling			MapButton59
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton59
+		navDown					MapButton61
+	}
+
+	MapButton61
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				61
+
+		pin_to_sibling			MapButton60
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton60
+		navDown					MapButton62
+	}
+
+	MapButton62
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				62
+
+		pin_to_sibling			MapButton61
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton61
+		navDown					MapButton63
+	}
+
+	MapButton63
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				63
+
+		pin_to_sibling			MapButton62
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton62
+		navDown					MapButton64
+	}
+
+	MapButton64
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				64
+
+		pin_to_sibling			MapButton63
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton63
+		navDown					MapButton65
+	}
+
+	MapButton65
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				65
+
+		pin_to_sibling			MapButton64
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton64
+		navDown					MapButton66
+	}
+
+	MapButton66
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				66
+
+		pin_to_sibling			MapButton65
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton65
+		navDown					MapButton67
+	}
+
+	MapButton67
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				67
+
+		pin_to_sibling			MapButton66
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton66
+		navDown					MapButton68
+	}
+
+	MapButton68
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				68
+
+		pin_to_sibling			MapButton67
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton67
+		navDown					MapButton69
+	}
+
+	MapButton69
+	{
+		ControlName				BaseModHybridButton
+		InheritProperties		CompactButton
+		classname				MapButtonClass
+		scriptID				69
+
+		pin_to_sibling			MapButton68
+		pin_corner_to_sibling	0
+		pin_to_sibling_corner	2
+
+		navUp					MapButton68
 		navDown					MapButton0
 	}
 }

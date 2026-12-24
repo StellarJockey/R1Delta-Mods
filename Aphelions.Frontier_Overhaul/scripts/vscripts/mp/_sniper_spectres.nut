@@ -54,6 +54,7 @@ function MakeSniperSpectre( sniper )
 	sniper.Signal( "Stop_SimulateGrenadeThink" )
 	sniper.TakeOffhandWeapon( 0 )
 	sniper.AllowSpectreTraverse( true )
+	sniper.SetLookDist( 120000 )
 
 	if ( GameRules.GetGameMode() == COOPERATIVE )
 	{

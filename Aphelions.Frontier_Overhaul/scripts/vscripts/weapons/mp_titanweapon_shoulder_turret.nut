@@ -234,11 +234,11 @@ function UpdateShoulderTurretTargetUI( ownerPlayer, target )
 
 function OnWeaponActivate( activateParams )
 {
-	EmitSoundOnEntity( turret, "Coop_Weapon_SentryGun_Loop_3P" )
+	SetLoopingWeaponSound_1p3p( "Coop_Weapon_SentryGun_FirstShot_3P", "Coop_Weapon_SentryGun_Loop_3P", "Coop_Weapon_SentryGun_LoopEnd_3P",
+								"Coop_Weapon_SentryGun_FirstShot_3P", "Coop_Weapon_SentryGun_Loop_3P", "Coop_Weapon_SentryGun_LoopEnd_3P" )
 }
 
 function OnWeaponDeactivate( deactivateParams )
 {
-	StopSoundOnEntity( turret, "Coop_Weapon_SentryGun_Loop_3P" )
-	EmitSoundOnEntity( turret, "Coop_Weapon_SentryGun_LoopEnd_3P" )
+	self.ClearLoopingWeaponSound()
 }

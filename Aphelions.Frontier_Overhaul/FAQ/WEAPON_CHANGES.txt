@@ -15,7 +15,6 @@ EVA-8 SHOTGUN:
 * Slightly buffed the range for the player
 * Headshots have been enabled
 * Leadwall mod reduces damage by only 9% instead of 17% (i.e. the Twin-B version)
-* Added a Full-Auto mod (fire rate is a bit slower than the Burn Card version)
 * Added a Pump-Action mod that does more damage with higher range but with a slower fire rate
 
 Beringer SM-12:
@@ -23,6 +22,7 @@ Beringer SM-12:
 * We already have plenty of SMGs, and its design was very low quality
 * So I upscaled its base texture and gave it a complete redeisgn by hand
 * It has now been remade as an automatic shotgun, like a Frontier Saiga-12K
+* Sounds were taken from SebValentine's Improved Weapon Sounds V7 for S.T.A.L.K.E.R.: Call of Pripyat
 
 M-18 VOLT SMG:
 * Added the Volt SMG from Titanfall 2
@@ -64,9 +64,11 @@ TWIN-B:
 * Does enough damage to one-shot grunt captains (250 health) at close range 
 * Added Double Tap mod to fire both barrels (almost) at once
 * Added the dark mode skin, since its base skin doesn't fit TF1's art style
+* Added better weapon sounds taken from Counter-Strike 2
 
 WINGMAN ELITE:
 * Added Wingman Elite from Titanfall 2
+* Added better weapon sounds taken from Counter-Strike 2
 
 ////////////////////////////////////////
 ////// PILOT ORDNANCE + TACTICAL ///////
@@ -128,6 +130,7 @@ AG-8 THUNDERBOLT:
 * Gun will "overheat" if ammo depletes, locking you out of firing until all ammo has regenerated
 * 50% movement speed penalty is applied when firing
 * Added the dark mode skin, since its base skin doesn't fit TF1's art style
+* Added better weapon sounds taken from Deep Rock Galactic and Left 4 Dead
 
 //////////////////////////////
 /////// TITAN ORDNANCE ///////
