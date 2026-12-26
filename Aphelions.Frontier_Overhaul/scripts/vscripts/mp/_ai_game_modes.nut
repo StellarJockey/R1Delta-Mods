@@ -1344,8 +1344,8 @@ function NPCPilotWaveThink( team )
         // Wait a set interval before rolling for the next potential wave
        wait RandomFloat( 60.0, 120.0 )
 
-        // 45% chance to spawn a pilot pod
-        if ( RandomFloat( 0.0, 1.0 ) > 0.45 )
+        // 35% chance to spawn a pilot pod
+        if ( RandomFloat( 0.0, 1.0 ) > 0.35 )
             continue
 
         // Find valid spawn points for the wave

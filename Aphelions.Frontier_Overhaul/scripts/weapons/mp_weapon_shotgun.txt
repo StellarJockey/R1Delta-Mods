@@ -266,8 +266,8 @@ WeaponData
 
 	"npc_min_burst"									"1"
 	"npc_max_burst"									"1"
-	"rest_time_between_bursts_min"					"0.5"
-	"rest_time_between_bursts_max"					"0.5"
+	"rest_time_between_bursts_min"					"0.65"
+	"rest_time_between_bursts_max"					"1.0"
 	"npc_vortex_block"								"1"
 
 	// WeaponED Unhandled Key/Values and custom script Key/Values

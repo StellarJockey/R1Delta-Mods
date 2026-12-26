@@ -119,6 +119,14 @@ function Evac_Intercept( npc )
 
 	while ( !Flag( "EvacShipLeave" ) )
 	{
+		// a Titan still dropping in or kneeling for its Pilot can't take orders yet:
+		// SendAIToAssaultPoint's Anim_Stop would freeze it in mid-air
+		if ( isTitan && !NPCTitanIsStanding( npc ) )
+		{
+			wait 0.5
+			continue
+		}
+
 		if ( "isFO_Titan" in npc.s && Distance( npc.GetOrigin(), dest ) < EVACBUDDIES_DISEMBARK_RADIUS )
 			waitthread NPCPilotDisembarkTitan( npc )
 

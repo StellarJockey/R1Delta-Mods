@@ -126,7 +126,7 @@ function OnClientAnimEvent( name )
 		else
 			self.PlayWeaponEffect( "wpn_shelleject_titan_shot_fp", "wpn_shelleject_pistol", "shell" )
 	}
-
+	
 }
 
 function OnWeaponStartZoomIn()

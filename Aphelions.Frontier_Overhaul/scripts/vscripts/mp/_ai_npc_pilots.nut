@@ -530,6 +530,7 @@ function NPCPilotCloak( npc, enemy, duration )
 	SniperCloak( npc )
 	wait duration
 }
+Globalize( NPCPilotCloak )
 
 function NPCPilotStim( npc, enemy, duration )
 {
