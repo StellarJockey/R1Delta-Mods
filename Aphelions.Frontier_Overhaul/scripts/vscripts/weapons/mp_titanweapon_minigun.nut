@@ -3,8 +3,11 @@ chargeDownSoundDuration <- 1.0
 
 RegisterSignal( "OnDeactivate" )
 const MINIGUN_COOL_DELAY = 1.0
+const MINIGUN_COOLDOWN_TIME = 5.0
+const MINIGUN_COOLDOWN_VENT_MOD = 3.5
 const TITAN_SLOW_SPEED = 0.5
-const MINIGUN_REGEN_RATE = 25.0
+const TITAN_SLOW_SPEED_ALLOYS = 0.65
+const MINIGUN_REGEN_RATE = 25.0         // regens 25 ammo per second
 
 function OnWeaponActivate( activateParams )
 {
@@ -84,52 +87,39 @@ function MinigunMovementThink( weapon )
 function ServerMinigunLogic( weapon, owner )
 {
     local currentTime = Time()
-    local hasExtAmmo = weapon.HasMod( "extended_ammo" )
-    local maxAmmo = self.GetWeaponModSetting( "ammo_clip_size" )
-    local reloadTime = hasExtAmmo ? 5.6 : 4.0
+    local maxAmmo = weapon.GetWeaponModSetting( "ammo_clip_size" )
+    local isOverheated = currentTime < weapon.s.overheatEndTime
+    local isFiring = !isOverheated && (currentTime - weapon.s.lastFireTime < 0.25)
 
-    // Overheat logic
-    if ( currentTime < weapon.s.overheatEndTime )
+    // Overheat only locks the trigger; ammo regenerates below as usual
+    if ( isOverheated )
     {
         weapon.SetNextAttackAllowedTime( weapon.s.overheatEndTime )
-        owner.SetMoveSpeedScale( 1.0 )
 
-        local fillRatio = 1.0 - ((weapon.s.overheatEndTime - currentTime) / reloadTime)
-        weapon.SetWeaponPrimaryClipCount( max( 0, (fillRatio * maxAmmo).tointeger() ) )
-        
         if ( !weapon.s.overheatNotificationShown )
-        {
             EmitSoundOnEntity( owner, "titan_dryfire" )
-            weapon.s.overheatNotificationShown = true
-        }
-        return
     }
+    weapon.s.overheatNotificationShown = isOverheated
 
-    // Normal operation
-    weapon.s.overheatNotificationShown = false
-    local isFiring = (currentTime - weapon.s.lastFireTime < 0.25)
-    
-    owner.SetMoveSpeedScale( isFiring ? TITAN_SLOW_SPEED : 1.0 )
+    local speedScale = ( weapon.HasMod( "lighter_alloys" ) ? TITAN_SLOW_SPEED_ALLOYS : TITAN_SLOW_SPEED )
+    owner.SetMoveSpeedScale( isFiring ? speedScale : 1.0 )
 
     // Ammo regen logic
-    if ( !isFiring )
+    local currentAmmo = weapon.GetWeaponPrimaryClipCount()
+    if ( currentAmmo < maxAmmo && (currentTime - weapon.s.lastFireTime > MINIGUN_COOL_DELAY) )
     {
-        local currentAmmo = weapon.GetWeaponPrimaryClipCount()
-        if ( currentAmmo < maxAmmo && (currentTime - weapon.s.lastFireTime > MINIGUN_COOL_DELAY) )
-        {
-            weapon.s.partialAmmo += ((currentTime - weapon.s.lastRegenTime) * MINIGUN_REGEN_RATE)
-            local ammoToAdd = weapon.s.partialAmmo.tointeger()
+        weapon.s.partialAmmo += ((currentTime - weapon.s.lastRegenTime) * MINIGUN_REGEN_RATE)
+        local ammoToAdd = weapon.s.partialAmmo.tointeger()
 
-            if ( ammoToAdd > 0 )
-            {
-                weapon.SetWeaponPrimaryClipCount( min( maxAmmo, currentAmmo + ammoToAdd ) )
-                weapon.s.partialAmmo -= ammoToAdd
-            }
-        }
-        else
+        if ( ammoToAdd > 0 )
         {
-            weapon.s.partialAmmo = 0.0
+            weapon.SetWeaponPrimaryClipCount( min( maxAmmo, currentAmmo + ammoToAdd ) )
+            weapon.s.partialAmmo -= ammoToAdd
         }
+    }
+    else
+    {
+        weapon.s.partialAmmo = 0.0
     }
     weapon.s.lastRegenTime = currentTime
 }
@@ -164,9 +154,13 @@ function OnWeaponPrimaryAttack( attackParams )
     self.FireWeaponBullet( attackParams.pos, attackParams.dir, 1, damageTypes.LargeCaliber | DF_STOPS_TITAN_REGEN )
     // self.FireWeaponBullet( attackParams.pos, attackParams.dir, 1, damageTypes.Electric | DF_STOPS_TITAN_REGEN )
 
+    // Standard overheat lasts 5 (4 + 1) seconds
+    // Venting mod lasts 3.5 (2.5 + 1) seconds
+    local overheatTime = ( self.HasMod( "improved_venting" ) ? MINIGUN_COOLDOWN_VENT_MOD : MINIGUN_COOLDOWN_TIME )
+
     if ( self.GetWeaponPrimaryClipCount() <= 1 )
     {
-        self.s.overheatEndTime = Time() + 5.0
+        self.s.overheatEndTime = Time() + overheatTime
         if ( IsServer() )
         {
             self.SetNextAttackAllowedTime( self.s.overheatEndTime )
@@ -191,8 +185,21 @@ function OnWeaponChargeBegin( chargeParams )
 
 function OnWeaponChargeEnd( chargeParams )
 {
-    StopSoundOnEntity
+    if ( IsClient() && InPrediction() && !IsFirstTimePredicted() )
+		return
+
+	local chargeFraction = self.GetWeaponChargeFraction()
+	local seekFrac = chargeDownSoundDuration * chargeFraction
+	local seekTime = max( (1 - (seekFrac * chargeDownSoundDuration)), 0 )
+
+    StopSoundOnEntity( self, "Weapon_Titan_Minigun_WindUp" )
     EmitSoundOnEntity( self, "Weapon_Titan_Minigun_WindDown" )
+
+	if ( IsClient() )
+		EmitSoundOnEntityWithSeek( self, "Weapon_Titan_Minigun_WindDown", seekTime )
+	else
+		EmitSoundOnEntityExceptToPlayerWithSeek( self, self.GetWeaponOwner(), "Weapon_Titan_Minigun_WindDown", seekTime )
+
 }
 
 function OnWeaponStartZoomIn()
@@ -213,3 +220,31 @@ function OnWeaponOwnerChanged( changeParams )
 			UpdateViewmodelAmmo()
 	}
 }
+
+// Sets the orange glow's strength: 0 at full ammo, 1 at empty
+function VMTCallback_MinigunAmmoCharge( ent )
+{
+	local weapon = ent
+	if ( ent.IsPlayer() )
+		weapon = ent.GetActiveWeapon()
+	else if ( !( "GetWeaponPrimaryClipCount" in ent ) )   // first-person viewmodel
+		weapon = GetLocalViewPlayer().GetActiveWeapon()
+
+	if ( !IsValid( weapon ) || weapon.GetClassname() != "mp_titanweapon_minigun" )
+		return 0.0
+
+	// ammo count can only be read on your own weapon
+	if ( weapon.GetWeaponOwner() != GetLocalViewPlayer() )
+		return 0.0
+
+	// clip sizes must match the weapon .txt
+	local maxAmmo = 100.0
+	if ( weapon.HasMod( "ammo_belt" ) )
+		maxAmmo = 140.0
+	if ( weapon.HasMod( "burn_mod_thunderbolt" ) )
+		maxAmmo = 200.0
+
+	local depletion = 1.0 - ( weapon.GetWeaponPrimaryClipCount() / maxAmmo )
+	return max( 0.0, min( 1.0, depletion / 0.5) ) // heat visual peaks at 50%
+}
+Globalize( VMTCallback_MinigunAmmoCharge )

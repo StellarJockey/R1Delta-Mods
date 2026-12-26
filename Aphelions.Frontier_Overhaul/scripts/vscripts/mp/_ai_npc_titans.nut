@@ -27,6 +27,7 @@ function main()
 	Globalize( PilotReveal )
     Globalize( GiveTitanPilotModel )
     Globalize( NPCPilotEmbarkTitan )
+    Globalize( NPCTitanIsStanding )
 	Globalize( NPCPilotDisembarkTitan )
     Globalize( TrackTitan )
 
@@ -479,14 +480,14 @@ function CreateTitanForTeam( team, spawnPoint, spawnOrigin, spawnAngles )
 
     local weaponMods = []
     local weaponModPools = {
-        mp_titanweapon_40mm            = [ null, null, "burst", "burst", "extended_ammo", "extended_ammo", "burn_mod_titan_40mm", ],
+        mp_titanweapon_40mm            = [ null, null, "extended_ammo", "extended_ammo", "burst", "burst", "burn_mod_titan_40mm", ],
         mp_titanweapon_xo16            = [ null, null, "extended_ammo", "extended_ammo", "burst", "burst", "accelerator", "accelerator", "burn_mod_titan_xo16", ],
         mp_titanweapon_sniper          = [ null, "extended_ammo", ],
         mp_titanweapon_arc_cannon      = [ null, null, "capacitor", "capacitor", "burn_mod_titan_arc_cannon", ],  
-        mp_titanweapon_rocket_launcher = [ null, null, "rapid_fire_missiles", "rapid_fire_missiles", "extended_ammo", "extended_ammo", "burn_mod_titan_rocket_launcher", ],
-        mp_titanweapon_triple_threat   = [ null, null, "mine_field", "mine_field", "extended_ammo", "extended_ammo", "burn_mod_titan_triple_threat", ],
-        mp_titanweapon_shotgun         = [ null, "extended_ammo", "shredder_rounds", ],
-		mp_titanweapon_minigun         = [ null, "extended_ammo", ],
+        mp_titanweapon_rocket_launcher = [ null, null, "extended_ammo", "extended_ammo", "rapid_fire_missiles", "rapid_fire_missiles", "burn_mod_titan_rocket_launcher", ],
+        mp_titanweapon_triple_threat   = [ null, null, "extended_ammo", "extended_ammo", "mine_field", "mine_field", "burn_mod_titan_triple_threat", ],
+        mp_titanweapon_shotgun         = [ null, null, "extended_ammo", "extended_ammo", "shredder_rounds", "shredder_rounds", "burn_mod_titan_shotgun", ],
+		mp_titanweapon_minigun         = [ null, null, "ammo_belt", "ammo_belt", "lighter_alloys", "lighter_alloys", "improved_venting", "improved_venting", "burn_mod_thunderbolt", ],
     }
 
     local primaryWeapon = titanDataTable.primary
@@ -595,7 +596,10 @@ function TitanStandUpHandle( pilot, titan )
 		function() : ( titan )
 		{
 			if ( IsValid( titan ) && IsAlive( titan ) && !TitanHasPilotInTitan( titan ) )
-			thread PlayAnimGravity( titan, "at_hotdrop_quickstand" )
+			{
+				thread PlayAnimGravity( titan, "at_hotdrop_quickstand" )
+				SetStanceStand( titan.GetTitanSoul() )
+			}
 		}
 	)
 	WaitForever()
@@ -1747,10 +1751,24 @@ function FakeEject_NPC_PilotThread( team, titanOrigin, titanAngles, info, nuclea
 	pilot.SetVelocity( velocity )
 	thread PlayAnimGravity( pilot, "Jump_float_MP" )
 
+	if ( RandomFloat( 0.0, 1.0 ) <= 0.35 )
+	{
+		local enemy = pilot.GetEnemy()
+		local duration = RandomFloat( 3.5, 9.0 )
+		thread NPCPilotCloak( pilot, enemy, duration )
+	}
+
 	thread FakeEject_NPC_PilotLanding( pilot )
 	thread ClearGooser( pilot )
 }
 
+
+// false from the start of a hotdrop until the Titan has stood up
+function NPCTitanIsStanding( titan )
+{
+	local soul = titan.GetTitanSoul()
+	return IsValid( soul ) && soul.GetStance() >= STANCE_STANDING
+}
 
 // NPC version of PlayerDisembarksTitan (_titan_embark.nut), third person only
 // Usage: thread NPCPilotDisembarkTitan( titan )

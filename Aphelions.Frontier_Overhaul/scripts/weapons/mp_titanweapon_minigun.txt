@@ -74,9 +74,9 @@ WeaponData
 	"critical_hit_damage_scale"						"2.5" 
 
 	// Ammo
-	"ammo_stockpile_max"							"50000"
+	"ammo_stockpile_max"							"100"
 	"ammo_clip_size"   								"100" //"60"
-	"ammo_default_total"							"50000"
+	"ammo_default_total"							"100"
 
 	// Behavior
 	"fire_rate"										"15"
@@ -111,7 +111,7 @@ WeaponData
 
 	// Charge Behavior
 	"charge_time" 						 			"0.5" //	"0.01"
-	"charge_cooldown_time"							"3.5"
+	"charge_cooldown_time"							"4.0"
 	"charge_cooldown_delay"   						"0.1"
 	"charge_end_forces_fire"						 "1"
 
@@ -285,9 +285,21 @@ WeaponData
 		// "improve_rifling"			"59061"
 
 
-		"extended_ammo"
+		"ammo_belt"
 		{
 			"ammo_clip_size"   								"140"
+			"ammo_stockpile_max"							"140"
+			"ammo_default_total"							"140"
+		}
+
+		"lighter_alloys"
+		{
+
+		}
+
+		"improved_venting"
+		{
+
 		}
 
 		"accelerator" 
@@ -385,7 +397,10 @@ WeaponData
 			"crosshair_index"								"1"
 			"is_burn_mod"									"1"
 
-			"ammo_clip_size"   								"200" //"60"
+			"ammo_stockpile_max"							"200"
+			"ammo_default_total"							"200"
+
+			"ammo_clip_size"   								"200"
 		}
 	}
 

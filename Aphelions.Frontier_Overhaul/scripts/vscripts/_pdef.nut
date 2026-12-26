@@ -353,6 +353,9 @@ function InitPersistence()
 		hydraulic_launcher = 30
 		shredder_rounds = 31
 		plasma_rifle = 32
+		lighter_alloys = 33
+		improved_venting = 34
+		ammo_belt = 35
     }
 
     AddPersistenceEnum("titanMod", titanMod)
@@ -711,8 +714,9 @@ function InitPersistence()
 		mp_weapon_dmr_scope_10x = 126,
 		mp_weapon_dmr_scope_12x = 127
 
+		// FRONTIER OVERHAUL MODS
 		mp_titanweapon_shotgun_shredder_rounds = 128,
-		mp_titanweapon_minigun_extended_ammo = 129,
+		mp_titanweapon_minigun_ammo_belt = 129,
 		
 		mp_weapon_shotgun_auto_converter = 130,
 		mp_weapon_mgl_extended_ammo = 131,
@@ -784,7 +788,8 @@ function InitPersistence()
 
 		mp_weapon_semipistol_slammer = 188,
 		mp_weapon_throwing_knife_burn_mod_throwing_knife = 189,
-
+		mp_titanweapon_minigun_lighter_alloys = 190,
+		mp_titanweapon_minigun_improved_venting = 191,
     }
 
     AddPersistenceEnum("modsCombined", modsCombined)
@@ -982,6 +987,8 @@ function InitPersistence()
 		bc_pdw_m2 = 85,
 		bc_sm12_m2 = 86,
 		bc_throwing_knife_m2 = 87,
+		pas_super_deployable_cover = 88,
+		bc_hologram_m2 = 89,
     }
 	::struct_activeBurnCardData <- {
 		cardRef = null,

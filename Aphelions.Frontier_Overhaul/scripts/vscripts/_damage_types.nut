@@ -446,6 +446,9 @@ enum eModSourceId
 	titan_piercer
 	gunslinger
 	auto_converter
+	lighter_alloys
+	improved_venting
+	ammo_belt
 	
 	burn_mod_wingman_elite
 	burn_mod_volt
@@ -534,6 +537,9 @@ modNameStrings[ eModSourceId.kick_switch] 					<- "Kick Switch"
 modNameStrings[ eModSourceId.laser_sight] 					<- "Laser Sight"
 modNameStrings[ eModSourceId.titan_piercer] 				<- "Titan Piercer"
 modNameStrings[ eModSourceId.gunslinger] 					<- "Gunslinger"
+modNameStrings[ eModSourceId.ammo_belt]						<- "Enhanced Ammo Belt"
+modNameStrings[ eModSourceId.lighter_alloys]				<- "Light-Weight Alloys"
+modNameStrings[ eModSourceId.improved_venting]				<- "Convective Airflow"
 modNameStrings[ eModSourceId.burn_mod_wingman_elite] 		<- "Amped Wingman Elite"
 modNameStrings[ eModSourceId.burn_mod_volt ] 				<- "Amped Volt"
 modNameStrings[ eModSourceId.burn_mod_flatline ]			<- "Amped Flatline"

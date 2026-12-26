@@ -1973,7 +1973,7 @@ const COOP_SENTRY_TURRET_MAX_COUNT_INV		= 3
 const COOP_TURRET_TOTAL_KILLS_TO_LEVEL_UP	= 10
 const COOP_TURRET_TITAN_KILLS_TO_LEVEL_UP	= 1
 
-const TD_GENERATOR_HEALTH				= 60000.0   // 30000.0 
+const TD_GENERATOR_HEALTH				= 60000.0   // 30000.0, FO doubles the harvester health
 const TD_GENERATOR_SHIELD_HEALTH		= 3000.0
 const GENERATOR_SHIELD_REGEN_DELAY		= 10.0
 const GENERATOR_SHIELD_REGEN_TIME		= 10.0
@@ -2764,7 +2764,6 @@ const R1D_SCRIPT_MAX_COOP_PLAYERS = 32
 /////// FRONTIER OVERHAUL STUFF ////////
 ////////////////////////////////////////
 
-
 // WEAPONS
 const WEAPON_WINGMAN_ELITE_NAME = "mp_weapon_wingman_elite"
 const WEAPON_VOLT_NAME = "mp_weapon_volt"
@@ -2864,3 +2863,7 @@ const KICK_SWITCH_LONGDESC = 				"This mod gives the Flatline a rotated compensa
 const ENHANCED_QUIVER_LONGDESC = 			"This mod adds extra arrows to your reserve, increasing the amount you can fire before running out."
 const EXPLOSIVE_ARROWS_LONGDESC =			"This mod gives the Bocek explosive-tipped arrowheads that deal splash damage around the point of impact, though they will deal less direct damage to human targets."
 const MOD_AUTO_PDW_LONGDESC =       		"This mod enables the Prowler to fire fully automatically at 798 RPM. However, this comes at the cost of a higher recoil."
+
+const LIGHTER_ALLOYS_LONGDESC =				"This mod reduces your movement speed penalty while firing the Thunderbolt minigun from 50% to 35%, allowing you to stay more mobile."
+const MINIGUN_AMMO_LONGDESC =				"This mod adds more ammo to your minigun's reserve, meaning you can fire it for longer before it overheats."
+const IMPROVED_VENTING_LONGDESC =			"This mod improves the heat dissipation for all six of the weapon's barrels, reducing the overheat lockout time from 5 seconds 3.5 seconds."
