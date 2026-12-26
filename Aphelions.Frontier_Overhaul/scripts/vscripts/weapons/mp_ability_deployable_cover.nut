@@ -1,7 +1,5 @@
-const MAX_PROXIMITY_MINES_IN_WORLD = 3  // if more than this are thrown, the oldest one gets cleaned up
 const THROW_POWER = 620
 const ATTACH_SFX = "Weapon_ProximityMine_Land"
-const WARNING_SFX = "Weapon_ProximityMine_ArmedBeep"
 const COVER_SHIELD_HEALTH = 32000
 
 function ProximityMinePrecache()
@@ -28,10 +26,11 @@ function OnWeaponDeactivate( deactivateParams )
 
 function OnWeaponTossReleaseAnimEvent( attackParams )
 {
+	local player = self.GetWeaponOwner()
+
 	if ( IsClient() && !self.ShouldPredictProjectiles() )
 		return
 
-	local player = self.GetWeaponOwner()
 
 	local attackPos
 	if ( IsValid( player ) )
@@ -44,17 +43,6 @@ function OnWeaponTossReleaseAnimEvent( attackParams )
 
 	local fuseTime = 0	// infinite
 
-	if( IsServer() )
-	{
-		// If already at the proximity mine in world limit, remove the oldest
-		ArrayRemoveInvalid( player.s.activeProximityMines )
-		if ( player.s.activeProximityMines.len() > MAX_PROXIMITY_MINES_IN_WORLD )
-		{
-			local oldestProximityMine = player.s.activeProximityMines[ 0 ]
-			CleanupPlayerProximityMine( player, oldestProximityMine )
-		}
-	}
-
 	local proximityMine = self.FireWeaponGrenade( attackPos, velocity, angularVelocity, fuseTime, damageTypes.Explosive, damageTypes.Explosive, PROJECTILE_PREDICTED, true, true )
 
 	if ( proximityMine )
@@ -63,11 +51,8 @@ function OnWeaponTossReleaseAnimEvent( attackParams )
 		{
 			EmitSoundOnEntityExceptToPlayer( player, player, "weapon_proximitymine_throw" )
 			Grenade_Init( proximityMine, self )
-			local duration = self.GetWeaponModSetting( "fire_duration" )
-			// thread ProximityMineSpawnShield( proximityMine, duration )
-			
-			// Start the cooldown system
-			thread ManageDeployableCoverCooldown( self, player )
+				
+			thread ManageDeployableCoverCooldown( self, player, proximityMine )
 		}
 	}
 	return 1
@@ -87,7 +72,7 @@ function GetProximityMineThrowVelocity( player, baseAngles )
 function OnProjectileCollision( collisionParams )
 {
 	local bounceDot = 1.0  // sets the dot of the normals it'll stick to
-	local result = PlantStickyEntity( self, collisionParams, bounceDot, Vector( 90, 0, 0 ), false, Vector( 0, 0, -3.9 ) )
+	PlantStickyEntity( self, collisionParams, bounceDot, Vector( 90, 0, 0 ), false, Vector( 0, 0, -3.9 ) )
 
 	if ( IsServer() )
 	{
@@ -101,64 +86,53 @@ function OnProjectileCollision( collisionParams )
 
 		EmitSoundOnEntity( self, ATTACH_SFX )
 
-		// start trap warning beep
-		thread EnableTrapWarningSound( self, PROXIMITY_MINE_ARMING_DELAY, WARNING_SFX )
-
-		// Spawn shield in its own thread (lifetime seconds)
-		local duration = self.GetWeaponInfoFileKeyField( "fire_duration" )
-		thread ProximityMineSpawnShield( self, duration )
-
-		// if player is rodeoing a Titan and we stickied the mine onto the Titan, set lastAttackTime accordingly
-		if ( result )
+		// Spawn one shield per projectile, however many times it bounces
+		if ( !( "shieldStarted" in self.s ) )
 		{
-			local entAttachedTo = self.GetParent()
-			if ( !IsValid( entAttachedTo ) )
-				return
-
-			if ( !player.IsPlayer() ) //If an NPC Titan has vortexed a prox mine and fires it back out
-				return
-
-			local titanSoulRodeoed = player.GetTitanSoulBeingRodeoed()
-			if ( !IsValid( titanSoulRodeoed ) )
-				return
-
-			local titan = titanSoulRodeoed.GetTitan()
-
-			if ( IsAlive( titan ) && titan == entAttachedTo )
-				titanSoulRodeoed.SetLastRodeoHitTime( Time() )
+			self.s.shieldStarted <- true
+			local duration = self.GetWeaponInfoFileKeyField( "fire_duration" )
+			thread ProximityMineSpawnShield( self, duration )
 		}
 	}
 }
 
-function ManageDeployableCoverCooldown( weapon, player )
+function ManageDeployableCoverCooldown( weapon, player, mine )
 {
-	Assert( IsServer() )
-	
-	if ( !IsValid( weapon ) || !IsValid( player ) )
-		return
-	
-	// Get cooldown duration from weapon mod settings
-	// Same as *0.66 OG value
-	local cooldown = PlayerHasPassive( player, PAS_POWER_CELL) ? 16.67 : 25.0
-	
-	// Wait for cooldown to expire
-	Wait( cooldown )
-	
-	// Restore ammo after cooldown
-	if ( IsValid( weapon ) && IsValid( player ) )
-	{
-		weapon.SetWeaponPrimaryClipCount( 1 )
-		EmitSoundOnEntityOnlyToPlayer( player, player, "pilot_specialability_replenished" )
-	}
+    weapon.EndSignal( "OnDestroy" )
+
+    WaitEndFrame()
+    weapon.SetNextAttackAllowedTime( Time() + 999 )   // in flight: bar stays full
+
+    local cooldown = PlayerHasPassive( player, PAS_POWER_CELL ) ? 16.67 : 25.0
+    local duration = weapon.GetWeaponInfoFileKeyField( "fire_duration" ).tofloat()
+    local active = false
+
+    while ( IsValid( mine ) )
+    {
+        if ( !active && "shieldActive" in mine.s )
+        {
+            active = true
+            weapon.SetNextAttackAllowedTime( Time() + duration + cooldown )
+        }
+        wait 0.1
+    }
+
+    // Shield expired, broke, or the projectile was destroyed
+    weapon.SetNextAttackAllowedTime( Time() + cooldown )
+    wait cooldown
+
+    weapon.SetWeaponPrimaryClipCount( 1 )
 }
 
 function ProximityMineSpawnShield( mine, lifetime )
 {
 	Assert( IsServer() )
 
-	// Wait until Planted signal
-	if ( !("s" in mine) || !( "planted" in mine.s ) || !mine.s.planted )
-		mine.WaitSignal( "Planted" )
+	// Wait until it sticks or stops moving, without relying on catching the "Planted" signal
+	local timeout = Time() + 1.5
+	while ( IsValid( mine ) && !mine.s.planted && mine.GetVelocity().Length() > 1 && Time() < timeout )
+		wait 0.05
+		
 		
 	Wait( 0.35 )
 
@@ -178,7 +152,7 @@ function ProximityMineSpawnShield( mine, lifetime )
 
 	local origin = mine.GetOrigin()
 	local angles = mine.GetAngles()
-	local radius = typeof( MINION_BUBBLE_SHIELD_RADIUS ) != "null" ? MINION_BUBBLE_SHIELD_RADIUS : 160
+	local radius = MINION_BUBBLE_SHIELD_RADIUS // 230
 
 	local vortexSphere = CreateEntity( "vortex_sphere" )
 	vortexSphere.kv.spawnflags = 1 | 2    // | 8 // SF_ABSORB_BULLETS | SF_BLOCK_OWNER_WEAPON | SF_ABSORB_CYLINDER
@@ -203,15 +177,10 @@ function ProximityMineSpawnShield( mine, lifetime )
 	DispatchSpawn( vortexSphere, true )
 	EmitSoundOnEntity( mine, "ShieldWall_Deploy" )
 	vortexSphere.Fire( "Enable" )
-
-	// Control-point helper
-	local cpoint = CreateEntity( "info_placement_helper" )
-	cpoint.SetName( UniqueString( "shield_wall_controlpoint" ) )
-	cpoint.SetOrigin( origin )
-	DispatchSpawn( cpoint, false )
+	mine.s.shieldActive <- true
 
 	// Create particle FX
-	local fxname = typeof( FX_SPECTRE_BUBBLESHIELD ) != "null" ? FX_SPECTRE_BUBBLESHIELD : "wpn_laser_blink"
+	local fxname = FX_SPECTRE_BUBBLESHIELD
 	local particleSystem = CreateEntity( "info_particle_system" )
 	particleSystem.kv.start_active = 1
 	particleSystem.kv.VisibilityFlags = 7
@@ -220,24 +189,16 @@ function ProximityMineSpawnShield( mine, lifetime )
 	particleSystem.SetOrigin( origin )
 	DispatchSpawn( particleSystem, false )
 
-	if ( IsValid( particleSystem ) )
-	{
-		particleSystem.SetParent( mine )
-		particleSystem.s.cpoint <- cpoint
-		vortexSphere.s.shieldWallFX <- particleSystem
-	}
-
 	EmitSoundOnEntity( vortexSphere, "BubbleShield_Sustain_Loop" )
 
 	// Centralized cleanup on thread end
 	OnThreadEnd(
-		function() : ( vortexSphere, particleSystem, cpoint, mine, blocker )
+		function() : ( vortexSphere, particleSystem, mine, blocker )
 		{
 			if ( IsValid_ThisFrame( blocker ) )
 				blocker.Kill()
 			if ( IsValid_ThisFrame( particleSystem ) )
 			{
-				particleSystem.ClearParent()
 				particleSystem.Fire( "StopPlayEndCap" )
 				particleSystem.Kill( 1.0 )
 			}
@@ -248,9 +209,6 @@ function ProximityMineSpawnShield( mine, lifetime )
 				EmitSoundOnEntity( vortexSphere, "BubbleShield_End" )
 				vortexSphere.Kill()
 			}
-
-			if ( IsValid_ThisFrame( cpoint ) )
-				cpoint.Kill()
 
 			// Kill the mine as well on completion or early termination
 			if ( IsValid_ThisFrame( mine ) )
@@ -265,12 +223,11 @@ function ProximityMineSpawnShield( mine, lifetime )
 	)
 
 	// Lifetime loop checking for owner validity
-	local elapsed = 0.0
-	local tick = 0.25
-	while ( elapsed < lifetime )
+	// Measure against the clock: counting ticks runs long, because each Wait can overshoot
+	local endTime = Time() + lifetime
+	while ( Time() < endTime )
 	{
-		Wait( tick )
-		elapsed += tick
+		Wait( min( 0.25, endTime - Time() ) )
 
 		if ( !IsValid( mine ) )
 			return

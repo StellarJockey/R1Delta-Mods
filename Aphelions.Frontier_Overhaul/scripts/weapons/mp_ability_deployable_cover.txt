@@ -49,7 +49,7 @@ WeaponData
 	"ammo_default_total"							"1"
 
 	// Behavior
-	"fire_rate"   									"0.1"
+	"fire_rate"   									"2"
 	"fire_duration"									"8.0"
 
 	"deploy_time" 									"0.25"
@@ -103,13 +103,11 @@ WeaponData
 
 		// burn card: Replace Pilot Tactical Ability with longer lasting Deployable Cover.
 		/*
-		pas_super_deployable_cover
+		bc_super_deployable_cover
 		{
 			"fire_duration"  "*2.0"	
+			"is_burn_mod"		"1"
 		}
-		"I cast Circle of Protection."
-		-Bish
-		*/
 	}
 
 	CrosshairData

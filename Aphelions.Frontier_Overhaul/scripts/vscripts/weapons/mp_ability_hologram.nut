@@ -1,27 +1,38 @@
 const HOLOGRAM_DEFAULT_WEAPON = "mp_weapon_rspn101"
-const HOLOGRAM_RUN_DISTANCE = 1024   // units; Tune to taste (1 ft is about 16 units)
+const HOLOGRAM_RUN_DISTANCE = 1024   // max range in units (1 ft is about 16 units)
+
 
 function OnWeaponPrimaryAttack( attackParams )
 {
 	local ownerPlayer = self.GetWeaponOwner()
-	if ( !IsValid( ownerPlayer ) || !ownerPlayer.IsPlayer() )
-		return 0
 
-	local flags = ownerPlayer.GetCinematicEventFlags()
-	if ( flags & CE_FLAG_CLASSIC_MP_SPAWNING || flags & CE_FLAG_INTRO )
-		return 0
+	Assert( IsValid( ownerPlayer) && ownerPlayer.IsPlayer() )
+	if ( IsValid( ownerPlayer ) && ownerPlayer.IsPlayer() )
+	{
+		if ( ownerPlayer.GetCinematicEventFlags() & CE_FLAG_CLASSIC_MP_SPAWNING )
+			return 0
+
+		if ( ownerPlayer.GetCinematicEventFlags() & CE_FLAG_INTRO )
+			return 0
+	}
 
 	if ( IsServer() )
-		thread StartHologram( ownerPlayer, self.GetWeaponModSetting( "fire_duration" ) )
+	{
+		local duration = self.GetWeaponModSetting( "fire_duration" )
+
+		thread StartHologram( ownerPlayer, duration )
+
+		if ( GetPlayerActiveBurnCard( ownerPlayer ) == "bc_hologram_m2" )
+			thread StartHologram( ownerPlayer, duration, false )
+	}
 
 	return 1
 }
 
-function StartHologram( player, duration )
+function StartHologram( player, duration, replaceOld = true )
 {
-	// one hologram per player
-	if ( "hologram" in player.s && IsValid( player.s.hologram ) )
-		thread HologramKill( player.s.hologram )
+    if ( replaceOld && "hologram" in player.s && IsValid( player.s.hologram ) )
+        thread HologramKill( player.s.hologram )
 
 	local hologram = CreateHologram( player )
 	player.s.hologram <- hologram
@@ -37,6 +48,7 @@ function StartHologram( player, duration )
 
 	wait duration
 }
+Globalize( StartHologram )
 
 function CreateHologram( player )
 {
@@ -45,28 +57,26 @@ function CreateHologram( player )
 	local hologram = CreateEntity( "npc_soldier" )
 	local playerModel = player.GetModelName()
 	local hologramModel = playerModel
-	local team = player.GetTeam()
-	local name = player.IsPlayer() ? player.GetPlayerName() : player.s.pilotName   // NPC pilots store their name in s.pilotName
+	local name = player.IsPlayer() ? player.GetPlayerName() : player.s.pilotName  
+	// NPC pilots store their name in s.pilotName
 
-	// female models don't want to work... for some reason
-	if ( team == TEAM_IMC )
-	{
-		if ( playerModel == IMC_FEMALE_BR )
-			hologramModel = IMC_MALE_BR
-		else if ( playerModel == IMC_FEMALE_CQ )
-			hologramModel = IMC_MALE_CQ
-		else if ( playerModel == IMC_FEMALE_DM )
-			hologramModel = IMC_MALE_DM
-	}
-	else // militia, default
-	{
-		if ( playerModel == MILITIA_FEMALE_BR )
-			hologramModel = MILITIA_MALE_BR
-		else if ( playerModel == MILITIA_FEMALE_CQ )
-			hologramModel = MILITIA_MALE_CQ
-		else if ( playerModel == MILITIA_FEMALE_DM )
-			hologramModel = MILITIA_MALE_DM
-	}
+	// female models don't want to work...
+	// presumably because they use a different skeleton from the NPC grunts
+
+	if ( playerModel == IMC_FEMALE_BR )
+		hologramModel = IMC_MALE_BR
+	else if ( playerModel == IMC_FEMALE_CQ )
+		hologramModel = IMC_MALE_CQ
+	else if ( playerModel == IMC_FEMALE_DM )
+		hologramModel = IMC_MALE_DM
+	else if ( playerModel == MILITIA_FEMALE_BR )
+		hologramModel = MILITIA_MALE_BR
+	else if ( playerModel == MILITIA_FEMALE_CQ )
+		hologramModel = MILITIA_MALE_CQ
+	else if ( playerModel == MILITIA_FEMALE_DM )
+		hologramModel = MILITIA_MALE_DM
+	else
+		hologramModel = playerModel
 
 	hologram.SetModel( hologramModel )
 	hologram.SetOrigin( player.GetOrigin() )
@@ -106,22 +116,21 @@ function CreateHologram( player )
 
 	hologram.NotSolid()
 	hologram.kv.CollisionGroup = TRACE_COLLISION_GROUP_NONE
-	hologram.SetAISettings( "fireteam_pilot" )
-	hologram.SetMoveSpeedScale( 1.20 )
+	hologram.SetMoveSpeedScale( 1.15 )
 	hologram.PreferSprint( true )
-	hologram.SetHearingSensitivity( 10 )
 	hologram.AllowFlee( false )
 	hologram.AllowHandSignals( false )
 
 	local best = FindForwardPoint( hologram, player )
 	if ( best == null )
-		best = hologram.GetOrigin() + Vector( 0, player.GetAngles().y, 0 ).AnglesToForward() * 200  // see note below
+		best = hologram.GetOrigin()   // nowhere valid to go, so stay put
 
 	thread RandomFlicker( hologram )
 	thread HologramRushForward( hologram, best )
 
 	return hologram
 }
+Globalize( CreateHologram )
 
 function RandomFlicker( hologram )
 {
@@ -141,6 +150,8 @@ function RandomFlicker( hologram )
 		wait RandomFloat( 1.0, 5.0 )
 	}
 }
+Globalize( RandomFlicker )
+
 
 function PlayerTempCloakOn( player )
 {
@@ -151,39 +162,46 @@ function PlayerTempCloakOn( player )
 
 	thread HandleCloakEnd( player )
 }
+Globalize( PlayerTempCloakOn )
 
 function FindForwardPoint( hologram, player )
 {
 	local origin = hologram.GetOrigin()
-	local forward = Vector( 0, player.GetAngles().y, 0 ).AnglesToForward()
-	local eyeOffset = Vector( 0, 0, 32 )
+	local eyePos = player.EyePosition()
+	local viewDir = player.IsPlayer() ? player.GetViewVector() : player.GetAngles().AnglesToForward()
 
-	// walk from far to near; first valid, unobstructed node wins
-	for ( local dist = HOLOGRAM_RUN_DISTANCE; dist >= 150; dist -= 75 )
+	// What is the player looking at?
+	local viewEnd = eyePos + viewDir * HOLOGRAM_RUN_DISTANCE
+	local frac = TraceLineSimple( eyePos, viewEnd, player )
+	local lookPos = eyePos + viewDir * ( HOLOGRAM_RUN_DISTANCE * frac - 32 )   // back off the surface a bit
+
+	// Drop that point down to the floor
+	local below = lookPos - Vector( 0, 0, 512 )
+	local floorFrac = TraceLineSimple( lookPos, below, player )
+	local floorPos = lookPos - Vector( 0, 0, 512 * floorFrac )
+
+	// Find a nav node there; if there isn't one, try closer to the start
+	local offset = floorPos - origin
+	local up = Vector( 0, 0, 32 )
+	for ( local scale = 1.0; scale > 0.15; scale -= 0.1 )
 	{
-		local target = origin + forward * dist
+		local target = origin + offset * scale
 		local node = GetNearestNodeToPos( target )
 		if ( node == null || node < 0 )
 			continue
 
 		local pos = GetNodePos( node, HULL_HUMAN )
 		if ( Distance( pos, target ) > 150 )
-			continue   // snapped too far from where we wanted to go
+			continue   // nearest node is too far from where we want to go
 
-		local dx = pos.x - origin.x
-		local dy = pos.y - origin.y
-		local flat = sqrt( dx * dx + dy * dy )
-		if ( flat < 100 || ( dx * forward.x + dy * forward.y ) / flat < 0.85 )
-			continue   // not actually in front
-
-		// reject if a wall is in the way (swap in whatever trace helper your other files use)
-		if ( TraceLineSimple( origin + eyeOffset, pos + eyeOffset, hologram ) < 1.0 )
-			continue
+		if ( TraceLineSimple( target + up, pos + up, hologram ) < 1.0 )
+			continue   // node is on the other side of a wall
 
 		return pos
 	}
 	return null
 }
+Globalize( FindForwardPoint )
 
 function HologramRushForward( hologram, best )
 {
@@ -191,10 +209,7 @@ function HologramRushForward( hologram, best )
 	hologram.EndSignal( "OnDeath" )
 
 	hologram.Anim_Stop()
-	hologram.AllowFlee( false )
-	hologram.AllowHandSignals( false )
 
-	// strict: no diversion, no timeout. This is the same entity GotoOrigin uses
 	local assaultEnt = CreateStrictAssaultEnt( best, null, 64 )
 
 	OnThreadEnd( function() : ( assaultEnt ) {
@@ -202,17 +217,16 @@ function HologramRushForward( hologram, best )
 			assaultEnt.Kill()
 	})
 
-	hologram.AssaultPointEnt( assaultEnt )
-
-	// strict + nevertimeout never finishes by itself, so cap the run
-	local timeout = Time() + 5.0
-	while ( Time() < timeout && Distance( hologram.GetOrigin(), best ) > 96 )
+	// keep the hologram on this point: if the game ever reports the assault
+	// as finished, give it the same order again
+	while ( true )
+	{
+		hologram.AssaultPointEnt( assaultEnt )
+		hologram.WaitSignal( "OnFinishedAssault" )
 		wait 0.1
-
-	// stay on the assault ent (holding at the destination) until the hologram dies.
-	// The EndSignals above trigger OnThreadEnd, which cleans the ent up.
-	WaitForever()
+	}
 }
+Globalize( HologramRushForward )
 
 function GetHologramWeaponName( player )
 {
@@ -253,6 +267,7 @@ function GetHologramWeaponName( player )
 
 	return HOLOGRAM_DEFAULT_WEAPON
 }
+Globalize( GetHologramWeaponName )
 
 function GetHologramATWeaponName( player )
 {
@@ -271,6 +286,7 @@ function GetHologramATWeaponName( player )
 	}
 	return null
 }
+Globalize( GetHologramATWeaponName )
 
 // Single removal path for timeout, player death, and replacement
 function HologramKill( hologram )
@@ -291,6 +307,7 @@ function HologramKill( hologram )
 	if ( IsValid( hologram ) )
 		hologram.Destroy()
 }
+Globalize( HologramKill )
 
 function HandleCloakEnd( player )
 {
@@ -343,16 +360,4 @@ function HandleCloakEnd( player )
 		wait duration
 	}
 }
-
-// Callable from _ai_npc_pilots.nut. Globalized functions run with a null "this", so every
-// helper they call has to be global too (they can no longer see this file's local scope).
-Globalize( StartHologram )
-Globalize( CreateHologram )
-Globalize( GetHologramWeaponName )
-Globalize( GetHologramATWeaponName )
-Globalize( FindForwardPoint )
-Globalize( HologramRushForward )
-Globalize( RandomFlicker )
-Globalize( PlayerTempCloakOn )
 Globalize( HandleCloakEnd )
-Globalize( HologramKill )

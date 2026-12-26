@@ -4,7 +4,7 @@ WeaponData
 	"printname"   									"Hologram"
 	"shortprintname"   								"Hologram"
 	"description"   								"Creates a fake Pilot to distract enemies"
-	"longdesc"   									"The Hologram is a real-time deepfake that infects enemy HUDs, creating a digital clone of you that lasts for 10 seconds. Upon activation, you will briefly cloak as the Hologram runs forward."
+	"longdesc"   									"The Hologram is a real-time deepfake that infects enemy HUDs, creating a digital clone of you that lasts for 10 seconds. Upon activation, you will briefly cloak as the Hologram runs to the location you were looking at."
 	"weaponClass" 									"human"
 	"fire_mode"   									"offhand_instant"
 	"server_vscript"  								"weapons/mp_ability_hologram"
@@ -31,17 +31,18 @@ WeaponData
 			"fire_rate"	"*1.5"
 		}
 
-		// burn card: Replace Pilot Tactical Ability with two Holograms.
-		/*
 		bc_super_hologram
 		{
 			"fire_rate"	"*2.0"
 			"fire_duration"	"*2.0"
 			"is_burn_mod"		"1"
 		}
-		"If a Pilot claims to see deepfakes outside of their HUD, refer them to a psychiatric technician."
-		-Spyglass
-		*/
+
+		// burn card: Replace Pilot Tactical Ability with two Holograms
+		bc_hologram_m2
+		{
+			"is_burn_mod"		"1"
+		}
 	}
 
 	TextureData
